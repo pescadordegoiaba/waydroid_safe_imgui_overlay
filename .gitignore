@@ -1,0 +1,17 @@
+build/
+cmake-build-*/
+backup/
+
+*.o
+*.a
+*.so
+*.out
+*.log
+
+compile_commands.json
+
+libil2cpp_dump.so
+global-metadata.dat
+Dumped/
+
+.DS_Store
