@@ -1,0 +1,54 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index b70f6e7..b2e637d 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -39,5 +39,6 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
+     android
+     log
++    dl
+     ${KEYSTONE_LIB}
+ )
+
+diff --git a/src/resolver/api_resolver.cpp b/src/resolver/api_resolver.cpp
+index 6f606b8..5688dfa 100644
+--- a/src/resolver/api_resolver.cpp
++++ b/src/resolver/api_resolver.cpp
+@@ -3,6 +3,7 @@
+ #include "utils/console_ui.hpp"
+ #include "utils/config.hpp"
+ #include <unistd.h>
++#include <dlfcn.h>
+
+ // Allocation of global function pointers defined in dumper/resolver.hpp
+ #define DO_API(r, n, p) r (*n) p = nullptr;
+@@ -15,7 +16,11 @@ namespace IL2CPP
+     {
+         if (!hGameAssembly) return false;
+
+-        UI::Log("RESOLVER", "Starting API Resolution exclusively via Signature Scanning...");
++        UI::Log("RESOLVER", "Resolving exported APIs first, then falling back to Signature Scanning...");
++
++        void* il2cppHandle = dlopen(Config::GAME_ASSEMBLY_NAME, RTLD_NOW | RTLD_NOLOAD);
++        if (!il2cppHandle)
++            il2cppHandle = dlopen(Config::GAME_ASSEMBLY_NAME, RTLD_NOW);
+
+         ElfScanner il2cppElf = g_KittyMgr.elfScanner.createWithBase(hGameAssembly);
+         if (!il2cppElf.isValid()) {
+@@ -41,6 +46,9 @@ namespace IL2CPP
+
+         #define DO_API(r, n, p) \
+             { \
++                if (il2cppHandle) \
++                    n = reinterpret_cast<r (*) p>(dlsym(il2cppHandle, #n)); \
+                 for (size_t i = 0; i < activeRegistry->count; ++i) { \
++                    if (n) break; \
+                     if (std::string_view(activeRegistry->signatures[i].name) == #n) { \
+                         for (size_t j = 0; j < 5; ++j) { \
+@@ -65,6 +72,7 @@ namespace IL2CPP
+         DEFINE_API_LIST
+         #undef DO_API
+
++        if (il2cppHandle) dlclose(il2cppHandle);
+         return allFound;
+     }
+ }
