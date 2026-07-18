@@ -14,6 +14,7 @@
 #include <ctime>
 #include <fcntl.h>
 #include <fstream>
+#include <future>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
@@ -23,6 +24,7 @@
 #include <unistd.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include <sys/wait.h>
 #include <filesystem>
 
 #define GL_SILENCE_DEPRECATION
@@ -38,6 +40,7 @@
 #include "imgui.h"
 #include "backends/imgui_impl_glfw.h"
 #include "backends/imgui_impl_opengl3.h"
+#include "modding.hpp"
 
 namespace fs = std::filesystem;
 
@@ -75,6 +78,10 @@ struct Il2CppDumpInfo {
     bool is_protected = false;
     std::string status = "Não detectado";
 };
+struct CommandResult {
+    int exit_code = -1;
+    std::string output;
+};
 
 // ---------- Utilitários ----------
 static std::string now_hms() {
@@ -99,6 +106,52 @@ static std::string exec_command(const char* cmd) {
         result += buffer.data();
     pclose(pipe);
     return result;
+}
+static std::string shell_quote(const std::string& value) {
+    std::string quoted = "'";
+    for (char c : value) {
+        if (c == '\'') quoted += "'\\''";
+        else quoted += c;
+    }
+    quoted += "'";
+    return quoted;
+}
+static std::string injection_script_path() {
+#ifdef WAYDROID_OVERLAY_SOURCE_DIR
+    fs::path source_script = fs::path(WAYDROID_OVERLAY_SOURCE_DIR) / "tools" / "inject_il2cpp.sh";
+    if (fs::exists(source_script)) return source_script.string();
+#endif
+    fs::path local_script = fs::current_path() / "tools" / "inject_il2cpp.sh";
+    if (fs::exists(local_script)) return local_script.string();
+    return {};
+}
+static CommandResult run_injection(const std::string& package, const std::string& abi) {
+    CommandResult result;
+    std::string script = injection_script_path();
+    if (script.empty()) {
+        result.output = "Script tools/inject_il2cpp.sh nao encontrado.";
+        return result;
+    }
+
+    std::string command = shell_quote(script) + " " + shell_quote(package) + " " +
+                          shell_quote(abi) + " 2>&1";
+    std::array<char, 512> buffer{};
+    FILE* pipe = popen(command.c_str(), "r");
+    if (!pipe) {
+        result.output = "Falha ao iniciar o processo de injecao.";
+        return result;
+    }
+    while (fgets(buffer.data(), buffer.size(), pipe) != nullptr) result.output += buffer.data();
+    int status = pclose(pipe);
+    if (WIFEXITED(status)) result.exit_code = WEXITSTATUS(status);
+    return result;
+}
+static void add_command_output(std::vector<LogLine>& logs, const std::string& output) {
+    std::istringstream lines(output);
+    std::string line;
+    while (std::getline(lines, line)) {
+        if (!line.empty()) add_log(logs, line);
+    }
 }
 
 // ---------- PID Detection ----------
@@ -546,8 +599,7 @@ static void dump_unpacked_libil2cpp(int pid, std::vector<LogLine>& logs) {
     }
 
     if (best_start && best_size > 0x800000 && best_score >= 6) {
-        std::string home_dir = getenv("HOME") ? getenv("HOME") : "/tmp";
-        std::string dump_dir = home_dir + "/Documents/Dumped"; // CAMINHO ALTERADO
+        std::string dump_dir = "/home/gullin/cops/manual";
         fs::create_directories(dump_dir);
         std::string path = dump_dir + "/libil2cpp_dump.so";
 
@@ -866,8 +918,52 @@ static void render_main_panel(
         }
 
         // Aba IL2CPP Dumper (NOVO CAMINHO)
+        if (ImGui::BeginTabItem("Modding")) {
+            Modding::draw(target_pid, package_buf, [&](const std::string& message) {
+                add_log(logs, message);
+            });
+            ImGui::EndTabItem();
+        }
+
+        // Aba IL2CPP Dumper (NOVO CAMINHO)
         if (ImGui::BeginTabItem("IL2CPP Dumper")) {
             ImGui::Text("IL2CPP Dumper com Bypass");
+            ImGui::Separator();
+
+            static std::future<CommandResult> injection_future;
+            static bool injection_running = false;
+            if (injection_running &&
+                injection_future.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
+                CommandResult result = injection_future.get();
+                injection_running = false;
+                add_command_output(logs, result.output);
+                if (result.exit_code == 0) add_log(logs, "Injecao e coleta concluidas com sucesso.");
+                else add_log(logs, "Processo de injecao terminou com codigo " + std::to_string(result.exit_code) + ".");
+            }
+
+            ImGui::TextWrapped("Dumper in-process (feng-xingzhe-cn/IL2CPP-Dumper)");
+            ImGui::TextWrapped("O app alvo sera iniciado se necessario. Resultados: /home/gullin/cops/");
+            ImGui::SetNextItemWidth(-1.0f);
+            ImGui::InputText("Target / Package", package_buf, package_buf_size);
+            auto start_injection = [&](const char* abi) {
+                if (package_buf[0] == '\0') {
+                    add_log(logs, "Informe o Target / Package para injetar.");
+                    return;
+                }
+                std::string package(package_buf);
+                injection_running = true;
+                add_log(logs, "Iniciando injecao " + std::string(abi) + " em " + package + "...");
+                injection_future = std::async(std::launch::async, [package, abi_name = std::string(abi)] {
+                    return run_injection(package, abi_name);
+                });
+            };
+
+            ImGui::BeginDisabled(injection_running);
+            if (ImGui::Button("Injetar lib x86_64")) start_injection("x86_64");
+            ImGui::SameLine();
+            if (ImGui::Button("Injetar lib armv8a")) start_injection("arm64-v8a");
+            ImGui::EndDisabled();
+            if (injection_running) ImGui::TextColored(ImVec4(1.0f, 0.78f, 0.2f, 1.0f), "Compilando/injetando/coletando...");
             ImGui::Separator();
 
             if (ImGui::Button("1. Detectar Metadata")) {
@@ -887,9 +983,7 @@ static void render_main_panel(
                             il2cpp_info.is_protected ? "SIM" : "NÃO");
             }
 
-            // Caminho dinâmico baseado no usuário do host
-            static std::string home_dir_ui = getenv("HOME") ? getenv("HOME") : "/tmp";
-            static std::string dump_dir_ui = home_dir_ui + "/Documents/Dumped"; // CAMINHO ALTERADO
+            static std::string dump_dir_ui = "/home/gullin/cops/manual";
             static char dump_path[512];
             static bool init_path = false;
             if (!init_path) {
@@ -910,7 +1004,7 @@ static void render_main_panel(
             }
 
             ImGui::Separator();
-            ImGui::TextWrapped("Dica: Os arquivos serão salvos em ~/Documents/Dumped/");
+            ImGui::TextWrapped("Todos os dumps e logs sao salvos em /home/gullin/cops/");
             ImGui::EndTabItem();
         }
 
@@ -928,7 +1022,24 @@ static void render_main_panel(
 }
 
 // ---------- Main ----------
-int main() {
+int main(int argc, char** argv) {
+    if (argc == 2 && std::string(argv[1]) == "--modding-self-test") {
+        std::string report;
+        const bool ok = Modding::self_test(report);
+        std::cout << report;
+        return ok ? 0 : 1;
+    }
+    if (argc == 3 && std::string(argv[1]) == "--unity-runtime") {
+        std::string report;
+        bool ok = false;
+        try {
+            ok = Modding::unity_runtime_report(std::stoi(argv[2]), report);
+        } catch (...) {
+            report = "PID invalido.\n";
+        }
+        std::cout << report;
+        return ok ? 0 : 1;
+    }
     if (!glfwInit()) return 1;
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2);
@@ -1038,6 +1149,7 @@ int main() {
 
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();
+    Modding::shutdown();
     ImGui::DestroyContext();
     glfwDestroyWindow(window);
     glfwTerminate();

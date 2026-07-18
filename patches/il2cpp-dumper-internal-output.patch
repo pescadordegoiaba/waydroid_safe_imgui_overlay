@@ -1,0 +1,26 @@
+diff --git a/src/generator/cs_generator.cpp b/src/generator/cs_generator.cpp
+index 9a2c858..c43484f 100644
+--- a/src/generator/cs_generator.cpp
++++ b/src/generator/cs_generator.cpp
+@@ -211,9 +211,18 @@ namespace Dumper
+         {
+             if (!gameAssembly || !domain) return false;
+
+-            std::string storagePath = KittyUtils::Android::getExternalStorage();
+-            if (storagePath.empty()) storagePath = "/sdcard";
+-            std::string outPath = storagePath + "/Download/dump.cs";
++            // Prefer the app-owned directory so Android scoped storage cannot
++            // block the injected library. The host orchestrator copies this
++            // file to /home/gullin/cops after the dump finishes.
++            std::string outputDirectory = KittyUtils::Android::getAppInternalFilesDir();
++            std::string outPath;
++            if (!outputDirectory.empty()) {
++                outPath = outputDirectory + "/il2cpp-dump.cs";
++            } else {
++                std::string storagePath = KittyUtils::Android::getExternalStorage();
++                if (storagePath.empty()) storagePath = "/sdcard";
++                outPath = storagePath + "/Download/dump.cs";
++            }
+
+             std::ofstream out(outPath);
+             if (!out.is_open()) {
