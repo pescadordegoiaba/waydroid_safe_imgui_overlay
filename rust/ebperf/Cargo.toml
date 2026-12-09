@@ -4,7 +4,9 @@ version = "0.1.0"
 edition = "2021"
 
 [lib]
-crate-type = ["staticlib"]
+# rlib: consumido pelo modding_core (link unico da std no overlay).
+# staticlib: uso autonomo fora do overlay.
+crate-type = ["rlib", "staticlib"]
 
 [profile.release]
 opt-level = 3

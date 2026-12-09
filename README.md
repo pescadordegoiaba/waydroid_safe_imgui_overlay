@@ -15,9 +15,9 @@ de runtime (`libwaydroid_v25_runtime.so`) via `AndKittyInjector`.
 |---|---|
 | Overlay host (`build/waydroid_overlay`) | Compila e roda (CMake + ImGui 1.91.9b + GLFW/OpenGL3) |
 | Runtime Android (`android_runtime/v25_runtime.cpp`) | Compila para x86_64 (NDK r26d) e é injetado no processo do jogo |
-| Scanner Rust `ebperf` (`rust/ebperf`) | Integrado como staticlib (`libebperf.a`) no overlay |
+| Scanner Rust `ebperf` (`rust/ebperf`) | Integrado ao overlay via crate `modding_core` (link único da std) |
 | Aba Modding (multi-alvo) | Critical Ops (IL2CPP), Estilo BR (IL2CPP custom/arm64+houdini), Drag Racing (libGDX/ART) |
-| `modding.cpp` | **VAZIO (0 bytes)** — ver seção 9 |
+| `modding.cpp` | **Shim C++ fino (UI ImGui)**; toda a lógica em **Rust** (`rust/modding_core`) |
 | Offsets | Confirmados por metadata `-40` + CodeGenModule + disassembly para Unity **6000.3.29f1** |
 
 Alvos já trabalhados no projeto:
@@ -34,14 +34,19 @@ Alvos já trabalhados no projeto:
 Linux host (root)
 └── waydroid_overlay (ImGui/GLFW)          ← build/waydroid_overlay
     ├── main.cpp                           — janelas Alvo/Memória/Scanner/Patches/ESP
-    ├── modding.cpp (+ modding.hpp)        — abas de modding por jogo (atualmente VAZIO)
+    ├── modding.cpp                        — SHIM C++: abas ImGui + colagem da ABI C
+    ├── rust/modding_core                  — NÚCLEO EM RUST: toda a lógica do modding
+    │                                        (memória, scanners, patches, freeze,
+    │                                        explorer TSV, error log, relatório, ESP)
+    │                                        exposta via ABI C (mc_*)
+    │   └── dependência: rust/ebperf       — scanner de instâncias/mailbox (Rust)
     ├── v25_port/                          — shared headers + menu do match hub
     │   ├── offset_registry.cpp            — carrega profiles/*.ini
     │   ├── feature_controller.cpp         — toggles de feature
     │   ├── runtime_bridge.cpp             — fala com o payload injetado (protocolo compartilhado)
     │   ├── runtime_protocol.hpp           — contrato host<->runtime (v29)
     │   └── menu.cpp                       — UI do match hub
-    └── rust/ebperf (staticlib)            — varreduras pesadas fora do thread da GUI
+    └── (libmodding_core.a embute ebperf + std UMA vez — não linkar libebperf.a junto)
 
 Waydroid (LXC, PID namespace próprio)
 └── processo do jogo (x86_64, uid app)
@@ -51,6 +56,11 @@ Waydroid (LXC, PID namespace próprio)
 Comunicação host↔runtime: bloco de memória compartilhada (`RuntimeSharedBlock`), com
 snapshot de atores, câmera e capabilities (`HB_*`). O runtime só age quando **o próprio
 jogo** aciona os hooks — nunca sonda por conta própria no lobby (regra anti-tela-preta).
+
+O `modding_core` localiza o bloco compartilhado espelhando `RuntimeBridge::locate`
+(regiões da runtime → anônimas adjacentes → fallback RW com orçamento) e lê o snapshot
+por offsets medidos no C++ real (`Control=80 Snapshot=8776 Actor=136 Status=1352`,
+`off_status=8888` — ver `rust/modding_core/src/report.rs`).
 
 ---
 
@@ -65,7 +75,9 @@ jogo** aciona os hooks — nunca sonda por conta própria no lobby (regra anti-t
 ├── android_runtime/
 │   └── v25_runtime.cpp          Payload injetado (hooks, ESP, hitbox, match hub, FPS)
 ├── v25_port/                    Headers e menu compartilhados host↔runtime
-├── rust/ebperf/                 Scanner de memória em Rust (staticlib)
+├── rust/
+│   ├── modding_core/            — NÚCLEO DO MODDING EM RUST (ABI C mc_*)
+│   └── ebperf/                  — scanner de instâncias/mailbox (path dep)
 ├── profiles/                    Offsets por build (INI)
 ├── tools/                       Build, injeção, validação, engine patches (v11→v26)
 ├── tests/                       38 testes/simulações (C++, Python, shell)
@@ -235,23 +247,47 @@ python3 tools/verify_engine_patch_v25.py
 
 ---
 
-## 9. Situação do `modding.cpp` (IMPORTANTE)
+## 9. `modding.cpp` — regenerado com núcleo em Rust
 
-`modding.cpp` está **com 0 bytes** desde 2026-12-09 17:52 (perda do fonte no disco;
-o conteúdo histórico existe em `stable-match-hub-v26.zip` na pasta de Downloads, mas é
-uma versão antiga de 2026-08-17). Consequências:
+O `modding.cpp` original (~3.500 linhas C++) foi perdido do disco em 2026-12-09 17:52
+(0 bytes; base antiga de 2026-08-17 no `stable-match-hub-v26.zip`). Em vez de restaurar
+o código antigo, o modding foi **reescrito em Rust**:
 
-- O build atual **falha no link** com 8 referências indefinidas a
-  `Modding::{draw, draw_v25_overlay, set_attach_callbacks, configure_error_log,
-  poll_error_log, self_test, unity_runtime_report, shutdown}`.
-- `main.cpp` e `modding.hpp` continuam íntegros e definem o contrato:
-  `void draw(int target_pid, const std::string& package_name, const LogCallback& log)`,
-  callbacks de attach/inject, error log, self-test e overlay V25.
-- As abas de modding (Alvo avançado, patches, explorer IL2CPP, Estilo BR, DRS) viviam
-  nesse arquivo — a referência de design está nas skills/reports citados acima.
+- **`rust/modding_core/`** — núcleo com toda a lógica, módulos:
+  `procio` (maps/mem, cache de fd, scan genérico), `scanner` (UTF-8/UTF-16, padrão IDA
+  com `??`, hex dump), `patches` (aplicar com backup, restaurar antes de trocar),
+  `freeze` (worker em background reescrevendo valores), `explorer` (TSV Roxforge:
+  14.588 classes, F/M/P por classe), `report` (localiza o bloco V25X, lê snapshot ESP,
+  relatório textual do runtime), `state` (anexo, error log, fila de logs da UI),
+  `ffi` (ABI C `mc_*`, sem panics atravessando a fronteira).
+- **`modding.cpp`** — shim C++ fino (~700 linhas): abas ImGui (Alvo, Editor, Scanner,
+  Patches, IL2CPP Explorer, ESP), templates NOP/RET/ret0/ret1, congelar/descongelar,
+  reanexar/injetar assíncronos, ESP no modo overlay (F10) desenhando do snapshot real.
+- **`ebperf`** agora é `crate-type = ["rlib", "staticlib"]` e é **path dependency** do
+  `modding_core` — a std é embutida uma única vez (linkar as duas staticlibs duplica
+  `rust_eh_personality`/`EMPTY_PANIC`).
 
-Restauração: extrair a base do zip e reconstruir as abas posteriores por cima
-(o histórico de patches por sessão está no banco de sessões do Hermes).
+Verificação executada (`./build/waydroid_overlay --modding-self-test`):
+
+```text
+read_mem proprio processo: OK
+patch apply/restore: OK
+scan_pattern com wildcards: OK
+padrao invalido reportado: OK
+explorer TSV: 14588 classes
+explorer classes: OK (14588 no filtro vazio)
+explorer members: OK
+RESULTADO: PASS
+```
+
+Armadilha registrada: abrir `/proc/<pid>/mem` com `File::open` (read-only) e
+`try_clone` faz toda escrita falhar com **EBADF** — o cache de fd do `procio` abre
+com `OpenOptions::read(true).write(true)` e só cai para leitura se rw falhar.
+
+Limitações conhecidas desta regeneração: sem o histórico de abas completo do arquivo
+original (typed scanner por tipo editável, xrefs, pointer scan e a aba DRS do
+`draw_estilo_br` voltam como incrementos sobre o shim atual — os contratos
+`modding.hpp` e a ABI `mc_*` já suportam).
 
 ---
 

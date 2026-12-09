@@ -66,27 +66,29 @@ target_link_libraries(waydroid_overlay PRIVATE
   PkgConfig::CAPSTONE
 )
 
-# ---- Rust (ebperf): scanners pesados fora do thread da GUI ----
-# Compila o crate rust/ebperf como staticlib e linka no overlay. Se o cargo
-# nao estiver disponivel, o build continua sem o ebperf (modding.cpp mantem o
-# fallback C++ nas mesmas funcoes).
+# ---- Rust: modding_core (nucleo do modding em Rust, ABI C mc_*) ----
+# O crate embute o ebperf (path dependency) e a std UMA unica vez: linkar
+# libebperf.a separadamente duplicaria rust_eh_personality/EMPTY_PANIC.
 find_program(CARGO_EXE cargo)
 if(CARGO_EXE)
-  set(EBPERF_TARGET_DIR "${CMAKE_BINARY_DIR}/rust")
+  set(MODDING_TARGET_DIR "${CMAKE_BINARY_DIR}/modding_core")
+  file(GLOB MODDING_CORE_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/rust/modding_core/src/*.rs"
+    "${CMAKE_CURRENT_SOURCE_DIR}/rust/ebperf/src/*.rs")
   add_custom_command(
-    OUTPUT "${EBPERF_TARGET_DIR}/release/libebperf.a"
-    COMMAND ${CARGO_EXE} build --release
-    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/rust/ebperf"
-    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/rust/ebperf/src/lib.rs"
+    OUTPUT "${MODDING_TARGET_DIR}/release/libmodding_core.a"
+    COMMAND ${CMAKE_COMMAND} -E env CARGO_TARGET_DIR=${MODDING_TARGET_DIR} ${CARGO_EXE} build --release
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/rust/modding_core"
+    DEPENDS ${MODDING_CORE_SOURCES}
+            "${CMAKE_CURRENT_SOURCE_DIR}/rust/modding_core/Cargo.toml"
             "${CMAKE_CURRENT_SOURCE_DIR}/rust/ebperf/Cargo.toml"
     VERBATIM
   )
-  add_custom_target(ebperf_build
-    DEPENDS "${EBPERF_TARGET_DIR}/release/libebperf.a")
-  add_dependencies(waydroid_overlay ebperf_build)
+  add_custom_target(modding_core_build
+    DEPENDS "${MODDING_TARGET_DIR}/release/libmodding_core.a")
+  add_dependencies(waydroid_overlay modding_core_build)
   target_link_libraries(waydroid_overlay PRIVATE
-    "${EBPERF_TARGET_DIR}/release/libebperf.a")
-  target_compile_definitions(waydroid_overlay PRIVATE HAVE_EBPERF=1)
+    "${MODDING_TARGET_DIR}/release/libmodding_core.a")
 endif()
 
 if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")

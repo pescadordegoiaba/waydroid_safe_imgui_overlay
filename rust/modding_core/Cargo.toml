@@ -1,0 +1,15 @@
+[package]
+name = "modding_core"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+name = "modding_core"
+crate-type = ["staticlib"]
+
+[dependencies]
+ebperf = { path = "../ebperf" }
+
+[profile.release]
+opt-level = 2
+panic = "unwind"
