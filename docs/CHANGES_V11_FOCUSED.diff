@@ -1,0 +1,366 @@
+===== android_runtime/v25_runtime.cpp =====
+--- /mnt/data/analysis_stable/waydroid-project-v25-x86_64-esp-hitbox-v7/android_runtime/v25_runtime.cpp	2026-08-16 21:40:44.000000000 +0000
++++ /mnt/data/stable-error8720-diagnostic-v11/android_runtime/v25_runtime.cpp	2026-08-17 01:13:19.388629035 +0000
+@@ -58,6 +58,9 @@
+ constexpr std::uintptr_t SLOT_STRING_METHOD   = 0x3096580;
+ constexpr std::uintptr_t SLOT_HEALTH_METHOD   = 0x3095BD8;
+ constexpr std::uintptr_t SLOT_MANAGER_PROVIDER_CLASS = 0x306B928;
++// AppState/Error 8720 static diagnostics (confirmed by x86_64 disassembly).
++constexpr std::uintptr_t SLOT_ERROR8720_SOURCE_CLASS = 0x3068860;
++constexpr std::uintptr_t SLOT_ERROR8720_GLOBAL_CLASS = 0x306A2C0;
+ 
+ constexpr std::size_t FIELD_MANAGER_ROSTER = 0x78;
+ constexpr std::size_t FIELD_IL2CPP_CLASS_STATIC_FIELDS = 0xB8;
+@@ -96,7 +99,12 @@
+ std::atomic<unsigned> g_policy_active{0};
+ 
+ struct SoundEvent { Vec3 world{}; std::uint64_t ms=0; };
+-SoundEvent g_sounds[kSoundSlots]{};
++struct SoundSlot {
++    std::atomic_flag lock = ATOMIC_FLAG_INIT;
++    Vec3 world{};
++    std::uint64_t ms = 0;
++};
++SoundSlot g_sounds[kSoundSlots]{};
+ std::atomic<std::uint32_t> g_sound_write{0};
+ 
+ std::uintptr_t g_il2cpp=0;
+@@ -219,6 +227,51 @@
+     }
+     out[w]=0;
+ }
++
++void* static_string_from_type_slot(std::uintptr_t slot){
++    if(!g_il2cpp)return nullptr;
++    auto** usage=reinterpret_cast<void**>(g_il2cpp+slot);
++    fn<MetadataInitFn>(RVA_METADATA_INIT)(usage);
++    void* klass=*usage; if(!plausible_ptr(klass))return nullptr;
++    void* static_fields=*field<void*>(klass,FIELD_IL2CPP_CLASS_STATIC_FIELDS);
++    if(!plausible_ptr(static_fields))return nullptr;
++    void* value=*reinterpret_cast<void**>(static_fields);
++    return plausible_ptr(value)?value:nullptr;
++}
++
++void observe_error8720_globals(std::uint64_t now){
++    static std::uint64_t last=0;
++    if(last&&now-last<100u)return;
++    last=now;
++    auto& st=g_waydroid_v25_shared.status;
++    void* source=static_string_from_type_slot(SLOT_ERROR8720_SOURCE_CLASS);
++    void* global=static_string_from_type_slot(SLOT_ERROR8720_GLOBAL_CLASS);
++    st.error8720_source_nonnull=source?1u:0u;
++    st.error8720_global_nonnull=global?1u:0u;
++    st.error8720_source_ptr=reinterpret_cast<std::uint64_t>(source);
++    st.error8720_global_ptr=reinterpret_cast<std::uint64_t>(global);
++    st.last_error_observe_ms=now;
++    if(source)copy_managed_string(source,st.error8720_source_text); else st.error8720_source_text[0]=0;
++    if(global)copy_managed_string(global,st.error8720_global_text); else st.error8720_global_text[0]=0;
++}
++
++bool sound_store(Vec3 world,std::uint64_t ms){
++    const auto idx=g_sound_write.fetch_add(1,std::memory_order_relaxed)%kSoundSlots;
++    auto& slot=g_sounds[idx];
++    if(slot.lock.test_and_set(std::memory_order_acquire))return false;
++    slot.world=world; slot.ms=ms;
++    slot.lock.clear(std::memory_order_release);
++    return true;
++}
++bool sound_load(std::size_t idx,SoundEvent& out){
++    if(idx>=kSoundSlots)return false;
++    auto& slot=g_sounds[idx];
++    if(slot.lock.test_and_set(std::memory_order_acquire))return false;
++    out.world=slot.world;out.ms=slot.ms;
++    slot.lock.clear(std::memory_order_release);
++    return out.ms!=0;
++}
++
+ void actor_name(void* actor,int id,char out[64]){
+     out[0]=0;
+     void* pd=actor?*field<void*>(actor,FIELD_ACTOR_PLAYERDATA):nullptr;
+@@ -315,20 +368,28 @@
+ }
+ 
+ bool hook_hit_ray(void* self,Ray ray,Vec3* p,float* d,const void* mi){
+-    status_inc(g_waydroid_v25_shared.status.calls_hit_ray);
+-    if(orig_hit_ray(self,ray,p,d,mi))return true;
++    auto& st=g_waydroid_v25_shared.status;
++    status_inc(st.calls_hit_ray);
++    if(orig_hit_ray(self,ray,p,d,mi)){status_inc(st.native_true_ray);return true;}
++    status_inc(st.native_miss_ray);
++    const std::uint32_t mode=__atomic_load_n(&g_waydroid_v25_shared.control.hitbox_mode,__ATOMIC_RELAXED);
++    if(mode==1u||mode==3u)return false; // native-only or threshold-only
+     const PolicyEntry policy=policy_lookup(self);
+-    if(policy.scale<=1.0f||!policy_still_matches(self,policy)){status_inc(g_waydroid_v25_shared.status.policy_misses);return false;}
++    if(policy.scale<=1.0f||!policy_still_matches(self,policy)){status_inc(st.policy_misses);return false;}
+     const bool expanded=expanded_hit(self,ray,policy.scale,p,d);
+-    if(expanded)status_inc(g_waydroid_v25_shared.status.expanded_hits);
++    if(expanded){status_inc(st.expanded_hits);status_inc(st.expanded_true_ray);st.last_expanded_ms=now_ms();}
+     return expanded;
+ }
+ bool hook_hit_threshold(void* self,Ray ray,float* closest,bool unit_radius,const void* mi){
+-    status_inc(g_waydroid_v25_shared.status.calls_hit_threshold);
+-    if(orig_hit_threshold(self,ray,closest,unit_radius,mi))return true;
++    auto& st=g_waydroid_v25_shared.status;
++    status_inc(st.calls_hit_threshold);
++    if(orig_hit_threshold(self,ray,closest,unit_radius,mi)){status_inc(st.native_true_threshold);return true;}
++    status_inc(st.native_miss_threshold);
++    const std::uint32_t mode=__atomic_load_n(&g_waydroid_v25_shared.control.hitbox_mode,__ATOMIC_RELAXED);
++    if(mode==1u||mode==2u)return false; // native-only or ray-only
+     if(!closest||!std::isfinite(*closest))return false;
+     const PolicyEntry policy=policy_lookup(self);
+-    if(policy.scale<=1.0f||!policy_still_matches(self,policy)){status_inc(g_waydroid_v25_shared.status.policy_misses);return false;}
++    if(policy.scale<=1.0f||!policy_still_matches(self,policy)){status_inc(st.policy_misses);return false;}
+     void* tr=reinterpret_cast<void*>(policy.transform);
+     const Vec3 tr_pos=fn<TransformPosFn>(RVA_TRANSFORM_POS)(tr,nullptr);
+     const float center_d2=HitboxMath::length_sq(HitboxMath::sub(tr_pos,ray.origin));
+@@ -336,14 +397,25 @@
+     Vec3 hp{};float dist=0.0f; const float base=unit_radius?1.0f:3.0f;
+     if(!expanded_hit(self,ray,base*policy.scale,&hp,&dist))return false;
+     *closest=center_d2;
+-    status_inc(g_waydroid_v25_shared.status.expanded_hits);
++    status_inc(st.expanded_hits);status_inc(st.expanded_true_threshold);st.last_expanded_ms=now_ms();
+     return true;
+ }
+ 
+ void hook_audio(void* self,void* ev,void* game_object,int channel,const void* mi){
+-    orig_audio(self,ev,game_object,channel,mi); if(!game_object)return;
+-    void* tr=fn<GameObjectTransformFn>(RVA_GAMEOBJ_TRANSFORM)(game_object,nullptr); if(!tr)return;
+-    const auto idx=g_sound_write.fetch_add(1,std::memory_order_relaxed)%kSoundSlots; g_sounds[idx]={fn<TransformPosFn>(RVA_TRANSFORM_POS)(tr,nullptr),now_ms()};
++    auto& st=g_waydroid_v25_shared.status;
++    status_inc(st.sound_events_seen);
++    Vec3 captured{}; bool have_position=false;
++    // Critical hardening: when Sound ESP is disabled, do zero Unity/GameObject work.
++    // When enabled, copy the position before the original dispatcher can mutate/destroy the object.
++    const bool sound_enabled=(__atomic_load_n(&g_waydroid_v25_shared.control.flags,__ATOMIC_RELAXED)&RF_ESP_SOUND)!=0;
++    if(sound_enabled&&game_object){
++        void* tr=fn<GameObjectTransformFn>(RVA_GAMEOBJ_TRANSFORM)(game_object,nullptr);
++        if(tr){captured=fn<TransformPosFn>(RVA_TRANSFORM_POS)(tr,nullptr);have_position=true;}
++    }
++    orig_audio(self,ev,game_object,channel,mi);
++    if(!sound_enabled||!have_position){status_inc(st.sound_events_skipped);return;}
++    if(sound_store(captured,now_ms()))status_inc(st.sound_events_captured);
++    else status_inc(st.sound_events_skipped);
+ }
+ void hook_bomb(void* self,const BombUpdateWire* u,const void* mi){
+     orig_bomb(self,u,mi); if(!u)return;
+@@ -383,6 +455,7 @@
+     static std::uint64_t last_tick=0;
+     const std::uint64_t now=now_ms();
+     g_waydroid_v25_shared.status.last_frame_ms=now;
++    observe_error8720_globals(now);
+     const bool policy_due=hitbox_enabled&&(hitbox_changed||!last_policy_ms||now-last_policy_ms>=1000u);
+     if(!esp_enabled&&hitbox_enabled&&!policy_due)return;
+     const std::uint64_t period=esp_enabled?33u:0u;
+@@ -492,7 +565,8 @@
+             if(hp&&fp)++g_waydroid_v25_shared.status.last_projected_count;
+         }
+         (void)has_head;
+-        for(const auto& se:g_sounds){
++        for(std::size_t si=0;si<kSoundSlots;++si){
++            SoundEvent se{}; if(!sound_load(si,se))continue;
+             if(!se.ms||now-se.ms>900)continue;
+             if(HitboxMath::length_sq(HitboxMath::sub(se.world,a.world))<16.0f){a.flags|=AF_SOUND;a.last_sound_ms=se.ms;break;}
+         }
+@@ -518,12 +592,14 @@
+     if(last_log&&now-last_log<2000u)return;
+     last_log=now;
+     const auto& st=g_waydroid_v25_shared.status;
+-    logi("telemetry flags=0x%llx rev=%llu mgr=%p src=%u roster=%u actors=%u proj=%u policy=%u hbseen=%u geom=%u mask=0x%x calls={r:%u,c:%u,reg:%u,late:%u,ray:%u,thr:%u} miss=%u expanded=%u esp_err=%d",
+-         static_cast<unsigned long long>(st.control_flags),static_cast<unsigned long long>(st.control_revision_seen),
+-         reinterpret_cast<void*>(st.manager),st.manager_source,st.last_roster_count,st.last_actor_count,st.last_projected_count,
+-         st.policy_entries,st.hitbox_entries_seen,st.geometry_entries_seen,st.bodypart_mask,
+-         st.calls_get_actors,st.calls_get_current,st.calls_register_actor,st.calls_late_update,st.calls_hit_ray,st.calls_hit_threshold,
+-         st.policy_misses,st.expanded_hits,st.esp_error);
++    logi("telemetry flags=0x%llx mode=%u mgr=%p roster=%u actors=%u proj=%u policy=%u hb=%u mask=0x%x shot={ray:%u nT:%u nM:%u exp:%u,thr:%u nT:%u nM:%u exp:%u} sound={seen:%u cap:%u skip:%u} err8720={src:%u '%s',global:%u '%s'} esp_err=%d",
++         static_cast<unsigned long long>(st.control_flags),g_waydroid_v25_shared.control.hitbox_mode,
++         reinterpret_cast<void*>(st.manager),st.last_roster_count,st.last_actor_count,st.last_projected_count,
++         st.policy_entries,st.hitbox_entries_seen,st.bodypart_mask,
++         st.calls_hit_ray,st.native_true_ray,st.native_miss_ray,st.expanded_true_ray,
++         st.calls_hit_threshold,st.native_true_threshold,st.native_miss_threshold,st.expanded_true_threshold,
++         st.sound_events_seen,st.sound_events_captured,st.sound_events_skipped,
++         st.error8720_source_nonnull,st.error8720_source_text,st.error8720_global_nonnull,st.error8720_global_text,st.esp_error);
+ }
+ void hook_late_update(void* self,const void* mi){
+     status_inc(g_waydroid_v25_shared.status.calls_late_update);
+@@ -536,7 +612,7 @@
+ bool install_hook(std::uintptr_t rva,void* replacement,void** original,std::uint32_t bit){int rc=DobbyHook(reinterpret_cast<void*>(g_il2cpp+rva),replacement,original);if(rc==0)g_waydroid_v25_shared.status.hook_bits|=bit;else g_waydroid_v25_shared.status.last_error=rc;return rc==0;}
+ [[maybe_unused]] void* installer(void*){
+     for(int i=0;i<120 && !g_il2cpp;++i){g_il2cpp=find_il2cpp();if(!g_il2cpp)usleep(250000);} if(!g_il2cpp){g_waydroid_v25_shared.status.last_error=-100;return nullptr;}
+-    g_waydroid_v25_shared.status.il2cpp_base=g_il2cpp;std::snprintf(g_waydroid_v25_shared.status.build,sizeof(g_waydroid_v25_shared.status.build),"Unity 6000.3.13f1 x86_64 v7");
++    g_waydroid_v25_shared.status.il2cpp_base=g_il2cpp;std::snprintf(g_waydroid_v25_shared.status.build,sizeof(g_waydroid_v25_shared.status.build),"Unity 6000.3.13f1 x86_64 v11");
+     install_hook(RVA_GET_ACTORS,reinterpret_cast<void*>(hook_get_actors),reinterpret_cast<void**>(&orig_get_actors),HB_ROSTER);
+     install_hook(RVA_GET_CURRENT,reinterpret_cast<void*>(hook_get_current),reinterpret_cast<void**>(&orig_get_current),HB_CURRENT);
+     install_hook(RVA_REGISTER_ACTOR,reinterpret_cast<void*>(hook_register_actor),reinterpret_cast<void**>(&orig_register_actor),HB_REGISTER);
+===== v25_port/runtime_protocol.hpp =====
+--- /mnt/data/analysis_stable/waydroid-project-v25-x86_64-esp-hitbox-v7/v25_port/runtime_protocol.hpp	2026-08-16 21:34:26.000000000 +0000
++++ /mnt/data/stable-error8720-diagnostic-v11/v25_port/runtime_protocol.hpp	2026-08-17 01:12:02.683693147 +0000
+@@ -6,7 +6,7 @@
+ namespace V25Port {
+ 
+ constexpr std::uint32_t kRuntimeMagic = 0x58353256u; // V25X
+-constexpr std::uint32_t kRuntimeVersion = 7u;
++constexpr std::uint32_t kRuntimeVersion = 11u;
+ constexpr std::size_t kMaxRuntimeActors = 64;
+ 
+ enum RuntimeFlags : std::uint64_t {
+@@ -54,7 +54,7 @@
+     std::uint32_t magic = kRuntimeMagic;
+     std::uint32_t version = kRuntimeVersion;
+     std::uint32_t size = sizeof(RuntimeControl);
+-    std::uint32_t reserved0 = 0;
++    std::uint32_t hitbox_mode = 0; // 0 full, 1 native-only, 2 ray-only, 3 threshold-only
+     std::uint64_t flags = 0;
+     float head_scale = 1.0f;
+     float chest_scale = 1.0f;
+@@ -137,6 +137,23 @@
+     std::uint32_t bodypart_mask = 0;
+     std::uint32_t policy_misses = 0;
+     std::uint32_t expanded_hits = 0;
++    std::uint32_t native_true_ray = 0;
++    std::uint32_t native_miss_ray = 0;
++    std::uint32_t expanded_true_ray = 0;
++    std::uint32_t native_true_threshold = 0;
++    std::uint32_t native_miss_threshold = 0;
++    std::uint32_t expanded_true_threshold = 0;
++    std::uint64_t last_expanded_ms = 0;
++    std::uint32_t sound_events_seen = 0;
++    std::uint32_t sound_events_captured = 0;
++    std::uint32_t sound_events_skipped = 0;
++    std::uint32_t error8720_global_nonnull = 0;
++    std::uint32_t error8720_source_nonnull = 0;
++    std::uint64_t error8720_global_ptr = 0;
++    std::uint64_t error8720_source_ptr = 0;
++    std::uint64_t last_error_observe_ms = 0;
++    char error8720_global_text[64]{};
++    char error8720_source_text[64]{};
+     char build[48]{};
+ };
+ 
+===== v25_port/runtime_bridge.cpp =====
+--- /mnt/data/analysis_stable/waydroid-project-v25-x86_64-esp-hitbox-v7/v25_port/runtime_bridge.cpp	2026-08-16 20:23:04.000000000 +0000
++++ /mnt/data/stable-error8720-diagnostic-v11/v25_port/runtime_bridge.cpp	2026-08-17 01:12:24.943079515 +0000
+@@ -144,6 +144,7 @@
+ 
+ RuntimeControl RuntimeBridge::make_control(const FeatureState& s) const {
+     RuntimeControl c{};
++    c.hitbox_mode=static_cast<std::uint32_t>(std::clamp(s.hitbox_diag_mode,0,3));
+     auto set=[&](bool on,std::uint64_t f){ if(on)c.flags|=f; };
+     set(s.esp_v2,RF_ESP); set(s.esp_v2_box,RF_ESP_BOX); set(s.esp_v2_line,RF_ESP_LINE);
+     set(s.esp_v2_name,RF_ESP_NAME); set(s.esp_v2_health,RF_ESP_HEALTH); set(s.esp_v2_team,RF_ESP_TEAM);
+===== v25_port/feature_state.hpp =====
+--- /mnt/data/analysis_stable/waydroid-project-v25-x86_64-esp-hitbox-v7/v25_port/feature_state.hpp	2026-08-16 20:22:42.000000000 +0000
++++ /mnt/data/stable-error8720-diagnostic-v11/v25_port/feature_state.hpp	2026-08-17 01:12:16.367507347 +0000
+@@ -34,6 +34,7 @@
+     float magnetic_speed = 1.5f;
+ 
+     // Hitboxes
++    int hitbox_diag_mode = 0; // 0 full, 1 native-only, 2 ray-only, 3 threshold-only
+     bool hitbox = false;
+     float hitbox_multiplier = 1.0f;
+     float hitbox_base = 1.0f;
+===== v25_port/menu.cpp =====
+--- /mnt/data/analysis_stable/waydroid-project-v25-x86_64-esp-hitbox-v7/v25_port/menu.cpp	2026-08-16 21:41:00.000000000 +0000
++++ /mnt/data/stable-error8720-diagnostic-v11/v25_port/menu.cpp	2026-08-17 01:13:45.056228477 +0000
+@@ -77,6 +77,12 @@
+ 
+ void draw_hitboxes(FeatureController& c) {
+     auto& s = c.state();
++    ImGui::SeparatorText("Diagnostico Error 8720");
++    const char* hitbox_modes[] = {"Full (stable original)", "Native-only / telemetria", "Ray expansion only", "Threshold expansion only"};
++    if (ImGui::Combo("Modo dos hooks de hitbox", &s.hitbox_diag_mode, hitbox_modes, 4)) {
++        mark(c, "Hitbox Head"); mark(c, "Hitbox Chest"); mark(c, "Hitbox Legs");
++    }
++    ImGui::TextDisabled("Native-only mantem os hooks/counters, mas nunca transforma MISS nativo em HIT.");
+     ImGui::SeparatorText("Head");
+     if (ImGui::Checkbox("Expand head hitbox", &s.hitbox)) { if(s.hitbox&&s.hitbox_base*s.hitbox_multiplier<=1.0f)s.hitbox_multiplier=3.0f; mark(c, "Hitbox Head"); }
+     if (ImGui::SliderFloat("Head base", &s.hitbox_base, 0.1f, 10.0f, "%.2f")) mark(c, "Hitbox Head");
+@@ -261,7 +267,7 @@
+     ImGui::Text("Runtime: %s", c.runtime_detail().c_str());
+     RuntimeStatus runtime{};
+     if (c.runtime_status(runtime)) {
+-        ImGui::Text("Hooks: 0x%X (esperado v7: 0xFF) | actors: %u | roster: %u | projected: %u",
++        ImGui::Text("Hooks: 0x%X (esperado v11: 0xFF) | actors: %u | roster: %u | projected: %u",
+                     runtime.hook_bits, runtime.last_actor_count, runtime.last_roster_count, runtime.last_projected_count);
+         ImGui::Text("Manager: 0x%llX src=%u | camera: 0x%llX | %dx%d",
+                     (unsigned long long)runtime.manager, runtime.manager_source,
+@@ -275,9 +281,25 @@
+         ImGui::Text("Hitbox policy=%u | entries=%u geometry=%u | bodyparts=0x%08X | miss=%u expanded=%u",
+                     runtime.policy_entries, runtime.hitbox_entries_seen, runtime.geometry_entries_seen,
+                     runtime.bodypart_mask, runtime.policy_misses, runtime.expanded_hits);
++        ImGui::Text("Ray: native hit=%u miss=%u expanded=%u | Threshold: native hit=%u miss=%u expanded=%u",
++                    runtime.native_true_ray, runtime.native_miss_ray, runtime.expanded_true_ray,
++                    runtime.native_true_threshold, runtime.native_miss_threshold, runtime.expanded_true_threshold);
++        ImGui::Text("Sound hook: seen=%u captured=%u skipped=%u",
++                    runtime.sound_events_seen, runtime.sound_events_captured, runtime.sound_events_skipped);
++        ImGui::SeparatorText("Error 8720 watcher");
++        if (runtime.error8720_global_nonnull) {
++            ImGui::TextColored(ImVec4(1,0.35f,0.2f,1), "GLOBAL ERROR ATIVO: %s", runtime.error8720_global_text[0]?runtime.error8720_global_text:"<string nao copiada>");
++        } else {
++            ImGui::TextColored(ImVec4(0.4f,1,0.55f,1), "Global Error8720: NULL");
++        }
++        ImGui::Text("Source global: %s | ptr=0x%llX | sink ptr=0x%llX",
++                    runtime.error8720_source_text[0]?runtime.error8720_source_text:(runtime.error8720_source_nonnull?"<nonnull>":"NULL"),
++                    (unsigned long long)runtime.error8720_source_ptr,(unsigned long long)runtime.error8720_global_ptr);
++        if (runtime.error8720_global_nonnull && runtime.last_expanded_ms)
++            ImGui::TextColored(ImVec4(1,0.72f,0.2f,1), "Correlacione o primeiro GLOBAL ERROR com last_expanded_ms=%llu.", (unsigned long long)runtime.last_expanded_ms);
+         ImGui::TextDisabled("manager src: 1=GetActorValues 2=GetCurrentActor 3=RegisterActor 4=singleton direto");
+         if ((runtime.hook_bits & 0xFFu) != 0xFFu)
+-            ImGui::TextColored(ImVec4(1,0.45f,0.25f,1), "Diagnostico: algum hook v7 nao foi instalado.");
++            ImGui::TextColored(ImVec4(1,0.45f,0.25f,1), "Diagnostico: algum hook v11 nao foi instalado.");
+         else if (!runtime.control_flags)
+             ImGui::TextColored(ImVec4(1,0.72f,0.2f,1), "Diagnostico: controle ainda nao chegou ao payload. Confirme o PID host mapeado.");
+         else if (!runtime.calls_late_update)
+===== tools/inject_v25_runtime.sh =====
+--- /mnt/data/analysis_stable/waydroid-project-v25-x86_64-esp-hitbox-v7/tools/inject_v25_runtime.sh	2026-08-16 21:36:18.000000000 +0000
++++ /mnt/data/stable-error8720-diagnostic-v11/tools/inject_v25_runtime.sh	2026-08-17 01:14:15.359633393 +0000
+@@ -68,8 +68,8 @@
+     exit 32
+ fi
+ if ! grep -Eqi "installed pid=${pid} .*hooks=0x0*ff\b" <<<"${runtime_logs}"; then
+-    echo "ERRO: runtime iniciou, mas os oito hooks ESP/hitbox nao fecharam em 0x7F." >&2
++    echo "ERRO: runtime iniciou, mas os oito hooks ESP/hitbox nao fecharam em 0xFF." >&2
+     echo "Nao marque a injecao como funcional; consulte hook_error/status." >&2
+     exit 33
+ fi
+-echo "OK: runtime v7 ativo, JNI_OnLoad executado e hooks=0xFF."
++echo "OK: runtime v11 ativo, JNI_OnLoad executado e hooks=0xFF."
+===== tools/v25_runtime_diag.sh =====
+--- /mnt/data/analysis_stable/waydroid-project-v25-x86_64-esp-hitbox-v7/tools/v25_runtime_diag.sh	2026-08-16 21:40:44.000000000 +0000
++++ /mnt/data/stable-error8720-diagnostic-v11/tools/v25_runtime_diag.sh	2026-08-17 01:14:15.371090949 +0000
+@@ -13,11 +13,11 @@
+ printf '%s\n' "$logs"
+ echo '--- diagnostico rapido ---'
+ if ! grep -Eqi "installed pid=$pid .*hooks=0x0*ff\b" <<<"$logs"; then
+-  echo 'FAIL hooks: esperado runtime v7 com hooks=0xFF.'
++  echo 'FAIL hooks: esperado runtime v11 com hooks=0xFF.'
+ fi
+ telemetry="$(grep 'telemetry flags=' <<<"$logs" | tail -n 1 || true)"
+ if [[ -z "$telemetry" ]]; then
+-  echo 'SEM TELEMETRIA: LateUpdate pode nao estar executando ou o payload v7 ainda nao esta carregado.'
++  echo 'SEM TELEMETRIA: LateUpdate pode nao estar executando ou o payload v11 ainda nao esta carregado.'
+   exit 0
+ fi
+ printf 'latest: %s\n' "$telemetry"
+===== README.md =====
+--- /mnt/data/analysis_stable/waydroid-project-v25-x86_64-esp-hitbox-v7/README.md	2026-08-16 21:43:14.000000000 +0000
++++ /mnt/data/stable-error8720-diagnostic-v11/README.md	2026-08-17 01:24:17.667693147 +0000
+@@ -328,3 +328,19 @@
+ ```
+ 
+ A linha `telemetry` mostra manager/roster/projection, calls dos hooks e policy/bodyparts da hitbox. Consulte `docs/ESP_HITBOX_MANAGER_TELEMETRY_V7.md`.
++
++## Diagnóstico `Error 8720` (v11)
++
++Esta revisão adiciona isolamento estático/runtime para o erro:
++
++`1.80.0.f3358 Exception: Error 8720 O2E0509941.Update ()`
++
++A engenharia reversa x86_64 confirmou `O2E0509941.Update @ 0x16EA30F` e o throw deliberado quando o estado interno vale `2` e o erro global está preenchido. Consulte `docs/ERROR_8720_STATIC_ANALYSIS_V11.md`.
++
++Na aba Hitbox use `Modo dos hooks de hitbox` para testar `Native-only`, `Ray expansion only` e `Threshold expansion only`. A telemetria mostra hits nativos/expandidos e os valores fonte/global associados à cadeia do Error8720.
++
++Validação reproduzível:
++
++```bash
++./tools/run_error8720_validation_v11.sh
++```

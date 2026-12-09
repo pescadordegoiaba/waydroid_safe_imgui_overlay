@@ -1,0 +1,223 @@
+=== V26 MATCH HUB DISASSEMBLY ===
+
+--- MatchManager getter O95151E6A4 @ 0x16EE3CD ---
+
+lib/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+00000000016ee3cd <__start_il2cpp@@Base+0x28e35d>:
+ 16ee3cd:	50                   	push   rax
+ 16ee3ce:	80 3d 77 38 bc 01 00 	cmp    BYTE PTR [rip+0x1bc3877],0x0        # 32b1c4c <__cxa_unexpected_handler@@Base+0x2534>
+ 16ee3d5:	75 13                	jne    16ee3ea <__start_il2cpp@@Base+0x28e37a>
+ 16ee3d7:	48 8d 3d 62 d9 9a 01 	lea    rdi,[rip+0x19ad962]        # 309bd40 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x11d4e8>
+ 16ee3de:	e8 38 44 c8 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 16ee3e3:	c6 05 62 38 bc 01 01 	mov    BYTE PTR [rip+0x1bc3862],0x1        # 32b1c4c <__cxa_unexpected_handler@@Base+0x2534>
+ 16ee3ea:	48 8d 05 4f d9 9a 01 	lea    rax,[rip+0x19ad94f]        # 309bd40 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x11d4e8>
+ 16ee3f1:	48 8b 38             	mov    rdi,QWORD PTR [rax]
+ 16ee3f4:	58                   	pop    rax
+ 16ee3f5:	e9 9c d4 50 00       	jmp    1bfb896 <__start_il2cpp@@Base+0x79b826>
+ 16ee3fa:	41 56                	push   r14
+ 16ee3fc:	53                   	push   rbx
+ 16ee3fd:	50                   	push   rax
+ 16ee3fe:	80 3d f5 37 bc 01 00 	cmp    BYTE PTR [rip+0x1bc37f5],0x0        # 32b1bfa <__cxa_unexpected_handler@@Base+0x24e2>
+ 16ee405:	75 13                	jne    16ee41a <__start_il2cpp@@Base+0x28e3aa>
+ 16ee407:	48 8d 3d fa 95 98 01 	lea    rdi,[rip+0x19895fa]        # 3077a08 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xf91b0>
+ 16ee40e:	e8 08 44 c8 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 16ee413:	c6 05 e0 37 bc 01 01 	mov    BYTE PTR [rip+0x1bc37e0],0x1        # 32b1bfa <__cxa_unexpected_handler@@Base+0x24e2>
+ 16ee41a:	4c 8d 35 e7 95 98 01 	lea    r14,[rip+0x19895e7]        # 3077a08 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xf91b0>
+ 16ee421:	49 8b 3e             	mov    rdi,QWORD PTR [r14]
+ 16ee424:	e8 25 46 c8 ff       	call   1372a4e <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e20f>
+ 16ee429:	48 89 c3             	mov    rbx,rax
+ 16ee42c:	48 89 c7             	mov    rdi,rax
+ 16ee42f:	31 f6                	xor    esi,esi
+ 16ee431:	e8 ec 23 9e 00       	call   20d0822 <__start_il2cpp@@Base+0xc707b2>
+ 16ee436:	49 8b 06             	mov    rax,QWORD PTR [r14]
+ 16ee439:	48 8b 80 b8 00 00 00 	mov    rax,QWORD PTR [rax+0xb8]
+ 16ee440:	48 89 18             	mov    QWORD PTR [rax],rbx
+ 16ee443:	49 8b 06             	mov    rax,QWORD PTR [r14]
+ 16ee446:	48 8b b8 b8 00 00 00 	mov    rdi,QWORD PTR [rax+0xb8]
+ 16ee44d:	48 89 de             	mov    rsi,rbx
+
+--- MatchManager.StartMatchmaking O4DF85C72A @ 0x16FBF92 ---
+
+lib/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+00000000016fbf92 <__start_il2cpp@@Base+0x29bf22>:
+ 16fbf92:	55                   	push   rbp
+ 16fbf93:	53                   	push   rbx
+ 16fbf94:	50                   	push   rax
+ 16fbf95:	89 f5                	mov    ebp,esi
+ 16fbf97:	48 89 fb             	mov    rbx,rdi
+ 16fbf9a:	80 3d cc 5c bb 01 00 	cmp    BYTE PTR [rip+0x1bb5ccc],0x0        # 32b1c6d <__cxa_unexpected_handler@@Base+0x2555>
+ 16fbfa1:	75 13                	jne    16fbfb6 <__start_il2cpp@@Base+0x29bf46>
+ 16fbfa3:	48 8d 3d 0e af 9d 01 	lea    rdi,[rip+0x19daf0e]        # 30d6eb8 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x158660>
+ 16fbfaa:	e8 6c 68 c7 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 16fbfaf:	c6 05 b7 5c bb 01 01 	mov    BYTE PTR [rip+0x1bb5cb7],0x1        # 32b1c6d <__cxa_unexpected_handler@@Base+0x2555>
+ 16fbfb6:	48 8d 74 24 07       	lea    rsi,[rsp+0x7]
+ 16fbfbb:	40 88 2e             	mov    BYTE PTR [rsi],bpl
+ 16fbfbe:	48 8d 05 0b 94 bc 01 	lea    rax,[rip+0x1bc940b]        # 32c53d0 <__cxa_unexpected_handler@@Base+0x15cb8>
+ 16fbfc5:	48 8b 78 28          	mov    rdi,QWORD PTR [rax+0x28]
+ 16fbfc9:	e8 ae 69 c7 ff       	call   137297c <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e13d>
+ 16fbfce:	48 8d 0d e3 ae 9d 01 	lea    rcx,[rip+0x19daee3]        # 30d6eb8 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x158660>
+ 16fbfd5:	48 8b 39             	mov    rdi,QWORD PTR [rcx]
+ 16fbfd8:	48 89 c6             	mov    rsi,rax
+ 16fbfdb:	31 d2                	xor    edx,edx
+ 16fbfdd:	e8 7d 95 81 00       	call   1f1555f <__start_il2cpp@@Base+0xab54ef>
+ 16fbfe2:	48 89 c7             	mov    rdi,rax
+ 16fbfe5:	31 f6                	xor    esi,esi
+ 16fbfe7:	e8 e2 6b 22 00       	call   1922bce <__start_il2cpp@@Base+0x4c2b5e>
+ 16fbfec:	40 84 ed             	test   bpl,bpl
+ 16fbfef:	74 13                	je     16fc004 <__start_il2cpp@@Base+0x29bf94>
+ 16fbff1:	48 83 7b 40 00       	cmp    QWORD PTR [rbx+0x40],0x0
+ 16fbff6:	7f 19                	jg     16fc011 <__start_il2cpp@@Base+0x29bfa1>
+ 16fbff8:	48 89 df             	mov    rdi,rbx
+ 16fbffb:	31 f6                	xor    esi,esi
+ 16fbffd:	e8 05 b2 ff ff       	call   16f7207 <__start_il2cpp@@Base+0x297197>
+ 16fc002:	eb 2c                	jmp    16fc030 <__start_il2cpp@@Base+0x29bfc0>
+ 16fc004:	31 ff                	xor    edi,edi
+ 16fc006:	e8 23 f5 47 00       	call   1b7b52e <__start_il2cpp@@Base+0x71b4be>
+ 16fc00b:	48 98                	cdqe
+ 16fc00d:	48 89 43 40          	mov    QWORD PTR [rbx+0x40],rax
+ 16fc011:	48 89 df             	mov    rdi,rbx
+ 16fc014:	be 01 00 00 00       	mov    esi,0x1
+ 16fc019:	e8 e9 b1 ff ff       	call   16f7207 <__start_il2cpp@@Base+0x297197>
+ 16fc01e:	48 89 df             	mov    rdi,rbx
+ 16fc021:	e8 6f d5 ff ff       	call   16f9595 <__start_il2cpp@@Base+0x299525>
+ 16fc026:	48 89 c7             	mov    rdi,rax
+ 16fc029:	31 f6                	xor    esi,esi
+ 16fc02b:	e8 ac ce 31 00       	call   1a18edc <__start_il2cpp@@Base+0x5b8e6c>
+ 16fc030:	48 83 c4 08          	add    rsp,0x8
+ 16fc034:	5b                   	pop    rbx
+ 16fc035:	5d                   	pop    rbp
+ 16fc036:	c3                   	ret
+
+--- MatchManager ctor @ 0x16FD3E4 ---
+
+lib/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+00000000016fd3e4 <__start_il2cpp@@Base+0x29d374>:
+ 16fd3e4:	55                   	push   rbp
+ 16fd3e5:	41 56                	push   r14
+ 16fd3e7:	53                   	push   rbx
+ 16fd3e8:	48 83 ec 10          	sub    rsp,0x10
+ 16fd3ec:	48 89 fb             	mov    rbx,rdi
+ 16fd3ef:	80 3d 7f 48 bb 01 00 	cmp    BYTE PTR [rip+0x1bb487f],0x0        # 32b1c75 <__cxa_unexpected_handler@@Base+0x255d>
+ 16fd3f6:	75 2b                	jne    16fd423 <__start_il2cpp@@Base+0x29d3b3>
+ 16fd3f8:	48 8d 3d 21 8c 97 01 	lea    rdi,[rip+0x1978c21]        # 3076020 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xf77c8>
+ 16fd3ff:	e8 17 54 c7 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 16fd404:	48 8d 3d fd 45 9b 01 	lea    rdi,[rip+0x19b45fd]        # 30b1a08 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x1331b0>
+ 16fd40b:	e8 0b 54 c7 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 16fd410:	48 8d 3d 21 be 99 01 	lea    rdi,[rip+0x199be21]        # 3099238 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x11a9e0>
+ 16fd417:	e8 ff 53 c7 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 16fd41c:	c6 05 52 48 bb 01 01 	mov    BYTE PTR [rip+0x1bb4852],0x1        # 32b1c75 <__cxa_unexpected_handler@@Base+0x255d>
+ 16fd423:	4c 8d 35 de 45 9b 01 	lea    r14,[rip+0x19b45de]        # 30b1a08 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x1331b0>
+ 16fd42a:	49 8b 36             	mov    rsi,QWORD PTR [r14]
+ 16fd42d:	31 ed                	xor    ebp,ebp
+ 16fd42f:	48 8d 7c 24 0e       	lea    rdi,[rsp+0xe]
+ 16fd434:	40 88 2f             	mov    BYTE PTR [rdi],bpl
+ 16fd437:	e8 a0 2f 57 00       	call   1c703dc <__start_il2cpp@@Base+0x81036c>
+ 16fd43c:	48 8d bb d0 00 00 00 	lea    rdi,[rbx+0xd0]
+ 16fd443:	48 89 83 d0 00 00 00 	mov    QWORD PTR [rbx+0xd0],rax
+ 16fd44a:	48 89 c6             	mov    rsi,rax
+ 16fd44d:	e8 6d 53 c7 ff       	call   13727bf <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89df80>
+ 16fd452:	49 8b 36             	mov    rsi,QWORD PTR [r14]
+ 16fd455:	48 8d 7c 24 0f       	lea    rdi,[rsp+0xf]
+ 16fd45a:	40 88 2f             	mov    BYTE PTR [rdi],bpl
+ 16fd45d:	e8 7a 2f 57 00       	call   1c703dc <__start_il2cpp@@Base+0x81036c>
+ 16fd462:	48 8d bb d8 00 00 00 	lea    rdi,[rbx+0xd8]
+ 16fd469:	48 89 83 d8 00 00 00 	mov    QWORD PTR [rbx+0xd8],rax
+ 16fd470:	48 89 c6             	mov    rsi,rax
+ 16fd473:	e8 47 53 c7 ff       	call   13727bf <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89df80>
+ 16fd478:	4c 8d 35 a1 8b 97 01 	lea    r14,[rip+0x1978ba1]        # 3076020 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xf77c8>
+ 16fd47f:	49 8b 3e             	mov    rdi,QWORD PTR [r14]
+ 16fd482:	83 bf e4 00 00 00 00 	cmp    DWORD PTR [rdi+0xe4],0x0
+ 16fd489:	75 08                	jne    16fd493 <__start_il2cpp@@Base+0x29d423>
+ 16fd48b:	e8 e2 54 c7 ff       	call   1372972 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e133>
+ 16fd490:	49 8b 3e             	mov    rdi,QWORD PTR [r14]
+ 16fd493:	48 8b 87 b8 00 00 00 	mov    rax,QWORD PTR [rdi+0xb8]
+ 16fd49a:	48 8b 30             	mov    rsi,QWORD PTR [rax]
+ 16fd49d:	48 8d bb e0 00 00 00 	lea    rdi,[rbx+0xe0]
+ 16fd4a4:	48 89 b3 e0 00 00 00 	mov    QWORD PTR [rbx+0xe0],rsi
+ 16fd4ab:	e8 0f 53 c7 ff       	call   13727bf <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89df80>
+
+--- OnMatchmakingParametersUpdated O44223F6A1 @ 0x16FEAFA ---
+
+lib/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+00000000016feafa <__start_il2cpp@@Base+0x29ea8a>:
+ 16feafa:	41 57                	push   r15
+ 16feafc:	41 56                	push   r14
+ 16feafe:	53                   	push   rbx
+ 16feaff:	48 83 ec 10          	sub    rsp,0x10
+ 16feb03:	49 89 d6             	mov    r14,rdx
+ 16feb06:	48 89 fb             	mov    rbx,rdi
+ 16feb09:	80 3d 6a 31 bb 01 00 	cmp    BYTE PTR [rip+0x1bb316a],0x0        # 32b1c7a <__cxa_unexpected_handler@@Base+0x2562>
+ 16feb10:	75 43                	jne    16feb55 <__start_il2cpp@@Base+0x29eae5>
+ 16feb12:	48 8d 3d 57 68 9a 01 	lea    rdi,[rip+0x19a6857]        # 30a5370 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x126b18>
+ 16feb19:	e8 fd 3c c7 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 16feb1e:	48 8d 3d 7b bf 96 01 	lea    rdi,[rip+0x196bf7b]        # 306aaa0 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xec248>
+ 16feb25:	e8 f1 3c c7 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 16feb2a:	48 8d 3d 3f c2 96 01 	lea    rdi,[rip+0x196c23f]        # 306ad70 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xec518>
+ 16feb31:	e8 e5 3c c7 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 16feb36:	48 8d 3d 83 e4 96 01 	lea    rdi,[rip+0x196e483]        # 306cfc0 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xee768>
+ 16feb3d:	e8 d9 3c c7 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 16feb42:	48 8d 3d 3f 83 9d 01 	lea    rdi,[rip+0x19d833f]        # 30d6e88 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x158630>
+ 16feb49:	e8 cd 3c c7 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 16feb4e:	c6 05 25 31 bb 01 01 	mov    BYTE PTR [rip+0x1bb3125],0x1        # 32b1c7a <__cxa_unexpected_handler@@Base+0x2562>
+ 16feb55:	c6 44 24 06 00       	mov    BYTE PTR [rsp+0x6],0x0
+ 16feb5a:	4c 8b 7b 18          	mov    r15,QWORD PTR [rbx+0x18]
+ 16feb5e:	4d 85 ff             	test   r15,r15
+ 16feb61:	0f 84 28 01 00 00    	je     16fec8f <__start_il2cpp@@Base+0x29ec1f>
+ 16feb67:	48 8d 05 52 e4 96 01 	lea    rax,[rip+0x196e452]        # 306cfc0 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xee768>
+ 16feb6e:	48 8b 30             	mov    rsi,QWORD PTR [rax]
+ 16feb71:	49 8b 07             	mov    rax,QWORD PTR [r15]
+ 16feb74:	0f b7 88 2e 01 00 00 	movzx  ecx,WORD PTR [rax+0x12e]
+ 16feb7b:	48 85 c9             	test   rcx,rcx
+ 16feb7e:	74 1b                	je     16feb9b <__start_il2cpp@@Base+0x29eb2b>
+ 16feb80:	48 8b 90 b0 00 00 00 	mov    rdx,QWORD PTR [rax+0xb0]
+ 16feb87:	c1 e1 04             	shl    ecx,0x4
+ 16feb8a:	31 ff                	xor    edi,edi
+ 16feb8c:	48 39 34 3a          	cmp    QWORD PTR [rdx+rdi*1],rsi
+ 16feb90:	74 18                	je     16febaa <__start_il2cpp@@Base+0x29eb3a>
+ 16feb92:	48 83 c7 10          	add    rdi,0x10
+ 16feb96:	48 39 f9             	cmp    rcx,rdi
+ 16feb99:	75 f1                	jne    16feb8c <__start_il2cpp@@Base+0x29eb1c>
+ 16feb9b:	4c 89 ff             	mov    rdi,r15
+ 16feb9e:	ba 02 00 00 00       	mov    edx,0x2
+ 16feba3:	e8 4a c5 ca ff       	call   13ab0f2 <GlobalizationNative_GetTimeZoneDisplayName@@Base+0xeac2>
+ 16feba8:	eb 17                	jmp    16febc1 <__start_il2cpp@@Base+0x29eb51>
+ 16febaa:	8b 4c 3a 08          	mov    ecx,DWORD PTR [rdx+rdi*1+0x8]
+ 16febae:	83 c1 02             	add    ecx,0x2
+ 16febb1:	48 63 c9             	movsxd rcx,ecx
+ 16febb4:	48 c1 e1 04          	shl    rcx,0x4
+ 16febb8:	48 01 c8             	add    rax,rcx
+ 16febbb:	48 05 38 01 00 00    	add    rax,0x138
+ 16febc1:	48 8b 70 08          	mov    rsi,QWORD PTR [rax+0x8]
+ 16febc5:	4c 89 ff             	mov    rdi,r15
+ 16febc8:	ff 10                	call   QWORD PTR [rax]
+ 16febca:	48 8d 7c 24 08       	lea    rdi,[rsp+0x8]
+ 16febcf:	48 89 07             	mov    QWORD PTR [rdi],rax
+ 16febd2:	4c 8d 7c 24 06       	lea    r15,[rsp+0x6]
+ 16febd7:	4c 89 f6             	mov    rsi,r14
+ 16febda:	4c 89 fa             	mov    rdx,r15
+ 16febdd:	31 c9                	xor    ecx,ecx
+ 16febdf:	e8 79 fb 46 00       	call   1b6e75d <__start_il2cpp@@Base+0x70e6ed>
+ 16febe4:	41 8a 07             	mov    al,BYTE PTR [r15]
+ 16febe7:	48 8d 74 24 07       	lea    rsi,[rsp+0x7]
+ 16febec:	88 06                	mov    BYTE PTR [rsi],al
+ 16febee:	48 8d 05 db 67 bc 01 	lea    rax,[rip+0x1bc67db]        # 32c53d0 <__cxa_unexpected_handler@@Base+0x15cb8>
+ 16febf5:	48 8b 78 28          	mov    rdi,QWORD PTR [rax+0x28]
+ 16febf9:	e8 7e 3d c7 ff       	call   137297c <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e13d>
+ 16febfe:	48                   	rex.W
+ 16febff:	8d                   	.byte 0x8d

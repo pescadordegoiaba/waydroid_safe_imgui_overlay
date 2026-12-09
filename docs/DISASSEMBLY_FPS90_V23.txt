@@ -1,0 +1,39 @@
+=== Application.set_targetFrameRate @ 0x2A5FAF4 ===
+
+/mnt/data/stable-engine-patch-v23/engine_patches/original/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+0000000002a5faf4 <__start_il2cpp@@Base+0x15ffa84>:
+ 2a5faf4:	53                   	push   rbx
+ 2a5faf5:	89 fb                	mov    ebx,edi
+ 2a5faf7:	48 8b 05 ea da 85 00 	mov    rax,QWORD PTR [rip+0x85daea]        # 32bd5e8 <__cxa_unexpected_handler@@Base+0xded0>
+ 2a5fafe:	48 85 c0             	test   rax,rax
+ 2a5fb01:	75 13                	jne    2a5fb16 <__start_il2cpp@@Base+0x15ffaa6>
+ 2a5fb03:	48 8d 3d f5 38 e0 fd 	lea    rdi,[rip+0xfffffffffde038f5]        # 8633ff <_ZTSNSt6__ndk117bad_function_callE@@Base-0x26a379>
+ 2a5fb0a:	e8 cc 2c 91 fe       	call   13727db <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89df9c>
+ 2a5fb0f:	48 89 05 d2 da 85 00 	mov    QWORD PTR [rip+0x85dad2],rax        # 32bd5e8 <__cxa_unexpected_handler@@Base+0xded0>
+ 2a5fb16:	89 df                	mov    edi,ebx
+ 2a5fb18:	5b                   	pop    rbx
+ 2a5fb19:	ff e0                	jmp    rax
+
+=== QualitySettings.set_vSyncCount @ 0x2A7849E ===
+
+/mnt/data/stable-engine-patch-v23/engine_patches/original/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+0000000002a7849e <__start_il2cpp@@Base+0x161842e>:
+ 2a7849e:	53                   	push   rbx
+ 2a7849f:	89 fb                	mov    ebx,edi
+ 2a784a1:	48 8b 05 10 5d 84 00 	mov    rax,QWORD PTR [rip+0x845d10]        # 32be1b8 <__cxa_unexpected_handler@@Base+0xeaa0>
+ 2a784a8:	48 85 c0             	test   rax,rax
+ 2a784ab:	75 13                	jne    2a784c0 <__start_il2cpp@@Base+0x1618450>
+ 2a784ad:	48 8d 3d 8e 6e e0 fd 	lea    rdi,[rip+0xfffffffffde06e8e]        # 87f342 <_ZTSNSt6__ndk117bad_function_callE@@Base-0x24e436>
+ 2a784b4:	e8 22 a3 8f fe       	call   13727db <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89df9c>
+ 2a784b9:	48 89 05 f8 5c 84 00 	mov    QWORD PTR [rip+0x845cf8],rax        # 32be1b8 <__cxa_unexpected_handler@@Base+0xeaa0>
+ 2a784c0:	89 df                	mov    edi,ebx
+ 2a784c2:	5b                   	pop    rbx
+ 2a784c3:	ff e0                	jmp    rax

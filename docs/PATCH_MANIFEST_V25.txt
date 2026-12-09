@@ -1,0 +1,20 @@
+Critical Ops 1.80.0.f3358 x86_64 — Engine Patch V25
+
+Baseline libil2cpp SHA256:
+f7ce9e54602d131d177b5e6dacc7ad8b8cdc261259572af0d4d9142acf56ef30
+
+V25 libil2cpp SHA256:
+d99b5be076840cdf9390a8aabc96e5a13bdc2d7d56cafb99028f88f48c14bace
+
+libunity SHA256 (unchanged):
+54a51bced343b5b39d5f2698d2eb3ffb327fe74068a8f1fecdcb0693818d574d
+
+V25 patches:
+- V21 localized header NULL prethrow guard retained.
+- V22 localized teardown NullReference guards retained.
+- V19 unconditional 8720 branch bypass REMOVED.
+- Error 8720 throw block replaced with source/global latch consumption when state==2.
+- V24 caught-exception redirect to handler code 4 REMOVED.
+- O945EA4042 catch now clears parent busy and returns MoveNext=false directly.
+- V23 global NumberToString fallback remains REMOVED.
+- Runtime render target stays 90 FPS but enforcement is deferred while Camera.main is unavailable.

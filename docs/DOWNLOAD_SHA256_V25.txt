@@ -1,0 +1,2 @@
+d99b5be076840cdf9390a8aabc96e5a13bdc2d7d56cafb99028f88f48c14bace  libil2cpp-v25-fixed.so
+54a51bced343b5b39d5f2698d2eb3ffb327fe74068a8f1fecdcb0693818d574d  libunity-v25-verified.so

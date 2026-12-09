@@ -1,0 +1,23 @@
+original_sha256=f7ce9e54602d131d177b5e6dacc7ad8b8cdc261259572af0d4d9142acf56ef30
+v25_sha256=d99b5be076840cdf9390a8aabc96e5a13bdc2d7d56cafb99028f88f48c14bace
+diff_positions=99
+file_size=53100904
+
+0x1605A2D..0x1605A30 (4 bytes span)
+  original: 0f 84 a7 01
+  v25:      66 0f 1f 44
+0x16E65DE..0x16E65E1 (4 bytes span)
+  original: 3d b5 0a 98
+  v25:      05 7d e2 97
+0x16E65E3..0x16E6622 (64 bytes span)
+  original: e8 3e 82 c8 ff 48 89 c7 e8 5e 84 c8 ff 48 89 c3 48 8d 3d 86 56 9e 01 e8 27 82 c8 ff 48 89 df 48 89 c6 31 d2 e8 46 ba 9d 00 48 8d 3d 1d 18 9b 01 e8 0e 82 c8 ff 48 89 df 48 89 c6 e8 3d 83 c8 ff
+  v25:      48 8b 00 48 85 c0 74 13 48 8b 80 b8 00 00 00 48 85 c0 74 07 48 c7 00 00 00 00 00 31 ff e8 d3 7f f7 ff e9 2a 00 00 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90
+0x16E797C..0x16E798C (17 bytes span)
+  original: 85 db 0f 84 c0 fb ff ff 48 8d 7c 24 18 e8 e4 a0 b6
+  v25:      8b 04 24 48 8b 58 20 c6 43 20 00 31 c0 e9 c1 fe ff
+0x1A4237B..0x1A4237F (5 bytes span)
+  original: e8 df c6 92 ff
+  v25:      31 c0 5b c3 90
+0x1A42BAE..0x1A42BB2 (5 bytes span)
+  original: e8 ac be 92 ff
+  v25:      eb f1 90 90 90

@@ -1,0 +1,18 @@
+
+/mnt/data/stable-engine-patch-v21/engine_patches/patched/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+0000000001609a20 <__start_il2cpp@@Base+0x1a99b0>:
+ 1609a20:	01 01                	add    DWORD PTR [rcx],eax
+ 1609a22:	e8 6d 03 00 00       	call   1609d94 <__start_il2cpp@@Base+0x1a9d24>
+ 1609a27:	48 89 c3             	mov    rbx,rax
+ 1609a2a:	48 85 c0             	test   rax,rax
+ 1609a2d:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
+ 1609a33:	48 8d 05 96 d3 a5 01 	lea    rax,[rip+0x1a5d396]        # 3066dd0 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xe8578>
+ 1609a3a:	48 8b 38             	mov    rdi,QWORD PTR [rax]
+ 1609a3d:	be 09 00 00 00       	mov    esi,0x9
+ 1609a42:	e8                   	.byte 0xe8
+ 1609a43:	a6                   	cmps   BYTE PTR ds:[rsi],BYTE PTR es:[rdi]
+ 1609a44:	8e                   	.byte 0x8e

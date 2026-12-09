@@ -1,0 +1,66 @@
+=== Error8720 patch ===
+
+/mnt/data/libil2cpp-v20-fixed.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+00000000016ea5d3 <__start_il2cpp@@Base+0x28a563>:
+ 16ea5d3:	8a 43 21             	mov    al,BYTE PTR [rbx+0x21]
+ 16ea5d6:	74 4b                	je     16ea623 <__start_il2cpp@@Base+0x28a5b3>
+ 16ea5d8:	3c 02                	cmp    al,0x2
+ 16ea5da:	eb 58                	jmp    16ea634 <__start_il2cpp@@Base+0x28a5c4>
+ 16ea5dc:	48                   	rex.W
+ 16ea5dd:	8d                   	.byte 0x8d
+ 16ea5de:	3d                   	.byte 0x3d
+ 16ea5df:	b5 0a                	mov    ch,0xa
+ 16ea5e1:	98                   	cwde
+
+=== Postmatch cleanup patch ===
+
+/mnt/data/libil2cpp-v20-fixed.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+0000000001b8b88e <__start_il2cpp@@Base+0x72b81e>:
+ 1b8b88e:	4c 89 e1             	mov    rcx,r12
+ 1b8b891:	e8 cf f2 ff ff       	call   1b8ab65 <__start_il2cpp@@Base+0x72aaf5>
+ 1b8b896:	84 c0                	test   al,al
+ 1b8b898:	0f 85 a1 00 00 00    	jne    1b8b93f <__start_il2cpp@@Base+0x72b8cf>
+ 1b8b89e:	e9 7b 00 00 00       	jmp    1b8b91e <__start_il2cpp@@Base+0x72b8ae>
+ 1b8b8a3:	48 85 ff             	test   rdi,rdi
+ 1b8b8a6:	0f 84 62 07 00 00    	je     1b8c00e <__start_il2cpp@@Base+0x72bf9e>
+ 1b8b8ac:	48 8b 07             	mov    rax,QWORD PTR [rdi]
+ 1b8b8af:	48 8b b0 90 01 00 00 	mov    rsi,QWORD PTR [rax+0x190]
+ 1b8b8b6:	ff 90 88 01 00 00    	call   QWORD PTR [rax+0x188]
+ 1b8b8bc:	48 8d 0d bd 4f 54 01 	lea    rcx,[rip+0x1544fbd]        # 30d0880 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x152028>
+ 1b8b8c3:	48 8b 39             	mov    rdi,QWORD PTR [rcx]
+ 1b8b8c6:	48 89 c6             	mov    rsi,rax
+ 1b8b8c9:	31 d2                	xor    edx,edx
+ 1b8b8cb:	e8 15 be 38 00       	call   1f176e5 <__start_il2cpp@@Base+0xab7675>
+ 1b8b8d0:	48 89 c5             	mov    rbp,rax
+ 1b8b8d3:	48 8d 05 7e 60 4e 01 	lea    rax,[rip+0x14e607e]        # 3071958 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xf3100>
+ 1b8b8da:	48 8b 38             	mov    rdi,QWORD PTR [rax]
+ 1b8b8dd:	e8 6c 71 7e ff       	call   1372a4e <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e20f>
+ 1b8b8e2:	48 89 c3             	mov    rbx,rax
+ 1b8b8e5:	48 89 c7             	mov    rdi,rax
+ 1b8b8e8:	31 f6                	xor    esi,esi
+ 1b8b8ea:	48 89 ea             	mov    rdx,rbp
+ 1b8b8ed:	e8 3b f0 ff ff       	call   1b8a92d <__start_il2cpp@@Base+0x72a8bd>
+ 1b8b8f2:	48 8b 04 24          	mov    rax,QWORD PTR [rsp]
+ 1b8b8f6:	48 8b 70 28          	mov    rsi,QWORD PTR [rax+0x28]
+ 1b8b8fa:	48 8b 50 30          	mov    rdx,QWORD PTR [rax+0x30]
+ 1b8b8fe:	4c 89 ef             	mov    rdi,r13
+ 1b8b901:	48 89 d9             	mov    rcx,rbx
+ 1b8b904:	45 31 c0             	xor    r8d,r8d
+ 1b8b907:	e8 8c f4 ff ff       	call   1b8ad98 <__start_il2cpp@@Base+0x72ad28>
+ 1b8b90c:	49 8b 7d 38          	mov    rdi,QWORD PTR [r13+0x38]
+ 1b8b910:	48 85 ff             	test   rdi,rdi
+ 1b8b913:	0f 85 75 fe ff ff    	jne    1b8b78e <__start_il2cpp@@Base+0x72b71e>
+ 1b8b919:	e8 41 71 7e ff       	call   1372a5f <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e220>
+ 1b8b91e:	48 8b 04 24          	mov    rax,QWORD PTR [rsp]
+ 1b8b922:	c7                   	.byte 0xc7
+ 1b8b923:	40 10 ff             	adc    dil,dil
+ 1b8b926:	ff                   	(bad)
+ 1b8b927:	ff                   	.byte 0xff

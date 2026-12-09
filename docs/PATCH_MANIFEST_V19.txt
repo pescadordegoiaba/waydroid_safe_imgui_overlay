@@ -1,0 +1,10 @@
+Target build: Critical Ops 1.80.0.f3358 x86_64 / Unity 6000.3.13f1
+libil2cpp original SHA256: f7ce9e54602d131d177b5e6dacc7ad8b8cdc261259572af0d4d9142acf56ef30
+libil2cpp patched  SHA256: 71b44ef3919186147705aa3f1ce2dcf72f1ff01d055bc5b32080723b2fb7f13f
+Patch RVA: 0x16EA5DA
+Patch file offset: 0x16E65DA
+Old: 75 58 (JNE +0x58 -> 0x16EA634)
+New: EB 58 (JMP +0x58 -> 0x16EA634)
+libunity SHA256: 54a51bced343b5b39d5f2698d2eb3ffb327fe74068a8f1fecdcb0693818d574d
+libunity patch: NONE; verified byte-identical
+metadata SHA256: 213564d904565aac5e0bd0c27330a54243c3c9a5281eed10224b499427b4ac1d

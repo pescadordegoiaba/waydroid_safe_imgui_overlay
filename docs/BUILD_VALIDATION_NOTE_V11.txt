@@ -1,0 +1,8 @@
+Host/container validation:
+- android_runtime/v25_runtime.cpp host-sim compile: PASS
+- v25_port/runtime_bridge.cpp compile: PASS
+- static x86_64 RE verifier: PASS
+- hitbox math / ESP policy / manager resolution tests: PASS
+- Error8720 logic/mode simulation: PASS
+- full overlay CMake configure in this sandbox: NOT AVAILABLE because OpenGL/GLX development headers/libs are absent here.
+This is an environment dependency, not a C++ compile error in the changed runtime/bridge files.

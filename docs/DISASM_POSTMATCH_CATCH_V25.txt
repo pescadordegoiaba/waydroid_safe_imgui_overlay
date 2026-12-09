@@ -1,0 +1,41 @@
+
+engine_patches/patched/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+00000000016eb940 <__start_il2cpp@@Base+0x28b8d0>:
+ 16eb940:	eb 1c                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb942:	eb 1a                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb944:	eb 18                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb946:	eb 16                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb948:	eb 14                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb94a:	eb 12                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb94c:	eb 10                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb94e:	eb 0e                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb950:	eb 0c                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb952:	eb 0a                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb954:	eb 08                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb956:	eb 06                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb958:	eb 04                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb95a:	eb 02                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb95c:	eb 00                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb95e:	48 89 c3             	mov    rbx,rax
+ 16eb961:	83 fa 01             	cmp    edx,0x1
+ 16eb964:	75 33                	jne    16eb999 <__start_il2cpp@@Base+0x28b929>
+ 16eb966:	48 89 df             	mov    rdi,rbx
+ 16eb969:	e8 e2 12 70 01       	call   2decc50 <__cxa_begin_catch@plt>
+ 16eb96e:	48 8b 18             	mov    rbx,QWORD PTR [rax]
+ 16eb971:	48 89 5c 24 10       	mov    QWORD PTR [rsp+0x10],rbx
+ 16eb976:	e8 e5 12 70 01       	call   2decc60 <__cxa_end_catch@plt>
+ 16eb97b:	48 8b 04 24          	mov    rax,QWORD PTR [rsp]
+ 16eb97f:	48 8b 58 20          	mov    rbx,QWORD PTR [rax+0x20]
+ 16eb983:	c6 43 20 00          	mov    BYTE PTR [rbx+0x20],0x0
+ 16eb987:	31 c0                	xor    eax,eax
+ 16eb989:	e9 c1 fe ff ff       	jmp    16eb84f <__start_il2cpp@@Base+0x28b7df>
+ 16eb98e:	48 89 df             	mov    rdi,rbx
+ 16eb991:	e8 c3 70 c8 ff       	call   1372a59 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e21a>
+ 16eb996:	48 89 c3             	mov    rbx,rax
+ 16eb999:	48 8d 7c 24 10       	lea    rdi,[rsp+0x10]
+ 16eb99e:	e8                   	.byte 0xe8
+ 16eb99f:	1b                   	.byte 0x1b

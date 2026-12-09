@@ -1,0 +1,35 @@
+Critical Ops 1.80.0.f3358 x86_64 — V22 byte patch manifest
+
+ORIGINAL SHA256:
+f7ce9e54602d131d177b5e6dacc7ad8b8cdc261259572af0d4d9142acf56ef30
+
+V22 SHA256:
+04903a73dfd6f8838a0134c85188d02e7cd5a822c73a92a336e8f042395d5b08
+
+Patch A — Failed-to-build-header pre-throw suppression (V21 retained)
+RVA        0x1609A2D
+File off   0x1605A2D
+Original   0F 84 A7 01 00 00
+V22        66 0F 1F 44 00 00
+
+Patch B — Error 8720 fatal branch (V19 retained)
+RVA        0x16EA5DA
+File off   0x16E65DA
+Original   75 58
+V22        EB 58
+
+Patch C — O983EA8FC7 NULL this+0x70
+RVA        0x1A4637B
+File off   0x1A4237B
+Original   E8 DF C6 92 FF    ; call NullReference helper
+V22        31 C0 5B C3 90    ; xor eax,eax ; pop rbx ; ret ; nop
+
+Patch D — O8D9D24927 NULL this+0x78
+RVA        0x1A46BAE
+File off   0x1A42BAE
+Original   E8 AC BE 92 FF    ; call NullReference helper
+V22        EB F1 90 90 90    ; jmp 0x1A46BA1 ; nops
+
+Exactly 15 byte positions differ from the original ELF.
+No file-size change.
+No section/ELF-header change.

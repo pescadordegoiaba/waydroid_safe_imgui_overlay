@@ -1,0 +1,143 @@
+=== Critical Ops 1.80.0.f3358 / x86_64 / V25 ===
+
+[1] O2E0509941.Update -- error latch consume
+RVA 0x16EA30F
+Source TypeInfo slot: 0x3068860
+Central setter: 0x16625D8
+
+
+engine_patches/patched/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+00000000016ea5c0 <__start_il2cpp@@Base+0x28a550>:
+ 16ea5c0:	05 fb fc 97 01       	add    eax,0x197fcfb
+ 16ea5c5:	48 8b 00             	mov    rax,QWORD PTR [rax]
+ 16ea5c8:	48 8b 80 b8 00 00 00 	mov    rax,QWORD PTR [rax+0xb8]
+ 16ea5cf:	48 83 38 00          	cmp    QWORD PTR [rax],0x0
+ 16ea5d3:	8a 43 21             	mov    al,BYTE PTR [rbx+0x21]
+ 16ea5d6:	74 4b                	je     16ea623 <__start_il2cpp@@Base+0x28a5b3>
+ 16ea5d8:	3c 02                	cmp    al,0x2
+ 16ea5da:	75 58                	jne    16ea634 <__start_il2cpp@@Base+0x28a5c4>
+ 16ea5dc:	48 8d 05 7d e2 97 01 	lea    rax,[rip+0x197e27d]        # 3068860 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xea008>
+ 16ea5e3:	48 8b 00             	mov    rax,QWORD PTR [rax]
+ 16ea5e6:	48 85 c0             	test   rax,rax
+ 16ea5e9:	74 13                	je     16ea5fe <__start_il2cpp@@Base+0x28a58e>
+ 16ea5eb:	48 8b 80 b8 00 00 00 	mov    rax,QWORD PTR [rax+0xb8]
+ 16ea5f2:	48 85 c0             	test   rax,rax
+ 16ea5f5:	74 07                	je     16ea5fe <__start_il2cpp@@Base+0x28a58e>
+ 16ea5f7:	48 c7 00 00 00 00 00 	mov    QWORD PTR [rax],0x0
+ 16ea5fe:	31 ff                	xor    edi,edi
+ 16ea600:	e8 d3 7f f7 ff       	call   16625d8 <__start_il2cpp@@Base+0x202568>
+ 16ea605:	e9 2a 00 00 00       	jmp    16ea634 <__start_il2cpp@@Base+0x28a5c4>
+ 16ea60a:	90                   	nop
+ 16ea60b:	90                   	nop
+ 16ea60c:	90                   	nop
+ 16ea60d:	90                   	nop
+ 16ea60e:	90                   	nop
+ 16ea60f:	90                   	nop
+ 16ea610:	90                   	nop
+ 16ea611:	90                   	nop
+ 16ea612:	90                   	nop
+ 16ea613:	90                   	nop
+ 16ea614:	90                   	nop
+ 16ea615:	90                   	nop
+ 16ea616:	90                   	nop
+ 16ea617:	90                   	nop
+ 16ea618:	90                   	nop
+ 16ea619:	90                   	nop
+ 16ea61a:	90                   	nop
+ 16ea61b:	90                   	nop
+ 16ea61c:	90                   	nop
+ 16ea61d:	90                   	nop
+ 16ea61e:	90                   	nop
+ 16ea61f:	90                   	nop
+ 16ea620:	90                   	nop
+ 16ea621:	90                   	nop
+ 16ea622:	90                   	nop
+ 16ea623:	3c 02                	cmp    al,0x2
+ 16ea625:	75 0d                	jne    16ea634 <__start_il2cpp@@Base+0x28a5c4>
+ 16ea627:	83 fd 40             	cmp    ebp,0x40
+ 16ea62a:	75 08                	jne    16ea634 <__start_il2cpp@@Base+0x28a5c4>
+ 16ea62c:	48 89 df             	mov    rdi,rbx
+ 16ea62f:	e8 79 f3 ff ff       	call   16e99ad <__start_il2cpp@@Base+0x28993d>
+ 16ea634:	48 81 c4 80 00 00 00 	add    rsp,0x80
+ 16ea63b:	5b                   	pop    rbx
+ 16ea63c:	41 5c                	pop    r12
+ 16ea63e:	41 5e                	pop    r14
+
+[2] O945EA4042.OC666A4BD0 catch -- neutral finish
+Coroutine RVA 0x16EB0DA
+
+
+engine_patches/patched/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+00000000016eb940 <__start_il2cpp@@Base+0x28b8d0>:
+ 16eb940:	eb 1c                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb942:	eb 1a                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb944:	eb 18                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb946:	eb 16                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb948:	eb 14                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb94a:	eb 12                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb94c:	eb 10                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb94e:	eb 0e                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb950:	eb 0c                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb952:	eb 0a                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb954:	eb 08                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb956:	eb 06                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb958:	eb 04                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb95a:	eb 02                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb95c:	eb 00                	jmp    16eb95e <__start_il2cpp@@Base+0x28b8ee>
+ 16eb95e:	48 89 c3             	mov    rbx,rax
+ 16eb961:	83 fa 01             	cmp    edx,0x1
+ 16eb964:	75 33                	jne    16eb999 <__start_il2cpp@@Base+0x28b929>
+ 16eb966:	48 89 df             	mov    rdi,rbx
+ 16eb969:	e8 e2 12 70 01       	call   2decc50 <__cxa_begin_catch@plt>
+ 16eb96e:	48 8b 18             	mov    rbx,QWORD PTR [rax]
+ 16eb971:	48 89 5c 24 10       	mov    QWORD PTR [rsp+0x10],rbx
+ 16eb976:	e8 e5 12 70 01       	call   2decc60 <__cxa_end_catch@plt>
+ 16eb97b:	48 8b 04 24          	mov    rax,QWORD PTR [rsp]
+ 16eb97f:	48 8b 58 20          	mov    rbx,QWORD PTR [rax+0x20]
+ 16eb983:	c6 43 20 00          	mov    BYTE PTR [rbx+0x20],0x0
+ 16eb987:	31 c0                	xor    eax,eax
+ 16eb989:	e9 c1 fe ff ff       	jmp    16eb84f <__start_il2cpp@@Base+0x28b7df>
+ 16eb98e:	48 89 df             	mov    rdi,rbx
+ 16eb991:	e8 c3 70 c8 ff       	call   1372a59 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e21a>
+ 16eb996:	48 89 c3             	mov    rbx,rax
+ 16eb999:	48 8d 7c 24 10       	lea    rdi,[rsp+0x10]
+ 16eb99e:	e8                   	.byte 0xe8
+ 16eb99f:	1b                   	.byte 0x1b
+
+[3] Original V24 target 0x16EB836 -- NOT a neutral cleanup; calls handler(parent,4,0)
+
+
+engine_patches/original/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+00000000016eb820 <__start_il2cpp@@Base+0x28b7b0>:
+ 16eb820:	c6                   	(bad)
+ 16eb821:	e8 99 6f c8 ff       	call   13727bf <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89df80>
+ 16eb826:	48 8b 04 24          	mov    rax,QWORD PTR [rsp]
+ 16eb82a:	c7 40 10 02 00 00 00 	mov    DWORD PTR [rax+0x10],0x2
+ 16eb831:	41 b6 01             	mov    r14b,0x1
+ 16eb834:	eb 16                	jmp    16eb84c <__start_il2cpp@@Base+0x28b7dc>
+ 16eb836:	c6 43 20 00          	mov    BYTE PTR [rbx+0x20],0x0
+ 16eb83a:	45 31 f6             	xor    r14d,r14d
+ 16eb83d:	48 89 df             	mov    rdi,rbx
+ 16eb840:	be 04 00 00 00       	mov    esi,0x4
+ 16eb845:	31 d2                	xor    edx,edx
+ 16eb847:	e8 3b d2 ff ff       	call   16e8a87 <__start_il2cpp@@Base+0x288a17>
+ 16eb84c:	44 89 f0             	mov    eax,r14d
+ 16eb84f:	48 81 c4 a8 00 00 00 	add    rsp,0xa8
+ 16eb856:	5b                   	pop    rbx
+ 16eb857:	41 5c                	pop    r12
+ 16eb859:	41 5d                	pop    r13
+ 16eb85b:	41 5e                	pop    r14
+ 16eb85d:	41 5f                	pop    r15
+ 16eb85f:	5d                   	pop    rbp

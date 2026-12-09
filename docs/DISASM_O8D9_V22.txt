@@ -1,0 +1,59 @@
+
+/mnt/data/stable-engine-patch-v22/engine_patches/patched/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+0000000001a46b15 <__start_il2cpp@@Base+0x5e6aa5>:
+ 1a46b15:	41 56                	push   r14
+ 1a46b17:	53                   	push   rbx
+ 1a46b18:	50                   	push   rax
+ 1a46b19:	48 89 fb             	mov    rbx,rdi
+ 1a46b1c:	80 3d 7a d3 86 01 00 	cmp    BYTE PTR [rip+0x186d37a],0x0        # 32b3e9d <__cxa_unexpected_handler@@Base+0x4785>
+ 1a46b23:	75 13                	jne    1a46b38 <__start_il2cpp@@Base+0x5e6ac8>
+ 1a46b25:	48 8d 3d 0c 7f 62 01 	lea    rdi,[rip+0x1627f0c]        # 306ea38 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xf01e0>
+ 1a46b2c:	e8 ea bc 92 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 1a46b31:	c6 05 65 d3 86 01 01 	mov    BYTE PTR [rip+0x186d365],0x1        # 32b3e9d <__cxa_unexpected_handler@@Base+0x4785>
+ 1a46b38:	48 c7 04 24 00 00 00 	mov    QWORD PTR [rsp],0x0
+ 1a46b3f:	00 
+ 1a46b40:	4c 8b 73 78          	mov    r14,QWORD PTR [rbx+0x78]
+ 1a46b44:	48 89 df             	mov    rdi,rbx
+ 1a46b47:	e8 9f f7 ff ff       	call   1a462eb <__start_il2cpp@@Base+0x5e627b>
+ 1a46b4c:	4d 85 f6             	test   r14,r14
+ 1a46b4f:	74 5d                	je     1a46bae <__start_il2cpp@@Base+0x5e6b3e>
+ 1a46b51:	31 db                	xor    ebx,ebx
+ 1a46b53:	48 89 e2             	mov    rdx,rsp
+ 1a46b56:	4c 89 f7             	mov    rdi,r14
+ 1a46b59:	89 c6                	mov    esi,eax
+ 1a46b5b:	31 c9                	xor    ecx,ecx
+ 1a46b5d:	e8 24 ff ec ff       	call   1916a86 <__start_il2cpp@@Base+0x4b6a16>
+ 1a46b62:	84 c0                	test   al,al
+ 1a46b64:	74 3d                	je     1a46ba3 <__start_il2cpp@@Base+0x5e6b33>
+ 1a46b66:	48 8b 1c 24          	mov    rbx,QWORD PTR [rsp]
+ 1a46b6a:	48 85 db             	test   rbx,rbx
+ 1a46b6d:	74 32                	je     1a46ba1 <__start_il2cpp@@Base+0x5e6b31>
+ 1a46b6f:	48 8d 05 c2 7e 62 01 	lea    rax,[rip+0x1627ec2]        # 306ea38 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xf01e0>
+ 1a46b76:	48 8b 30             	mov    rsi,QWORD PTR [rax]
+ 1a46b79:	48 8b 03             	mov    rax,QWORD PTR [rbx]
+ 1a46b7c:	0f b6 8e 30 01 00 00 	movzx  ecx,BYTE PTR [rsi+0x130]
+ 1a46b83:	38 88 30 01 00 00    	cmp    BYTE PTR [rax+0x130],cl
+ 1a46b89:	72 0e                	jb     1a46b99 <__start_il2cpp@@Base+0x5e6b29>
+ 1a46b8b:	48 8b 80 c8 00 00 00 	mov    rax,QWORD PTR [rax+0xc8]
+ 1a46b92:	48 39 74 c8 f8       	cmp    QWORD PTR [rax+rcx*8-0x8],rsi
+ 1a46b97:	74 0a                	je     1a46ba3 <__start_il2cpp@@Base+0x5e6b33>
+ 1a46b99:	48 89 df             	mov    rdi,rbx
+ 1a46b9c:	e8 0c c2 92 ff       	call   1372dad <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e56e>
+ 1a46ba1:	31 db                	xor    ebx,ebx
+ 1a46ba3:	48 89 d8             	mov    rax,rbx
+ 1a46ba6:	48 83 c4 08          	add    rsp,0x8
+ 1a46baa:	5b                   	pop    rbx
+ 1a46bab:	41 5e                	pop    r14
+ 1a46bad:	c3                   	ret
+ 1a46bae:	eb f1                	jmp    1a46ba1 <__start_il2cpp@@Base+0x5e6b31>
+ 1a46bb0:	90                   	nop
+ 1a46bb1:	90                   	nop
+ 1a46bb2:	90                   	nop
+ 1a46bb3:	41 56                	push   r14
+ 1a46bb5:	53                   	push   rbx
+ 1a46bb6:	50                   	push   rax
+ 1a46bb7:	48                   	rex.W

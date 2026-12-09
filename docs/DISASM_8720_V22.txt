@@ -1,0 +1,15 @@
+
+/mnt/data/stable-engine-patch-v22/engine_patches/patched/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+00000000016ea5d3 <__start_il2cpp@@Base+0x28a563>:
+ 16ea5d3:	8a 43 21             	mov    al,BYTE PTR [rbx+0x21]
+ 16ea5d6:	74 4b                	je     16ea623 <__start_il2cpp@@Base+0x28a5b3>
+ 16ea5d8:	3c 02                	cmp    al,0x2
+ 16ea5da:	eb 58                	jmp    16ea634 <__start_il2cpp@@Base+0x28a5c4>
+ 16ea5dc:	48                   	rex.W
+ 16ea5dd:	8d                   	.byte 0x8d
+ 16ea5de:	3d                   	.byte 0x3d
+ 16ea5df:	b5                   	.byte 0xb5

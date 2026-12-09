@@ -1,0 +1,27 @@
+Resolved stack / metadata:
+O5E58190F6.OCF3526ADE     token=0x06003CD6 RVA=0x1609924
+O5E58190F6.OB10983347     token=0x06003CD9 RVA=0x16099E3
+O5E58190F6.O793D3EBA1     token=0x06003CDC RVA=0x1609D94
+OC2FE067E9.O64E2E6664.O23A8A9672 token=0x060039AC RVA=0x15C9457
+O59C03B747.OC1E08A665.OB5AC11CBB token=0x0600001D RVA=0x1B8AB65
+O59C03B747.O8A58FD3A4.OC666A4BD0 token=0x0600002E RVA=0x1B8B56E
+
+Header helper dependency:
+O760C14C0E.O760C14C0E.O6B04CFE39 RVA=0x18AE99D
+ -> O760C14C0E.OF9A7B35A9.O6B04CFE39 RVA=0x189A983
+The 64-byte snapshot is copied into O793D3EBA1; field +0x18 is returned.
+If +0x18 is null, OB10983347 enters its fatal header-failure block.
+
+Patched coroutine failure edge:
+1B8B891 call 1B8AB65
+1B8B896 test al,al
+1B8B898 jne  1B8B93F   ; success remains unchanged
+1B8B89E jmp  1B8B91E   ; V20 failure cleanup
+
+Existing cleanup:
+1B8B91E mov rax,[rsp]
+1B8B922 mov dword ptr [rax+0x10],-1
+1B8B929 mov rax,[rax+0x20]
+1B8B936 mov byte ptr [rax+0x40],0
+1B8B93A jmp 1B8C002
+1B8C002 xor eax,eax     ; MoveNext false / finished

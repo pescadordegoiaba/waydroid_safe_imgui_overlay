@@ -1,0 +1,24 @@
+=== x86_64 hitbox facts used by v16 ===
+
+Geometry::Ray @ 0x1A285DB
+- self Geometry in RDI
+- Ray 24 bytes on SysV stack
+- hitPoint in RSI
+- hitDistance in RDX
+- native sphere radius^2 constant = 1.0
+
+Geometry::Threshold @ 0x1A289C0
+- self Geometry in RDI
+- Ray 24 bytes on SysV stack
+- closest in RSI
+- bool in EDX
+- bool selects native radius^2 1.0 or 9.0 (radius 1 / 3)
+
+v16 gate:
+1. call original Geometry::Ray first. Native HIT is never changed.
+2. on native MISS, lookup only scale policy for the same Geometry.
+3. verify cached identity with current Geometry+0x30 config pointer; no cached Transform is dereferenced.
+4. call original Geometry::Threshold(self, ray, &closest, false) and require true.
+5. clamp effective expansion to <=3.0x.
+6. only then compute the expanded local sphere result.
+7. original shot Ray is never rewritten and fire pipeline 0x1A4FA75 is not hooked.

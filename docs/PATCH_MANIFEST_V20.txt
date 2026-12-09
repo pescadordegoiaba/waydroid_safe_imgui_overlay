@@ -1,0 +1,16 @@
+Target: Critical Ops 1.80.0.f3358 x86_64 / Unity 6000.3.13f1
+
+libil2cpp original sha256:
+f7ce9e54602d131d177b5e6dacc7ad8b8cdc261259572af0d4d9142acf56ef30
+
+libil2cpp V20 sha256:
+b020ab727a7971662f1896761160251aabb6cf0e2b5450291ccbf6029ea294ab
+
+libunity verified sha256:
+54a51bced343b5b39d5f2698d2eb3ffb327fe74068a8f1fecdcb0693818d574d
+
+Changes:
+1) 0x16E65DA file / 0x16EA5DA RVA: 75 -> EB (Error 8720 fatal branch bypass)
+2) 0x1B8789E file / 0x1B8B89E RVA: 48 8B 7C 24 68 -> E9 7B 00 00 00 (request failure -> coroutine cleanup)
+
+No libunity bytes changed.

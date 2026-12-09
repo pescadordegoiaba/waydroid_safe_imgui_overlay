@@ -1,0 +1,39 @@
+
+/mnt/data/stable-engine-patch-v19/engine_patches/patched/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+00000000016ea5c8 <__start_il2cpp@@Base+0x28a558>:
+ 16ea5c8:	48 8b 80 b8 00 00 00 	mov    rax,QWORD PTR [rax+0xb8]
+ 16ea5cf:	48 83 38 00          	cmp    QWORD PTR [rax],0x0
+ 16ea5d3:	8a 43 21             	mov    al,BYTE PTR [rbx+0x21]
+ 16ea5d6:	74 4b                	je     16ea623 <__start_il2cpp@@Base+0x28a5b3>
+ 16ea5d8:	3c 02                	cmp    al,0x2
+ 16ea5da:	eb 58                	jmp    16ea634 <__start_il2cpp@@Base+0x28a5c4>
+ 16ea5dc:	48 8d 3d b5 0a 98 01 	lea    rdi,[rip+0x1980ab5]        # 306b098 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xec840>
+ 16ea5e3:	e8 3e 82 c8 ff       	call   1372826 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfe7>
+ 16ea5e8:	48 89 c7             	mov    rdi,rax
+ 16ea5eb:	e8 5e 84 c8 ff       	call   1372a4e <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e20f>
+ 16ea5f0:	48 89 c3             	mov    rbx,rax
+ 16ea5f3:	48 8d 3d 86 56 9e 01 	lea    rdi,[rip+0x19e5686]        # 30cfc80 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x151428>
+ 16ea5fa:	e8 27 82 c8 ff       	call   1372826 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfe7>
+ 16ea5ff:	48 89 df             	mov    rdi,rbx
+ 16ea602:	48 89 c6             	mov    rsi,rax
+ 16ea605:	31 d2                	xor    edx,edx
+ 16ea607:	e8 46 ba 9d 00       	call   20c6052 <__start_il2cpp@@Base+0xc65fe2>
+ 16ea60c:	48 8d 3d 1d 18 9b 01 	lea    rdi,[rip+0x19b181d]        # 309be30 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x11d5d8>
+ 16ea613:	e8 0e 82 c8 ff       	call   1372826 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfe7>
+ 16ea618:	48 89 df             	mov    rdi,rbx
+ 16ea61b:	48 89 c6             	mov    rsi,rax
+ 16ea61e:	e8 3d 83 c8 ff       	call   1372960 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e121>
+ 16ea623:	3c 02                	cmp    al,0x2
+ 16ea625:	75 0d                	jne    16ea634 <__start_il2cpp@@Base+0x28a5c4>
+ 16ea627:	83 fd 40             	cmp    ebp,0x40
+ 16ea62a:	75 08                	jne    16ea634 <__start_il2cpp@@Base+0x28a5c4>
+ 16ea62c:	48 89 df             	mov    rdi,rbx
+ 16ea62f:	e8 79 f3 ff ff       	call   16e99ad <__start_il2cpp@@Base+0x28993d>
+ 16ea634:	48 81 c4 80 00 00 00 	add    rsp,0x80
+ 16ea63b:	5b                   	pop    rbx
+ 16ea63c:	41 5c                	pop    r12
+ 16ea63e:	41 5e                	pop    r14

@@ -1,0 +1,21 @@
+Critical Ops 1.80.0.f3358 x86_64 — libil2cpp V20
+
+Original SHA256:
+f7ce9e54602d131d177b5e6dacc7ad8b8cdc261259572af0d4d9142acf56ef30
+
+Patched SHA256:
+b020ab727a7971662f1896761160251aabb6cf0e2b5450291ccbf6029ea294ab
+
+Patch 1:
+file offset 0x16E65DA / RVA 0x16EA5DA
+75 -> EB
+(the following byte 58 is unchanged)
+
+Patch 2:
+file offsets 0x1B8789E..0x1B878A2 / RVA 0x1B8B89E
+48 8B 7C 24 68
+->
+E9 7B 00 00 00
+
+Total changed bytes: 6.
+ELF size/sections/relocations are not resized.

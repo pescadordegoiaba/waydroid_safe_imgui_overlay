@@ -1,0 +1,167 @@
+=== Geometry OnEnable / native transform configuration ===
+
+lib/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+0000000001a28da8 <__start_il2cpp@@Base+0x5c8d38>:
+ 1a28da8:	48 89 df             	mov    %rbx,%rdi
+ 1a28dab:	31 f6                	xor    %esi,%esi
+ 1a28dad:	e8 51 c7 07 01       	call   2aa5503 <__start_il2cpp@@Base+0x1645493>
+ 1a28db2:	49 89 c6             	mov    %rax,%r14
+ 1a28db5:	48 8b 43 30          	mov    0x30(%rbx),%rax
+ 1a28db9:	48 85 c0             	test   %rax,%rax
+ 1a28dbc:	74 77                	je     1a28e35 <__start_il2cpp@@Base+0x5c8dc5>
+ 1a28dbe:	4d 85 f6             	test   %r14,%r14
+ 1a28dc1:	74 72                	je     1a28e35 <__start_il2cpp@@Base+0x5c8dc5>
+ 1a28dc3:	f3 0f 10 48 24       	movss  0x24(%rax),%xmm1
+ 1a28dc8:	f2 0f 10 40 1c       	movsd  0x1c(%rax),%xmm0
+ 1a28dcd:	4c 89 f7             	mov    %r14,%rdi
+ 1a28dd0:	31 f6                	xor    %esi,%esi
+ 1a28dd2:	e8 48 bd 08 01       	call   2ab4b1f <__start_il2cpp@@Base+0x1654aaf>
+ 1a28dd7:	48 8b 43 30          	mov    0x30(%rbx),%rax
+ 1a28ddb:	48 85 c0             	test   %rax,%rax
+ 1a28dde:	74 55                	je     1a28e35 <__start_il2cpp@@Base+0x5c8dc5>
+ 1a28de0:	f2 0f 10 40 28       	movsd  0x28(%rax),%xmm0
+ 1a28de5:	f2 0f 10 48 30       	movsd  0x30(%rax),%xmm1
+ 1a28dea:	4c 89 f7             	mov    %r14,%rdi
+ 1a28ded:	31 f6                	xor    %esi,%esi
+ 1a28def:	e8 77 cb 08 01       	call   2ab596b <__start_il2cpp@@Base+0x16558fb>
+ 1a28df4:	48 8b 43 30          	mov    0x30(%rbx),%rax
+ 1a28df8:	48 85 c0             	test   %rax,%rax
+ 1a28dfb:	74 38                	je     1a28e35 <__start_il2cpp@@Base+0x5c8dc5>
+ 1a28dfd:	f2 0f 10 40 38       	movsd  0x38(%rax),%xmm0
+ 1a28e02:	f3 0f 10 48 40       	movss  0x40(%rax),%xmm1
+ 1a28e07:	4c 89 f7             	mov    %r14,%rdi
+ 1a28e0a:	31 f6                	xor    %esi,%esi
+ 1a28e0c:	e8 98 ce 08 01       	call   2ab5ca9 <__start_il2cpp@@Base+0x1655c39>
+ 1a28e11:	48 89 df             	mov    %rbx,%rdi
+ 1a28e14:	31 f6                	xor    %esi,%esi
+ 1a28e16:	e8 e8 c6 07 01       	call   2aa5503 <__start_il2cpp@@Base+0x1645493>
+ 1a28e1b:	48 89 43 38          	mov    %rax,0x38(%rbx)
+ 1a28e1f:	48 83 c3 38          	add    $0x38,%rbx
+ 1a28e23:	48 89 df             	mov    %rbx,%rdi
+ 1a28e26:	48 89 c6             	mov    %rax,%rsi
+ 1a28e29:	48 83 c4 08          	add    $0x8,%rsp
+ 1a28e2d:	5b                   	pop    %rbx
+ 1a28e2e:	41 5e                	pop    %r14
+ 1a28e30:	e9 8a 99 94 ff       	jmp    13727bf <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89df80>
+ 1a28e35:	e8                   	.byte 0xe8
+
+=== Transform set_localScale wrapper ===
+
+lib/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+0000000002ab5ca9 <__start_il2cpp@@Base+0x1655c39>:
+ 2ab5ca9:	41 56                	push   %r14
+ 2ab5cab:	53                   	push   %rbx
+ 2ab5cac:	48 83 ec 18          	sub    $0x18,%rsp
+ 2ab5cb0:	49 89 fe             	mov    %rdi,%r14
+ 2ab5cb3:	0f 13 44 24 08       	movlps %xmm0,0x8(%rsp)
+ 2ab5cb8:	f3 0f 11 4c 24 10    	movss  %xmm1,0x10(%rsp)
+ 2ab5cbe:	80 3d dc 9b 80 00 00 	cmpb   $0x0,0x809bdc(%rip)        # 32bf8a1 <__cxa_unexpected_handler@@Base+0x10189>
+ 2ab5cc5:	75 13                	jne    2ab5cda <__start_il2cpp@@Base+0x1655c6a>
+ 2ab5cc7:	48 8d 3d da 88 60 00 	lea    0x6088da(%rip),%rdi        # 30be5a8 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x13fd50>
+ 2ab5cce:	e8 48 cb 8b fe       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 2ab5cd3:	c6 05 c7 9b 80 00 01 	movb   $0x1,0x809bc7(%rip)        # 32bf8a1 <__cxa_unexpected_handler@@Base+0x10189>
+ 2ab5cda:	4d 85 f6             	test   %r14,%r14
+ 2ab5cdd:	74 44                	je     2ab5d23 <__start_il2cpp@@Base+0x1655cb3>
+ 2ab5cdf:	49 8b 5e 10          	mov    0x10(%r14),%rbx
+ 2ab5ce3:	48 85 db             	test   %rbx,%rbx
+ 2ab5ce6:	75 0a                	jne    2ab5cf2 <__start_il2cpp@@Base+0x1655c82>
+ 2ab5ce8:	4c 89 f7             	mov    %r14,%rdi
+ 2ab5ceb:	31 f6                	xor    %esi,%esi
+ 2ab5ced:	e8 88 4f 00 00       	call   2abac7a <__start_il2cpp@@Base+0x165ac0a>
+ 2ab5cf2:	48 8b 05 0f 9c 80 00 	mov    0x809c0f(%rip),%rax        # 32bf908 <__cxa_unexpected_handler@@Base+0x101f0>
+ 2ab5cf9:	48 85 c0             	test   %rax,%rax
+ 2ab5cfc:	75 13                	jne    2ab5d11 <__start_il2cpp@@Base+0x1655ca1>
+ 2ab5cfe:	48 8d 3d 01 9c de fd 	lea    -0x22163ff(%rip),%rdi        # 89f906 <_ZTSNSt6__ndk117bad_function_callE@@Base-0x22de72>
+ 2ab5d05:	e8 d1 ca 8b fe       	call   13727db <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89df9c>
+ 2ab5d0a:	48 89 05 f7 9b 80 00 	mov    %rax,0x809bf7(%rip)        # 32bf908 <__cxa_unexpected_handler@@Base+0x101f0>
+ 2ab5d11:	48 8d 74 24 08       	lea    0x8(%rsp),%rsi
+ 2ab5d16:	48 89 df             	mov    %rbx,%rdi
+ 2ab5d19:	ff d0                	call   *%rax
+ 2ab5d1b:	48 83 c4 18          	add    $0x18,%rsp
+ 2ab5d1f:	5b                   	pop    %rbx
+ 2ab5d20:	41 5e                	pop    %r14
+ 2ab5d22:	c3                   	ret
+ 2ab5d23:	e8                   	.byte 0xe8
+
+=== Geometry Ray native entry ===
+
+lib/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+0000000001a285db <__start_il2cpp@@Base+0x5c856b>:
+ 1a285db:	41 57                	push   %r15
+ 1a285dd:	41 56                	push   %r14
+ 1a285df:	41 55                	push   %r13
+ 1a285e1:	41 54                	push   %r12
+ 1a285e3:	53                   	push   %rbx
+ 1a285e4:	48 81 ec d0 00 00 00 	sub    $0xd0,%rsp
+ 1a285eb:	49 89 f6             	mov    %rsi,%r14
+ 1a285ee:	48 8b 77 38          	mov    0x38(%rdi),%rsi
+ 1a285f2:	48 85 f6             	test   %rsi,%rsi
+ 1a285f5:	0f 84 c0 03 00 00    	je     1a289bb <__start_il2cpp@@Base+0x5c894b>
+ 1a285fb:	48 89 d3             	mov    %rdx,%rbx
+ 1a285fe:	49 89 ff             	mov    %rdi,%r15
+ 1a28601:	4c 8d ac 24 00 01 00 	lea    0x100(%rsp),%r13
+ 1a28608:	00 
+ 1a28609:	4c 8d a4 24 90 00 00 	lea    0x90(%rsp),%r12
+ 1a28610:	00 
+ 1a28611:	4c 89 e7             	mov    %r12,%rdi
+ 1a28614:	31 d2                	xor    %edx,%edx
+ 1a28616:	e8 8f d9 08 01       	call   2ab5faa <__start_il2cpp@@Base+0x1655f3a>
+ 1a2861b:	f3 41 0f 10 44 24 08 	movss  0x8(%r12),%xmm0
+ 1a28622:	f3 45 0f 10 44 24 18 	movss  0x18(%r12),%xmm8
+ 1a28629:	f2 41 0f 10 14 24    	movsd  (%r12),%xmm2
+ 1a2862f:	f2                   	repnz
+
+=== Geometry Threshold native entry ===
+
+lib/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+0000000001a289c0 <__start_il2cpp@@Base+0x5c8950>:
+ 1a289c0:	55                   	push   %rbp
+ 1a289c1:	41 57                	push   %r15
+ 1a289c3:	41 56                	push   %r14
+ 1a289c5:	41 54                	push   %r12
+ 1a289c7:	53                   	push   %rbx
+ 1a289c8:	48 81 ec d0 00 00 00 	sub    $0xd0,%rsp
+ 1a289cf:	49 89 fe             	mov    %rdi,%r14
+ 1a289d2:	48 8b 7f 38          	mov    0x38(%rdi),%rdi
+ 1a289d6:	48 85 ff             	test   %rdi,%rdi
+ 1a289d9:	0f 84 1b 03 00 00    	je     1a28cfa <__start_il2cpp@@Base+0x5c8c8a>
+ 1a289df:	89 d5                	mov    %edx,%ebp
+ 1a289e1:	48 89 f3             	mov    %rsi,%rbx
+ 1a289e4:	4c 8d a4 24 00 01 00 	lea    0x100(%rsp),%r12
+ 1a289eb:	00 
+ 1a289ec:	45 31 ff             	xor    %r15d,%r15d
+ 1a289ef:	31 f6                	xor    %esi,%esi
+ 1a289f1:	e8 1f cb 08 01       	call   2ab5515 <__start_il2cpp@@Base+0x16554a5>
+ 1a289f6:	f2 41 0f 10 1c 24    	movsd  (%r12),%xmm3
+ 1a289fc:	0f 5c c3             	subps  %xmm3,%xmm0
+ 1a289ff:	0f 59 c0             	mulps  %xmm0,%xmm0
+ 1a28a02:	f2 0f 7c c0          	haddps %xmm0,%xmm0
+ 1a28a06:	f3 41 0f 10 54 24 08 	movss  0x8(%r12),%xmm2
+ 1a28a0d:	f3 0f 5c ca          	subss  %xmm2,%xmm1
+ 1a28a11:	f3 0f 59 c9          	mulss  %xmm1,%xmm1
+ 1a28a15:	f3 0f 58 c8          	addss  %xmm0,%xmm1
+ 1a28a19:	0f 2e 0b             	ucomiss (%rbx),%xmm1
+ 1a28a1c:	0f 87 c5 02 00 00    	ja     1a28ce7 <__start_il2cpp@@Base+0x5c8c77>
+ 1a28a22:	0f 29 5c 24 10       	movaps %xmm3,0x10(%rsp)
+ 1a28a27:	0f 29 54 24 20       	movaps %xmm2,0x20(%rsp)
+ 1a28a2c:	f3 0f 11 4c 24 0c    	movss  %xmm1,0xc(%rsp)
+ 1a28a32:	49 8b 76 38          	mov    0x38(%r14),%rsi
+ 1a28a36:	48 85 f6             	test   %rsi,%rsi
+ 1a28a39:	0f 84 bb 02 00 00    	je     1a28cfa <__start_il2cpp@@Base+0x5c8c8a>
+ 1a28a3f:	4c                   	rex.WR

@@ -1,0 +1,9738 @@
+{
+ "pid": 49016,
+ "classes": [
+  {
+   "addr": "0x7facc2068d80",
+   "ns": "Roxforge.Categories.UI",
+   "name": "MVPInitializer",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e2c8d0",
+   "ns": "Roxforge.Categories.UI",
+   "name": "ModelSelector",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20c1f80",
+   "ns": "Roxforge.Categories.UI",
+   "name": "Presenter",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e13270",
+   "ns": "Roxforge.Customization",
+   "name": "ScriptPredicate",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 24,
+     "name": "_behaviourKey",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_function",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_arguments",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2020380",
+   "ns": "Roxforge.Customization.Inventory",
+   "name": "GameObjectProvider",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c76660",
+   "ns": "Roxforge.Customization.Inventory",
+   "name": "InventoryFilter",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 24,
+     "name": "_hasAll",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_hasAny",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_hasNone",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1de4970",
+   "ns": "Roxforge.Customization.Inventory",
+   "name": "ItemPrefabPreference",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2064ab0",
+   "ns": "Roxforge.Customization.Inventory",
+   "name": "ItemPrefabPresenter",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d7c3d0",
+   "ns": "Roxforge.Customization.Inventory",
+   "name": "OptionView",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1fc21b0",
+   "ns": "Roxforge.EstiloBR.Atoms",
+   "name": "PreviewGenerator",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25eeb70",
+   "ns": "Roxforge.EstiloBR.Atoms",
+   "name": "PreviewRenderer",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25aa3e0",
+   "ns": "Roxforge.EstiloBR.Atoms",
+   "name": "VehicleData",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "_instanceId",
+     "type": "string",
+     "edit": "string",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_data",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_name",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_isDrivable",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 44,
+     "name": "_loadType",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_customization",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_inventory",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_preview",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_previewGenerator",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25aa6f0",
+   "ns": "Roxforge.EstiloBR.Atoms",
+   "name": "VehicleDataEvent",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1bf5870",
+   "ns": "Roxforge.EstiloBR.Atoms",
+   "name": "VehicleDataList",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1fc2020",
+   "ns": "Roxforge.EstiloBR.Atoms",
+   "name": "VehiclePreviewGenerator",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 24,
+     "name": "_playerId",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_resolution",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_worldPos",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "locations",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_defaultRenderTexture",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1dadaf0",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "Authentication",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_displayName",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_playerId",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_sessionToken",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_entity",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_loggedIn",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_userLoginToken",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_loginMethods",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "_tasks",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "_loginStarted",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 104,
+     "name": "_statusUpdated",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 112,
+     "name": "_loginFailed",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 120,
+     "name": "_loginSuccess",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 128,
+     "name": "_onAccountNotFound",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 136,
+     "name": "_onLogout",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 144,
+     "name": "_onLinkStarted",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 152,
+     "name": "_onLinkSuccess",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 160,
+     "name": "_onLinkError",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 168,
+     "name": "_loginMethod",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1bc8440",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "CatalogTask",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_subTasks",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc206d2d0",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "CharactersSubTask",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d29870",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "ClaimableEntry",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1da0770",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "ClaimableUI",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c7b190",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "ConfigTask",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_variables",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1f716b0",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "CurrenciesTask",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_diamonds",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1d616b0",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "CustomIdLogin",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 40,
+     "name": "_customId",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc206da70",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "DropTableDisplay",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20cccc0",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "DropTableService",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20c5aa0",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "DropTableUI",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1eb3cf0",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "GameVersionTask",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "GAME_VERSION_KEY",
+     "type": "string",
+     "edit": "string",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1f71400",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "GuestLogin",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 40,
+     "name": "_guestId",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1db2bf0",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "Heartbeat",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_minDelay",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_maxDelay",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_attemptsDelay",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_loggedIn",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_userLoginToken",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_onSuccess",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_onLogout",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "_onAttemptsFailed",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "_lastUpdateTime",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 104,
+     "name": "_attempts",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 108,
+     "name": "updateInProgress",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 109,
+     "name": "_gaveUp",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1e5bba0",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "InventoryTask",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_adsFree",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_diamondPresents",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_subTasks",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1ec3430",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "InventoryVehiclesSubTask",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_purchasedVehicles",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_vehiclePreviewGenerator",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1c7ad60",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "LoginMethod",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_createAccount",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1e231b0",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "OnPlayerTriggerEvents",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1cbe090",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "PlayFabPreferenceSync",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_preferences",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_loggedIn",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_loginStarted",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_loginSucceeded",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_loggedOut",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_uploadInterval",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_account",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "_context",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "_session",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 100,
+     "name": "_failures",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 104,
+     "name": "_uploading",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 105,
+     "name": "_ready",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 108,
+     "name": "_nextAttempt",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1cb8c60",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "PlayfabEntityVariable",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1db81d0",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "PreferenceManagerTask",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_sync",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1dd3d50",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "PreferencesTask",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dbdac0",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "QuitGame",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25b01a0",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "SendTradesUI",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e6d5f0",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "TagsTask",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_tags",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1bc85e0",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "TaskBase",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f6e730",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "TradeItemUI",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_name",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_price",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_acceptButton",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_cancelButton",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc20d0550",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "TradesManager",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_onStartLoading",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_tradesLoaded",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1d128b0",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "TradesUI",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_emptyPrefab",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_prefab",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_content",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_playerIdInput",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1d29310",
+   "ns": "Roxforge.EstiloBR.Authentication",
+   "name": "Utils",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1deb5c0",
+   "ns": "Roxforge.EstiloBR.Authentication.Apple",
+   "name": "AppleLogin",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 40,
+     "name": "_linked",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "userId",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "currentAppleIdentityToken",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "appleAuthManager",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1ecb7a0",
+   "ns": "Roxforge.EstiloBR.Authentication.Characters",
+   "name": "CharPurchase",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_diamonds",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_catalogVersion",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_purchaseSuccess",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_purchaseError",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1c77a40",
+   "ns": "Roxforge.EstiloBR.Authentication.Common",
+   "name": "DelayedAction",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e2b3f0",
+   "ns": "Roxforge.EstiloBR.Authentication.Facebook",
+   "name": "FacebookLogin",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 40,
+     "name": "_linked",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1dbb4f0",
+   "ns": "Roxforge.EstiloBR.Authentication.GooglePlay",
+   "name": "GooglePlayLogin",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 40,
+     "name": "_linked",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1c710d0",
+   "ns": "Roxforge.EstiloBR.Authentication.Groups",
+   "name": "GroupTask",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_cloudScriptRevisionOption",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 36,
+     "name": "_cloudScriptRevision",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_entity",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_teamId",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_isAdm",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_teamInfo",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1cc1120",
+   "ns": "Roxforge.EstiloBR.Authentication.Groups",
+   "name": "InviteToGroupAction",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25b5ab0",
+   "ns": "Roxforge.EstiloBR.Authentication.Leaderboards",
+   "name": "LeaderboardEntry",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1bf9610",
+   "ns": "Roxforge.EstiloBR.Authentication.Leaderboards",
+   "name": "LeaderboardEntryUI",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e57b20",
+   "ns": "Roxforge.EstiloBR.Authentication.Leaderboards",
+   "name": "LeaderboardUI",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dea310",
+   "ns": "Roxforge.EstiloBR.Authentication.Leaderboards",
+   "name": "RequestLeaderboard",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1fd96a0",
+   "ns": "Roxforge.EstiloBR.Authentication.Profile",
+   "name": "UpdateNickname",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_displayName",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_onSuccess",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_onError",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1dafed0",
+   "ns": "Roxforge.EstiloBR.Authentication.Tasks.Characters",
+   "name": "CharactersSubTask",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1db6f20",
+   "ns": "Roxforge.EstiloBR.Authentication.Tasks.Inventory",
+   "name": "InventorySubTask",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1bc8120",
+   "ns": "Roxforge.EstiloBR.Authentication.Tasks.Vehicles",
+   "name": "CatalogVehiclesSubTask",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c3bb40",
+   "ns": "Roxforge.EstiloBR.Characters",
+   "name": "ArmatureFix",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ddcc30",
+   "ns": "Roxforge.EstiloBR.Characters",
+   "name": "AudioListenerPrefab",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_prefab",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1d6ab50",
+   "ns": "Roxforge.EstiloBR.Characters",
+   "name": "CharacterInstancer",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e67e40",
+   "ns": "Roxforge.EstiloBR.Characters",
+   "name": "CharacterInstancerProvider",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e6b500",
+   "ns": "Roxforge.EstiloBR.Characters",
+   "name": "CopyArmature",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1bea6c0",
+   "ns": "Roxforge.EstiloBR.Characters",
+   "name": "CountdownGraphic",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f7ed90",
+   "ns": "Roxforge.EstiloBR.Characters",
+   "name": "DefaultCharInstancer",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d6acf0",
+   "ns": "Roxforge.EstiloBR.Characters",
+   "name": "ICharacterInstancer",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2065c90",
+   "ns": "Roxforge.EstiloBR.Characters",
+   "name": "MirrorCharacterInstancer",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e59560",
+   "ns": "Roxforge.EstiloBR.Characters",
+   "name": "ProfileCharacterInstancer",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_basePrefab",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_selectedCharacter",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_customization",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_instance",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1dbe940",
+   "ns": "Roxforge.EstiloBR.Characters",
+   "name": "RacerController",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1fc0b30",
+   "ns": "Roxforge.EstiloBR.Characters",
+   "name": "RacerManager",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d6a980",
+   "ns": "Roxforge.EstiloBR.Characters",
+   "name": "SelectedCharacterInstancer",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_basePrefab",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_selectedCharacter",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1dba9a0",
+   "ns": "Roxforge.EstiloBR.Characters",
+   "name": "SortingLayerFix",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2027180",
+   "ns": "Roxforge.EstiloBR.Characters.Camera",
+   "name": "RacerCameraFollow",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e2c0e0",
+   "ns": "Roxforge.EstiloBR.Characters.Editor",
+   "name": "ComponentCopier",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20c5270",
+   "ns": "Roxforge.EstiloBR.Characters.UI",
+   "name": "StatsTicket",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e53310",
+   "ns": "Roxforge.EstiloBR.Characters.UI",
+   "name": "StatsUpdate",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d18150",
+   "ns": "Roxforge.EstiloBR.Characters.UI",
+   "name": "TodaysDate",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1fd6b80",
+   "ns": "Roxforge.EstiloBR.Characters.UI",
+   "name": "TrackText",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1cb4a00",
+   "ns": "Roxforge.EstiloBR.Characters.UI",
+   "name": "WiinerText",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25c1ef0",
+   "ns": "Roxforge.EstiloBR.Groups",
+   "name": "Errors",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20cb280",
+   "ns": "Roxforge.EstiloBR.Groups",
+   "name": "GroupsManager",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_entityKey",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_debug",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1c36e40",
+   "ns": "Roxforge.EstiloBR.Groups.UI",
+   "name": "UIGroupPanel",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 56,
+     "name": "optionsDropdown",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "dynamicSizeMenu",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "mainUI",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "settingsUI",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "loadingUI",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "userProfilePrefab",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 104,
+     "name": "confirmationUI",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 112,
+     "name": "_diamonds",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 120,
+     "name": "teamInfo",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 128,
+     "name": "creatingTeam",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 136,
+     "name": "targetGroup",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 144,
+     "name": "confirmationUIAction",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25c6750",
+   "ns": "Roxforge.EstiloBR.Missions.Playfab",
+   "name": "Errors",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20cf330",
+   "ns": "Roxforge.EstiloBR.Missions.Playfab",
+   "name": "MissionsCollect",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_missions",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_diamonds",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_requestSuccess",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_requestError",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc206ecd0",
+   "ns": "Roxforge.EstiloBR.Missions.Playfab",
+   "name": "MissionsRequest",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_missions",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_requestSuccess",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_requestError",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1d78b90",
+   "ns": "Roxforge.EstiloBR.Presents",
+   "name": "OpenPresents",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_presentBundles",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_diamonds",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_diamondPresents",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_onSuccess",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_onError",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1f89260",
+   "ns": "Roxforge.EstiloBR.Presents",
+   "name": "PresentBundle",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "id",
+     "type": "string",
+     "edit": "string",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "amount",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1f7de40",
+   "ns": "Roxforge.EstiloBR.Presents",
+   "name": "PresentBundleAtom",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1bf7450",
+   "ns": "Roxforge.EstiloBR.Presents",
+   "name": "PresentBundleEvent",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2116be0",
+   "ns": "Roxforge.EstiloBR.Presents",
+   "name": "PresentBundleList",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25d6970",
+   "ns": "Roxforge.EstiloBR.Rendering",
+   "name": "SceneBlurMotionHistory",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dd8c50",
+   "ns": "Roxforge.EstiloBR.Rendering",
+   "name": "SceneMotionBlurCamera",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "intensity",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 36,
+     "name": "nearDistance",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "farDistance",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 44,
+     "name": "nearIntensity",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "farIntensity",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 52,
+     "name": "exposureSeconds",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "maxBlurPixels",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 60,
+     "name": "motionUpdate",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "motionSmoothing",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 68,
+     "name": "rotationIntensity",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "cameraCutDistance",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_motion",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 152,
+     "name": "_previousSize",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 160,
+     "name": "_previousFrame",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 164,
+     "name": "_previousOrthographic",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 168,
+     "name": "_previousUpdateMode",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1daed00",
+   "ns": "Roxforge.EstiloBR.Rendering",
+   "name": "SceneMotionBlurFeature",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_blurShader",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_quality",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 44,
+     "name": "_excludedLayers",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_material",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_pass",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1d725a0",
+   "ns": "Roxforge.EstiloBR.Scenes.AvatarEditor",
+   "name": "AvatarEditorManager",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1caed70",
+   "ns": "Roxforge.EstiloBR.Scenes.AvatarEditor",
+   "name": "AvatarEditorPresenter",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2027ff0",
+   "ns": "Roxforge.EstiloBR.Scenes.Login",
+   "name": "UILoginCanvas",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f7f6e0",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "DacingPassanger",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_animator",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_rb",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_fallbackSpeed",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_stationaryTime",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 84,
+     "name": "_randoness",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1bbf2c0",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "DisplayRaceResults",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1cb06e0",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "DragRacingManager",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25e9050",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "FinalRaceStats",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2018940",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "ICockpit",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e13e10",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "IsEnabled",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e60fe0",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "MirrorRaceUI",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1eb1520",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "MirrorRacerManager",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1fd4cc0",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "OfflineRacerSetup",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1cb5730",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "OpenParachuteButton",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1de8950",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "PersistentObjects",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1eb8e80",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "RaceCountdownListener",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d77d60",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "RaceProgressUI",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c35740",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "RaceResultsUI",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d15320",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "RaceStats",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f7ac40",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "RaceTrackLength",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1cc1730",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "StatsInfo",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e2e220",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "StatsVariable",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e6c7c0",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "StoreVehicleBenchmarkInstancer",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2016730",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "StoreVehicleBenchmarkResultRowUI",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f7ff80",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "StoreVehicleBenchmarkResultsUI",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e5a0b0",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "StoreVehicleBenchmarkSelectorUI",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ddf860",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "TimeScaleToggleUI",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d1ed70",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "TrackLengthUI",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1cb9640",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "TrackSettings",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25ec820",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "VehicleBenchmarkResult",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25ecb20",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "VehicleBenchmarkResultsStore",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25e71a0",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "VehicleCatalogEditorCache",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ebb690",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "VehiclePerformanceCapture",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2059bf0",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "VehicleSettings",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 24,
+     "name": "_id",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_category",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 36,
+     "name": "_loadType",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_vehicleType",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 44,
+     "name": "_storeHidden",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_basePrefab",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_dummyPrefab",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_prefab",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_icon",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_customData",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1e1bbc0",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "VehicleSetup",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dd4a90",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "VehicleWizard",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc206ce50",
+   "ns": "Roxforge.EstiloBR.Vehicles",
+   "name": "VehiclesCollection",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "RESOURCE_PATH",
+     "type": "string",
+     "edit": "string",
+     "static": 1
+    },
+    {
+     "offset": 0,
+     "name": "ADDRESSABLE_PATH",
+     "type": "string",
+     "edit": "string",
+     "static": 1
+    },
+    {
+     "offset": 0,
+     "name": "_singleton",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "_vehicles",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25efff0",
+   "ns": "Roxforge.EstiloBR.Vehicles.Skills.UI",
+   "name": "DestroidPointsBehaviour",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25efe70",
+   "ns": "Roxforge.EstiloBR.Vehicles.Skills.UI",
+   "name": "FinalPointsDisplay",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ebe4a0",
+   "ns": "Roxforge.EstiloBR.Vehicles.Skills.UI",
+   "name": "PointsDisplay",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1deadc0",
+   "ns": "Roxforge.EstiloBR.Vehicles.Skills.UI",
+   "name": "PointsEvents",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc210ea60",
+   "ns": "Roxforge.EstiloBR.Vehicles.Skills.UI",
+   "name": "SkillBehaviour",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e653f0",
+   "ns": "Roxforge.EstiloBR.Vehicles.Skills.UI",
+   "name": "SkillDisplay",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f2b50",
+   "ns": "Roxforge.Interfaces.Authentication",
+   "name": "Errors",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d25b60",
+   "ns": "Roxforge.Interfaces.Authentication",
+   "name": "IAuthenticate",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f2e00",
+   "ns": "Roxforge.Interfaces.Authentication",
+   "name": "LoginFinished",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f3040",
+   "ns": "Roxforge.Interfaces.Authentication",
+   "name": "LoginStatusChanged",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ddb0c0",
+   "ns": "Roxforge.Inventory",
+   "name": "GameObjectExtensions",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e63ba0",
+   "ns": "Roxforge.Inventory",
+   "name": "IInventory",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e1ba40",
+   "ns": "Roxforge.Inventory",
+   "name": "Item",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 24,
+     "name": "_sprite",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_name",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_description",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_id",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_stackable",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 60,
+     "name": "_stackLimit",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_price",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_category",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_extraInfo",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1bf4da0",
+   "ns": "Roxforge.Inventory",
+   "name": "ItemCollection",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 24,
+     "name": "_items",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc20c0310",
+   "ns": "Roxforge.Inventory",
+   "name": "ObjectInventory",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e63a10",
+   "ns": "Roxforge.Inventory",
+   "name": "ScriptableInventory",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25fbf00",
+   "ns": "Roxforge.Lua",
+   "name": "LuaAssetInstance",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "released",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "handle",
+     "type": "kind17<>",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "addressable",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 57,
+     "name": "loadedPrefab",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 58,
+     "name": "disposed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 59,
+     "name": "finished",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "instance",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1e52540",
+   "ns": "Roxforge.Lua",
+   "name": "LuaAssetService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "instances",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "disposed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1daf380",
+   "ns": "Roxforge.Lua",
+   "name": "LuaAttachment",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_behaviourKey",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_events",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "listeners",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "legacyNativeSubscribed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_script",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_ownerBehaviourKey",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_configuration",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "_references",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "_referenceLists",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 104,
+     "name": "owner",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 112,
+     "name": "explicitOwner",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 120,
+     "name": "context",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 128,
+     "name": "resources",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 136,
+     "name": "callbacks",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 144,
+     "name": "ObjectEvents",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 152,
+     "name": "frameConnections",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 160,
+     "name": "running",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 161,
+     "name": "initialized",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 162,
+     "name": "reportedAmbiguousOwner",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 164,
+     "name": "lifecycleDepth",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 168,
+     "name": "pendingConfiguration",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 176,
+     "name": "prewarming",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25fc390",
+   "ns": "Roxforge.Lua",
+   "name": "LuaAttributeChange",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25fc510",
+   "ns": "Roxforge.Lua",
+   "name": "LuaAttributeDefinition",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "Type",
+     "type": "string",
+     "edit": "string",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "Replicate",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "Validator",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2603940",
+   "ns": "Roxforge.Lua",
+   "name": "LuaAttributeKey",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "Scope",
+     "type": "string",
+     "edit": "string",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "Name",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1f6dc70",
+   "ns": "Roxforge.Lua",
+   "name": "LuaAttributeStore",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "Values",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "Definitions",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "Changed",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "Committed",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "ValidateWrite",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "DefinitionChanged",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "Publisher",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "NetworkScope",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2603ad0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaAttributeValue",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "Value",
+     "type": "kind28",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25fc990",
+   "ns": "Roxforge.Lua",
+   "name": "LuaAttributeView",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "context",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "Store",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "changed",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "subscribed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "signals",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc211c890",
+   "ns": "Roxforge.Lua",
+   "name": "LuaBehaviourService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "added",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "removed",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "subscribed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 41,
+     "name": "disposed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc20555c0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaByteCode",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2607b80",
+   "ns": "Roxforge.Lua",
+   "name": "LuaConnection",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "_signal",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "Callback",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "Continuation",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "Once",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "Label",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "Synchronous",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 57,
+     "name": "PreserveArguments",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2011980",
+   "ns": "Roxforge.Lua",
+   "name": "LuaContinuationLoop",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "pool",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 8,
+     "name": "serial",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "physics",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "regularPhysics",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "frames",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "wave",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "seen",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1e6b960",
+   "ns": "Roxforge.Lua",
+   "name": "LuaDataStore",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "UpdatingKeys",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "_context",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_preferences",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_account",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1c7fec0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaDataStoreSerializer",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1fda490",
+   "ns": "Roxforge.Lua",
+   "name": "LuaDataStoreService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "_context",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_stores",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_preferences",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_account",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1ec7570",
+   "ns": "Roxforge.Lua",
+   "name": "LuaDirectBindings",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d23590",
+   "ns": "Roxforge.Lua",
+   "name": "LuaExecutionContext",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "SignalYield",
+     "type": "string",
+     "edit": "string",
+     "static": 1
+    },
+    {
+     "offset": 0,
+     "name": "TimeYield",
+     "type": "string",
+     "edit": "string",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "_cleanup",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_tasks",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_modules",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_moduleCache",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_loadingModules",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_attachmentFactories",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_pausedAt",
+     "type": "double",
+     "edit": "double",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_pausedDuration",
+     "type": "double",
+     "edit": "double",
+     "static": 0
+    },
+    {
+     "offset": 0,
+     "name": "MaxIdleRunners",
+     "type": "int32",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 80,
+     "name": "_idleRunners",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "_runnerFunction",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "_runnerCompleted",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2059d70",
+   "ns": "Roxforge.Lua",
+   "name": "LuaGameServices",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "LiveServices",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "_interpreters",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_objects",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_uiComponents",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_deadCacheKeys",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_cacheWrites",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_created",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_materials",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_originalMaterials",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_cleanup",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "_world",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "_physics",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 104,
+     "name": "_input",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 112,
+     "name": "_ui",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 120,
+     "name": "_references",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 128,
+     "name": "_behaviours",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 136,
+     "name": "_sound",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 144,
+     "name": "_dataStores",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 152,
+     "name": "_network",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 160,
+     "name": "_native",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 168,
+     "name": "_objectService",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 176,
+     "name": "_assets",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 184,
+     "name": "_mods",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 192,
+     "name": "_minimap",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 200,
+     "name": "_disposed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 208,
+     "name": "_camera",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc202d4b0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaGeneratedBindings",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "installed",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2602430",
+   "ns": "Roxforge.Lua",
+   "name": "LuaImageUpload",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "request",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "completed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "error",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25fe8a0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaInputAction",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "action",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1cc7980",
+   "ns": "Roxforge.Lua",
+   "name": "LuaInputActions",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "asset",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "owned",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "context",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "triggered",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "subscribed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "actions",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1c816c0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaInputService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "context",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2069920",
+   "ns": "Roxforge.Lua",
+   "name": "LuaInterpolation",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e10c10",
+   "ns": "Roxforge.Lua",
+   "name": "LuaInterpreter",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 104,
+     "name": "AttributeStore",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 112,
+     "name": "attributeView",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1e2a830",
+   "ns": "Roxforge.Lua",
+   "name": "LuaLineGraph",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "MaximumSeries",
+     "type": "int32",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 0,
+     "name": "MaximumPoints",
+     "type": "int32",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 216,
+     "name": "_points",
+     "type": "kind17[]",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 224,
+     "name": "_colors",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 232,
+     "name": "_widths",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 240,
+     "name": "_dotSpacing",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 248,
+     "name": "_xMaximum",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 252,
+     "name": "_yMinimum",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 256,
+     "name": "_yMaximum",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 260,
+     "name": "_drawGrid",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1c374a0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaLocalCalls",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2600cb0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaMinimapRegistration",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "target",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "provider",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "map",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "disposed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1c37320",
+   "ns": "Roxforge.Lua",
+   "name": "LuaMinimapService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2600e60",
+   "ns": "Roxforge.Lua",
+   "name": "LuaModHandle",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "group",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "apply",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "value",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "disposed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 49,
+     "name": "hasAppliedValue",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc20cfc20",
+   "ns": "Roxforge.Lua",
+   "name": "LuaModService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2018640",
+   "ns": "Roxforge.Lua",
+   "name": "LuaModuleLibrary",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 24,
+     "name": "_modules",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2601970",
+   "ns": "Roxforge.Lua",
+   "name": "LuaNativeCallbackBinding",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "target",
+     "type": "kind28",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "member",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "callback",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "field",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "property",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "previous",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "installed",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "thread",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 84,
+     "name": "disposed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2601c80",
+   "ns": "Roxforge.Lua",
+   "name": "LuaNativeEvent",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "target",
+     "type": "kind28",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "member",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "signal",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "remove",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "disposed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc26025c0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaNativeOperation",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "closed",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "result",
+     "type": "kind28",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "snapshot",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1cb1380",
+   "ns": "Roxforge.Lua",
+   "name": "LuaNativeService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "pending",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 0,
+     "name": "nativeTypes",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1d76400",
+   "ns": "Roxforge.Lua",
+   "name": "LuaNetworkApi",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "owner",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "serverHandlers",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "requestHandlers",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "clientHandlers",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "requests",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "replies",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "handlerTasks",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "expired",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "events",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "stateTransitions",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "drainingTransitions",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 104,
+     "name": "nextRequest",
+     "type": "uint64",
+     "edit": "int64",
+     "static": 0
+    },
+    {
+     "offset": 112,
+     "name": "disposed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2027cf0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaNetworkCodec",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "MaximumBytes",
+     "type": "int32",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 0,
+     "name": "Utf8",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2602740",
+   "ns": "Roxforge.Lua",
+   "name": "LuaNetworkPeer",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "Transport",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "Connection",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc26028c0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaNetworkReply",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "Finish",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "Closed",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "Peer",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2602a40",
+   "ns": "Roxforge.Lua",
+   "name": "LuaNetworkRequest",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "Context",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "Deadline",
+     "type": "double",
+     "edit": "double",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "Result",
+     "type": "kind28",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1c35a80",
+   "ns": "Roxforge.Lua",
+   "name": "LuaNetworkService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "receivers",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "handlers",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1dbd5d0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaNumeric",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1de6b50",
+   "ns": "Roxforge.Lua",
+   "name": "LuaNumericKernel",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "nodes",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "outputs",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "values",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "executing",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 0,
+     "name": "ExecuteMarker",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1fc57a0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaObject",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "_game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_target",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_root",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_pooled",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_poolGeneration",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_triggerEntered",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_triggerExited",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_collisionEntered",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_destroying",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "_attributes",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 0,
+     "name": "nativeComponentTypes",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc21184b0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaObjectAttributes",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "Store",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "Changed",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": -1038910528,
+     "name": "Changed",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2605240",
+   "ns": "Roxforge.Lua",
+   "name": "LuaObjectCallbackScope",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "Context",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "target",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "events",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "GameObject",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc26050c0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaObjectConnection",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "Event",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "Callback",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "Frame",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc26053d0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaObjectEvent",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "scope",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "name",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "connections",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "snapshot",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "receiver",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1f75f10",
+   "ns": "Roxforge.Lua",
+   "name": "LuaObjectEvents",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f86ce0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaObjectLifetime",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c28e60",
+   "ns": "Roxforge.Lua",
+   "name": "LuaObjectReceiver",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "Types",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 32,
+     "name": "Retiring",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "listeners",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "snapshot",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 8,
+     "name": "ContactLeases",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 56,
+     "name": "contacts",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1e18bf0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaObjectService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "context",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "scopes",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc21205c0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaParallelCurve",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ddbf30",
+   "ns": "Roxforge.Lua",
+   "name": "LuaParticleEmitter",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "target",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2112e70",
+   "ns": "Roxforge.Lua",
+   "name": "LuaPassangerBehaviour",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "_game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_target",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc20bf2b0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaPhysicsLoop",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "Subscribers",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 8,
+     "name": "Stepping",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "hooksInstalled",
+     "type": "bool",
+     "edit": "bool",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "tick",
+     "type": "int64",
+     "edit": "int64",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "delta",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "Calculations",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "pool",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "callerPool",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "BatchMarker",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "ForceSerial",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 76,
+     "name": "MinimumParallelCount",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "WorkerCount",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 84,
+     "name": "ParallelPostPhysics",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 85,
+     "name": "CallerParticipates",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1e629b0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaPhysicsService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "_game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1c73fe0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaPooledInstance",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "Bucket",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "Leased",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 44,
+     "name": "Generation",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "Scripts",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "Attachments",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "settings",
+     "type": "kind36[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "transforms",
+     "type": "kind36[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "bodies",
+     "type": "kind36[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "originalComponents",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "originalTransforms",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 104,
+     "name": "enabledStates",
+     "type": "kind36[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2057240",
+   "ns": "Roxforge.Lua",
+   "name": "LuaPrefabPool",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "instance",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 32,
+     "name": "buckets",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "work",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "storage",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "clientConnection",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "preparationPhase",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1d159b0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaPrimitiveBindings",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "installed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2607280",
+   "ns": "Roxforge.Lua",
+   "name": "LuaPropertyOverride",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "scope",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "State",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "value",
+     "type": "kind28",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "color",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "colorValue",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 57,
+     "name": "released",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2605e60",
+   "ns": "Roxforge.Lua",
+   "name": "LuaRaycast2DQuery",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "scope",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "scene",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 28,
+     "name": "physics",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "hit",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2605fe0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaRaycastHit",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2605ce0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaRaycastQuery",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "scope",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "scene",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 28,
+     "name": "physics",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 36,
+     "name": "hit",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1c7ddf0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnAnimatorIK",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20cfaa0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnAnimatorMove",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d7edc0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnApplicationFocus",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1db6800",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnApplicationPause",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f72a50",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnApplicationQuit",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20c48e0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnBecameInvisible",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2011680",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnBecameVisible",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e298f0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnBeforeTransformParentChanged",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ec3d60",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnCanvasGroupChanged",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e55fa0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnCanvasHierarchyChanged",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2014c10",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnChildRectTransformDimensionsChange",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f866e0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnCollisionEnter",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e60330",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnCollisionEnter2D",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e10730",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnCollisionExit",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20c9fd0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnCollisionExit2D",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2015f50",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnCollisionStay",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc211f650",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnCollisionStay2D",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1eb6c00",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnControllerColliderHit",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc211f040",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnDidApplyAnimationProperties",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1eb0a40",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnDrawGizmos",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c79890",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnDrawGizmosSelected",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1fc1cf0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnJointBreak",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e29330",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnJointBreak2D",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d19dd0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnMouseDown",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1da8d10",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnMouseDrag",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20c8ba0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnMouseEnter",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1fd93d0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnMouseExit",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dd26b0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnMouseOver",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2058620",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnMouseUp",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1daa8a0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnMouseUpAsButton",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc205f3f0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnParticleCollision",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc206f630",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnParticleSystemStopped",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20198b0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnParticleTrigger",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ddfca0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnParticleUpdateJobScheduled",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc201a820",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnPostRender",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d74820",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnPreCull",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1cc30e0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnPreRender",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dd31b0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnRectTransformDimensionsChange",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d1eef0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnRenderImage",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dd41f0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnRenderObject",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e5fce0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnTransformChildrenChanged",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1eaf1c0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnTransformParentChanged",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1db6380",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnTriggerEnter",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc206f2d0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnTriggerEnter2D",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c28ce0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnTriggerExit",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2054e00",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnTriggerExit2D",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20d7a00",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnTriggerStay",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dd1d80",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnTriggerStay2D",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f763d0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReceiverOnWillRenderObject",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ddcf60",
+   "ns": "Roxforge.Lua",
+   "name": "LuaReferenceService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "Entries",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 8,
+     "name": "Notifications",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "ReferenceChanged",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_notifying",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 16,
+     "name": "_game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_owned",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_changed",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_subscribed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 41,
+     "name": "_disposed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": -1021817976,
+     "name": "ReferenceChanged",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc21199e0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaResourceScope",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "Properties",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "leases",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "instances",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "components",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "context",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "disposed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2607700",
+   "ns": "Roxforge.Lua",
+   "name": "LuaRunService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "_context",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_signals",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1e2e8e0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaScheduler",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "_instance",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 32,
+     "name": "_publishers",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_publisherSnapshot",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 8,
+     "name": "GuiLayout",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "GuiRepaint",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "GuiInput",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_phases",
+     "type": "kind36[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_pending",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_tweens",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_network",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_sounds",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "_tweenSnapshot",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "_phaseSnapshots",
+     "type": "kind18[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1f8b530",
+   "ns": "Roxforge.Lua",
+   "name": "LuaScript",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 24,
+     "name": "_text",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_byteCode",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_closureRelocations",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_byteCodeFormat",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_compilerVersion",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_sourcePath",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_compilationError",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_configurationDefaults",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "_configurationReferences",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "legacyCallbacks",
+     "type": "kind17<>",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25fe420",
+   "ns": "Roxforge.Lua",
+   "name": "LuaScriptHandle",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "_owner",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "lifetime",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "attributeView",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1ec0d80",
+   "ns": "Roxforge.Lua",
+   "name": "LuaSerializedBindings",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1fceaa0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaServerNotification",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e5da70",
+   "ns": "Roxforge.Lua",
+   "name": "LuaSignal",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "_context",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_connections",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_changed",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_snapshot",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc211d7f0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaSoundHandle",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "_service",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_source",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_paused",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 36,
+     "name": "_checkAfterFrame",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1da5240",
+   "ns": "Roxforge.Lua",
+   "name": "LuaSoundService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "MaxIdleSources",
+     "type": "int32",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "_game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_active",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_idle",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_root",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_disposed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2605b60",
+   "ns": "Roxforge.Lua",
+   "name": "LuaSphereCastQuery",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "scope",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "hits",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "scene",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 44,
+     "name": "physics",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1dac1a0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaTableSnapshot",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "MaxDepth",
+     "type": "int32",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 0,
+     "name": "Utf8",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "keys",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "values",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "hash",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "wire",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25fde20",
+   "ns": "Roxforge.Lua",
+   "name": "LuaTaskHandle",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "Context",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "Coroutine",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "Function",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "Arguments",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "WakeAt",
+     "type": "double",
+     "edit": "double",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "WaitStarted",
+     "type": "double",
+     "edit": "double",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "EarliestTick",
+     "type": "int64",
+     "edit": "int64",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "Label",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "WaitingConnection",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "ReturnElapsed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc26059e0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaTeleportGroup",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "root",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "targets",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc26022a0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaTextureDownload",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "request",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "texture",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "completed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "error",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2602110",
+   "ns": "Roxforge.Lua",
+   "name": "LuaTextureLease",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "lease",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1d77680",
+   "ns": "Roxforge.Lua",
+   "name": "LuaTween",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "_service",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_object",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_ui",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_properties",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_elapsed",
+     "type": "double",
+     "edit": "double",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_destroyed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_version",
+     "type": "int64",
+     "edit": "int64",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1c2a020",
+   "ns": "Roxforge.Lua",
+   "name": "LuaTweenInfo",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "Curve",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 20,
+     "name": "CurveDirection",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc20ba250",
+   "ns": "Roxforge.Lua",
+   "name": "LuaTweenProperty",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc210a300",
+   "ns": "Roxforge.Lua",
+   "name": "LuaTweenService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "Claims",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "_active",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_owned",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_snapshot",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_nextPrune",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1e11610",
+   "ns": "Roxforge.Lua",
+   "name": "LuaUIBindings",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "Types",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1c371a0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaUIComponent",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "_game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_target",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_signals",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1d65480",
+   "ns": "Roxforge.Lua",
+   "name": "LuaUIEventData",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "_native",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_used",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1d2ae90",
+   "ns": "Roxforge.Lua",
+   "name": "LuaUIService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "PanelMarker",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 8,
+     "name": "LabelMarker",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "ButtonMarker",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "WorldLabelMarker",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 16,
+     "name": "_game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_labels",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_button",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_disc",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_reference",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1d6cd20",
+   "ns": "Roxforge.Lua",
+   "name": "LuaUnityBindings",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "InstanceTypes",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 8,
+     "name": "StaticTypes",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1dd7b30",
+   "ns": "Roxforge.Lua",
+   "name": "LuaUnityFastBindings",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1fdb7d0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaValueCopy",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e68cf0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaVehicleNativeBindings",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "installed",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1caa810",
+   "ns": "Roxforge.Lua",
+   "name": "LuaVehicleRuntime",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "physicsExchange",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "replicaBodies",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "replicaJoints",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "passivePhysics",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "poseSynchronizers",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "receivedMotion",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc206e950",
+   "ns": "Roxforge.Lua",
+   "name": "LuaVehicleTelemetry",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "_target",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "_game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "_burnoutCompleted",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_motorChanged",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1da2c40",
+   "ns": "Roxforge.Lua",
+   "name": "LuaVirtualInput",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "context",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "controls",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "device",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "buffer",
+     "type": "kind17<>",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "state",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "disposed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25fe5a0",
+   "ns": "Roxforge.Lua",
+   "name": "LuaWorldService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "_game",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25f5dd0",
+   "ns": "Roxforge.Luau",
+   "name": "ActorExecution",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25fa680",
+   "ns": "Roxforge.Luau",
+   "name": "CallbackArguments",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "values",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "offset",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25f9d80",
+   "ns": "Roxforge.Luau",
+   "name": "CallbackFunction",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f9f00",
+   "ns": "Roxforge.Luau",
+   "name": "Closure",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f93e0",
+   "ns": "Roxforge.Luau",
+   "name": "CoreModules",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f7f60",
+   "ns": "Roxforge.Luau",
+   "name": "Coroutine",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "script",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "state",
+     "type": "kind24",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "Reference",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "started",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25f8580",
+   "ns": "Roxforge.Luau",
+   "name": "CoroutineState",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f9130",
+   "ns": "Roxforge.Luau",
+   "name": "DataType",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25fa200",
+   "ns": "Roxforge.Luau",
+   "name": "DynValue",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f69a0",
+   "ns": "Roxforge.Luau",
+   "name": "IPrimitiveGetter",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f6860",
+   "ns": "Roxforge.Luau",
+   "name": "IPrimitiveMember",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f6ae0",
+   "ns": "Roxforge.Luau",
+   "name": "IPrimitiveSetter",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f9690",
+   "ns": "Roxforge.Luau",
+   "name": "InteropAccessMode",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f9940",
+   "ns": "Roxforge.Luau",
+   "name": "InterpreterException",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dd55b0",
+   "ns": "Roxforge.Luau",
+   "name": "LuaHiddenAttribute",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f4e40",
+   "ns": "Roxforge.Luau",
+   "name": "LuauBuffer",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e54630",
+   "ns": "Roxforge.Luau",
+   "name": "LuauVector",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "X",
+     "type": "float",
+     "edit": "float",
+     "static": 1
+    },
+    {
+     "offset": 20,
+     "name": "Y",
+     "type": "float",
+     "edit": "float",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "Z",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 0,
+     "name": "converters",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc206d150",
+   "ns": "Roxforge.Luau",
+   "name": "Native",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f80e0",
+   "ns": "Roxforge.Luau",
+   "name": "NativeReference",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "Owner",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "Id",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "CachePointer",
+     "type": "kind24",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1ec0550",
+   "ns": "Roxforge.Luau",
+   "name": "NumericTableBatch",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "table",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "keys",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "entries",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "count",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25f5930",
+   "ns": "Roxforge.Luau",
+   "name": "ParallelActor",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f5c40",
+   "ns": "Roxforge.Luau",
+   "name": "ParallelActorPool",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc211d970",
+   "ns": "Roxforge.Luau",
+   "name": "ParallelCalculations",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "workers",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "callerParticipates",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 28,
+     "name": "owner",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "jobs",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "delta",
+     "type": "double",
+     "edit": "double",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "tick",
+     "type": "double",
+     "edit": "double",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "stopping",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 57,
+     "name": "running",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 58,
+     "name": "disposed",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 0,
+     "name": "CalculateMarker",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 8,
+     "name": "ReserveMarker",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "WaitMarker",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1cc2690",
+   "ns": "Roxforge.Luau",
+   "name": "ParallelContinuations",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f5680",
+   "ns": "Roxforge.Luau",
+   "name": "ParallelPhase",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2064580",
+   "ns": "Roxforge.Luau",
+   "name": "ParallelProgram",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f6560",
+   "ns": "Roxforge.Luau",
+   "name": "PrimitiveArguments",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc205c510",
+   "ns": "Roxforge.Luau",
+   "name": "PrimitiveBindings",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "operators",
+     "type": "kind35[]",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25f66e0",
+   "ns": "Roxforge.Luau",
+   "name": "PrimitiveResult",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e1e4b0",
+   "ns": "Roxforge.Luau",
+   "name": "PrimitiveTableChanges",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "source",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "previous",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "slots",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "keys",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1ec6040",
+   "ns": "Roxforge.Luau",
+   "name": "PrimitiveTableLayout",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "owner",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "tables",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "keys",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "fields",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "count",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25f83e0",
+   "ns": "Roxforge.Luau",
+   "name": "ReferenceComparer",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "Instance",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1e59c30",
+   "ns": "Roxforge.Luau",
+   "name": "ScalarTableSnapshot",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "NativeEntries",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "entries",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1d11830",
+   "ns": "Roxforge.Luau",
+   "name": "Script",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "scheduledRunner",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "resetThreadSwitches",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 0,
+     "name": "lifetimeLock",
+     "type": "kind28",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 8,
+     "name": "lifetimes",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "workerOwners",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "stopping",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "nativeSession",
+     "type": "uint64",
+     "edit": "int64",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "sessionAbiAvailable",
+     "type": "kind17<>",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "lifetime",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "parallelExecution",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "reserved",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 44,
+     "name": "calculationThread",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "calculationLease",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": -1,
+     "name": "calculationDispatch",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 0,
+     "name": "VERSION",
+     "type": "string",
+     "edit": "string",
+     "static": 1
+    },
+    {
+     "offset": 0,
+     "name": "EMBEDDING_VERSION",
+     "type": "string",
+     "edit": "string",
+     "static": 1
+    },
+    {
+     "offset": 56,
+     "name": "nextId",
+     "type": "int64",
+     "edit": "int64",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "instances",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": -1,
+     "name": "ownedInstances",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 49,
+     "name": "ownerDispatch",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "dispatcher",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "id",
+     "type": "int64",
+     "edit": "int64",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "active",
+     "type": "kind24",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "depth",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 76,
+     "name": "disposeRequested",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": -1,
+     "name": "pendingDisposals",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 80,
+     "name": "ownerDisposals",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "ownerContext",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "drainDisposals",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "nextHandle",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 0,
+     "name": "StringCacheLimit",
+     "type": "int32",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 0,
+     "name": "StringCacheMaxBytes",
+     "type": "int32",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 104,
+     "name": "readStrings",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": -1,
+     "name": "writeStrings",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 112,
+     "name": "handles",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 120,
+     "name": "handleIds",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 128,
+     "name": "references",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 136,
+     "name": "releases",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "nativeValuesAvailable",
+     "type": "kind17<>",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25fa500",
+   "ns": "Roxforge.Luau",
+   "name": "ScriptExecutionContext",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "script",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25f8260",
+   "ns": "Roxforge.Luau",
+   "name": "ScriptOptions",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f9b60",
+   "ns": "Roxforge.Luau",
+   "name": "ScriptRuntimeException",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1da4b00",
+   "ns": "Roxforge.Luau",
+   "name": "Table",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25f8830",
+   "ns": "Roxforge.Luau",
+   "name": "TablePair",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dae370",
+   "ns": "Roxforge.Luau",
+   "name": "UserData",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "descriptors",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 8,
+     "name": "descriptorRevision",
+     "type": "int32",
+     "edit": "int32",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "objects",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "statics",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "invocationParameters",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25fb380",
+   "ns": "Roxforge.Luau.Interop",
+   "name": "DynValueMemberDescriptor",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "value",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25fb1b0",
+   "ns": "Roxforge.Luau.Interop",
+   "name": "ObjectCallbackMemberDescriptor",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "callback",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc25fa9d0",
+   "ns": "Roxforge.Luau.Interop",
+   "name": "StandardUserDataDescriptor",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25fb940",
+   "ns": "Roxforge.Luau.Interop.BasicDescriptors",
+   "name": "ICallableMember",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25fb800",
+   "ns": "Roxforge.Luau.Interop.BasicDescriptors",
+   "name": "IMemberDescriptor",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25fba80",
+   "ns": "Roxforge.Luau.Interop.BasicDescriptors",
+   "name": "MemberAccessExtensions",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc25fb550",
+   "ns": "Roxforge.Luau.Interop.BasicDescriptors",
+   "name": "MemberDescriptorAccess",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1eb8300",
+   "ns": "Roxforge.Mirror",
+   "name": "MirrorRenderer",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20bede0",
+   "ns": "Roxforge.Mods.UI",
+   "name": "IntPresenter",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c2b6f0",
+   "ns": "Roxforge.Mods.UI",
+   "name": "ModPresenter",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1fc4a40",
+   "ns": "Roxforge.PlayFab",
+   "name": "EntityFileService",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1fc9610",
+   "ns": "Roxforge.Purchasing",
+   "name": "PurchaseService",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "controller",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "connected",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 41,
+     "name": "fetching",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "productsCallback",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "Error",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "Validated",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": -1040304240,
+     "name": "Error",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc20b9ac0",
+   "ns": "Roxforge.Rendering",
+   "name": "CachedTextureProjection",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f71ba0",
+   "ns": "Roxforge.Rendering",
+   "name": "SharedTextureCache",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc24ea7c0",
+   "ns": "Roxforge.Rendering",
+   "name": "SharedTextureLease",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc24ea640",
+   "ns": "Roxforge.Rendering",
+   "name": "SharedTextureSlot",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "Key",
+     "type": "string",
+     "edit": "string",
+     "static": 1
+    },
+    {
+     "offset": 24,
+     "name": "References",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 32,
+     "name": "LastUsed",
+     "type": "int64",
+     "edit": "int64",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "Loader",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1d636c0",
+   "ns": "Roxforge.Rendering",
+   "name": "SpriteProjectionRenderer",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 48,
+     "name": "_newMat",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "targetPosition",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1ded230",
+   "ns": "Roxforge.Rendering",
+   "name": "SpriteTextureProjection",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f794e0",
+   "ns": "Roxforge.RenderingTools",
+   "name": "SpriteTools",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e57e20",
+   "ns": "Roxforge.Scripting",
+   "name": "IAuthenticatedUser",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1cbed30",
+   "ns": "Roxforge.Scripting",
+   "name": "IScriptBehaviour",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1cba3a0",
+   "ns": "Roxforge.Scripting",
+   "name": "IScriptConfigurationReceiver",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2614e90",
+   "ns": "Roxforge.Scripting",
+   "name": "ScriptBehaviours",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "live",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 8,
+     "name": "Added",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 16,
+     "name": "Removed",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": -1021720432,
+     "name": "Added",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2615310",
+   "ns": "Roxforge.Scripting",
+   "name": "ScriptConfiguration",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d2b260",
+   "ns": "Roxforge.Scripting",
+   "name": "ScriptTarget",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "Target",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "Index",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1de2630",
+   "ns": "Roxforge.UI",
+   "name": "AnimatedImageColor",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_time",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_curve",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_loop",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 52,
+     "name": "_startColor",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 68,
+     "name": "_endColor",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "_image",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "_currentTime",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 100,
+     "name": "_loops",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1e30070",
+   "ns": "Roxforge.UI",
+   "name": "DisplayValue",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_prefix",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_type",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_stringValue",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_floatValue",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_intValue",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_pattern",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_multiplier",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "_target",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1cbebb0",
+   "ns": "Roxforge.UI",
+   "name": "FPSDisplay",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_gradient",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_lerp",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_text",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_fps",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2063dd0",
+   "ns": "Roxforge.UI",
+   "name": "FloatDisplay",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1daa230",
+   "ns": "Roxforge.UI",
+   "name": "GearText",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20d1cc0",
+   "ns": "Roxforge.UI",
+   "name": "HiddenPanel",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_rectTransform",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_hideTransform",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_hidden",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_shown",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_delta",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_curve",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_visible",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "_onVisible",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "_onNotVisible",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 104,
+     "name": "_time",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1de8d00",
+   "ns": "Roxforge.UI",
+   "name": "ImageFill",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d2f490",
+   "ns": "Roxforge.UI",
+   "name": "IntDisplay",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1da3400",
+   "ns": "Roxforge.UI",
+   "name": "IntDisplayAdvanced",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_value",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_pattern",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_prefix",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_increaseRate",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 60,
+     "name": "_decreaseRate",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_hideWhen",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_increaseAudio",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_decreaseAudio",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "_onChanged",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "_onIncreased",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 104,
+     "name": "_onDecreased",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 112,
+     "name": "_text",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 120,
+     "name": "_current",
+     "type": "double",
+     "edit": "double",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2023cd0",
+   "ns": "Roxforge.UI",
+   "name": "ScaleAnim",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ecbda0",
+   "ns": "Roxforge.UI",
+   "name": "ShakeEffect",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1bf12f0",
+   "ns": "Roxforge.UI",
+   "name": "ShiftLights",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ecbbf0",
+   "ns": "Roxforge.UI.ColorPicker",
+   "name": "ColorPicker",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ecba70",
+   "ns": "Roxforge.UI.ColorPicker",
+   "name": "ColorPickerSound",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2616ec0",
+   "ns": "Roxforge.UI.ColorPicker",
+   "name": "ColorWheelInputs",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1db4cf0",
+   "ns": "Roxforge.UI.ColorPicker",
+   "name": "ColorWheelInputsController",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f722c0",
+   "ns": "Roxforge.UI.ColorPicker",
+   "name": "ColorWheelPicker",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1fc4e10",
+   "ns": "Roxforge.UI.ColorPicker",
+   "name": "HSVColor",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dee1d0",
+   "ns": "Roxforge.UI.Dialog",
+   "name": "ConfirmDialog",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d68440",
+   "ns": "Roxforge.UI.InputSystem",
+   "name": "IntensityButton",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc21090c0",
+   "ns": "Roxforge.UI.InputSystem",
+   "name": "OnScreen1DStick",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c2b8a0",
+   "ns": "Roxforge.UI.Presenter",
+   "name": "IPresenter",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c6af00",
+   "ns": "Roxforge.Utilities",
+   "name": "Components",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1eb4f00",
+   "ns": "Roxforge.Utilities",
+   "name": "CompoundSceneLoader",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1eb8790",
+   "ns": "Roxforge.Utilities",
+   "name": "FadeTransition",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_loaded",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_fadeImage",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1dd5bb0",
+   "ns": "Roxforge.Utilities",
+   "name": "FixedScriptableObject",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d27550",
+   "ns": "Roxforge.Utilities",
+   "name": "IInitializable",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc205ba30",
+   "ns": "Roxforge.Utilities",
+   "name": "LoadScene",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc205e970",
+   "ns": "Roxforge.Utilities",
+   "name": "ObjectInitializer",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d13e40",
+   "ns": "Roxforge.Utilities",
+   "name": "SceneField",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 16,
+     "name": "buildIndex",
+     "type": "int32",
+     "edit": "int32",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1dd5420",
+   "ns": "Roxforge.Utilities",
+   "name": "SceneLoader",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_fadeDuration",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_onLoadComplete",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_onComplete",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 0,
+     "name": "_inProgress",
+     "type": "bool",
+     "edit": "bool",
+     "static": 1
+    },
+    {
+     "offset": 4,
+     "name": "_progress",
+     "type": "float",
+     "edit": "float",
+     "static": 1
+    },
+    {
+     "offset": 8,
+     "name": "_transition",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2062440",
+   "ns": "Roxforge.Utilities",
+   "name": "SetTargetFps",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f7a3c0",
+   "ns": "Roxforge.Utilities",
+   "name": "SingleSceneLoader",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 56,
+     "name": "_preLoadDelay",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 60,
+     "name": "_activationDelay",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_targetScene",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_operation",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1fd6740",
+   "ns": "Roxforge.Utilities",
+   "name": "SingletonGO",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "gameObjects",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 32,
+     "name": "_dontDestroyOnLoad",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc20d1200",
+   "ns": "Roxforge.Utilities",
+   "name": "TargetResolution",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_desiredResolution",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_match",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 44,
+     "name": "_scale",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_referenceResolution",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_lastRequestedResolution",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1f78430",
+   "ns": "Roxforge.Utils",
+   "name": "IgnoreBounds",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2111d20",
+   "ns": "Roxforge.Utils",
+   "name": "ObjectBounds",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_bounds",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1fc2a40",
+   "ns": "Roxforge.Vehicles",
+   "name": "ABS",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2623e50",
+   "ns": "Roxforge.Vehicles",
+   "name": "ADS",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e69820",
+   "ns": "Roxforge.Vehicles",
+   "name": "AdvancedVehicleAI",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d178c0",
+   "ns": "Roxforge.Vehicles",
+   "name": "BasicVehicleAI",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc202efb0",
+   "ns": "Roxforge.Vehicles",
+   "name": "BasicWheel",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c23b80",
+   "ns": "Roxforge.Vehicles",
+   "name": "Brakes",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_type",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 36,
+     "name": "_minTorque",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_maxTorque",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 44,
+     "name": "_value",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_wheel",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_outputTorque",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1dbeb20",
+   "ns": "Roxforge.Vehicles",
+   "name": "Clutch",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20d2970",
+   "ns": "Roxforge.Vehicles",
+   "name": "Cockpit",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1eb21c0",
+   "ns": "Roxforge.Vehicles",
+   "name": "DebugGraph",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dabae0",
+   "ns": "Roxforge.Vehicles",
+   "name": "DummyMover",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1bf5270",
+   "ns": "Roxforge.Vehicles",
+   "name": "ECU",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_engine",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_rigidbody",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_speed",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 52,
+     "name": "_top100",
+     "type": "kind17<>",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 60,
+     "name": "_top100StartTime",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_delayedThrottle",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2623b50",
+   "ns": "Roxforge.Vehicles",
+   "name": "ESC",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c37bf0",
+   "ns": "Roxforge.Vehicles",
+   "name": "Engine",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 40,
+     "name": "OnTorqueChanged",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 0,
+     "name": "RPM_TO_RAD_SEC",
+     "type": "float",
+     "edit": "float",
+     "static": 1
+    },
+    {
+     "offset": 48,
+     "name": "_name",
+     "type": "string",
+     "edit": "string",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_output",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_specs",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_idleActuator",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "_throttle",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 100,
+     "name": "_realThrottle",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 104,
+     "name": "_idleActuatorEnabled",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 108,
+     "name": "_idleActuatorStart",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 112,
+     "name": "_idleActuatorThrottle",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 116,
+     "name": "_lambda",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 120,
+     "name": "_outputValues",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 128,
+     "name": "_finalTorqueCurve",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 136,
+     "name": "_powerCurve",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 144,
+     "name": "_finalMaxTorque",
+     "type": "kind17<>",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 152,
+     "name": "_finalMaxPower",
+     "type": "kind17<>",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1d72160",
+   "ns": "Roxforge.Vehicles",
+   "name": "EngineAudio",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f80e30",
+   "ns": "Roxforge.Vehicles",
+   "name": "EngineAudioV2",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2065610",
+   "ns": "Roxforge.Vehicles",
+   "name": "EnginePlaceholder",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d6a400",
+   "ns": "Roxforge.Vehicles",
+   "name": "EngineSpecs",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dd3ef0",
+   "ns": "Roxforge.Vehicles",
+   "name": "ExecutionOrders",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1eacfe0",
+   "ns": "Roxforge.Vehicles",
+   "name": "FinalDifferential2D",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d62af0",
+   "ns": "Roxforge.Vehicles",
+   "name": "GearGenerator",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2053280",
+   "ns": "Roxforge.Vehicles",
+   "name": "Gearbox",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 40,
+     "name": "_output",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_ratios",
+     "type": "kind0[]",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_reverseRatio",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 60,
+     "name": "_currentGear",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_inputValues",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_outputValues",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1fcb470",
+   "ns": "Roxforge.Vehicles",
+   "name": "GearboxGearPair",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f72d60",
+   "ns": "Roxforge.Vehicles",
+   "name": "GearboxGenerator",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20bfb70",
+   "ns": "Roxforge.Vehicles",
+   "name": "GenericLightModule",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc206f950",
+   "ns": "Roxforge.Vehicles",
+   "name": "GiroFlex",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2016a30",
+   "ns": "Roxforge.Vehicles",
+   "name": "GizmosUtility",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d17af0",
+   "ns": "Roxforge.Vehicles",
+   "name": "IBasicAI",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1cc7440",
+   "ns": "Roxforge.Vehicles",
+   "name": "ILightModule",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e16700",
+   "ns": "Roxforge.Vehicles",
+   "name": "IPowertrainOutput",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d6bf50",
+   "ns": "Roxforge.Vehicles",
+   "name": "ISteering",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20534b0",
+   "ns": "Roxforge.Vehicles",
+   "name": "ISwappableComponent",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e10f10",
+   "ns": "Roxforge.Vehicles",
+   "name": "ITeleportable",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ddf9e0",
+   "ns": "Roxforge.Vehicles",
+   "name": "IVehicleAudio",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1fd68c0",
+   "ns": "Roxforge.Vehicles",
+   "name": "IVehicleLightRegistry",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c23d00",
+   "ns": "Roxforge.Vehicles",
+   "name": "IWheel",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20d03d0",
+   "ns": "Roxforge.Vehicles",
+   "name": "LaneJump",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20bb3a0",
+   "ns": "Roxforge.Vehicles",
+   "name": "LaneObstacleWarning",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2623cd0",
+   "ns": "Roxforge.Vehicles",
+   "name": "LaunchControl",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1cc7290",
+   "ns": "Roxforge.Vehicles",
+   "name": "LightModule",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d23ab0",
+   "ns": "Roxforge.Vehicles",
+   "name": "LightModuleBase",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_type",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 36,
+     "name": "_intensity",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_isOn",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 44,
+     "name": "_realIntensity",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_renderVisible",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "registry",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2626620",
+   "ns": "Roxforge.Vehicles",
+   "name": "LightTypes",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2114db0",
+   "ns": "Roxforge.Vehicles",
+   "name": "LightsController",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1defdb0",
+   "ns": "Roxforge.Vehicles",
+   "name": "MaterialLightModule",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c6a820",
+   "ns": "Roxforge.Vehicles",
+   "name": "MiddleDifferential",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1cbbfa0",
+   "ns": "Roxforge.Vehicles",
+   "name": "MinimapMember",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dbd450",
+   "ns": "Roxforge.Vehicles",
+   "name": "OnCollision",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ebd740",
+   "ns": "Roxforge.Vehicles",
+   "name": "PlayerOutputs",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ebd8c0",
+   "ns": "Roxforge.Vehicles",
+   "name": "PlayerOutputsBase",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20c7820",
+   "ns": "Roxforge.Vehicles",
+   "name": "PoliceChaseController",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1bf50f0",
+   "ns": "Roxforge.Vehicles",
+   "name": "PopsAndBangs",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f788f0",
+   "ns": "Roxforge.Vehicles",
+   "name": "PowerliftAudio",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e2f790",
+   "ns": "Roxforge.Vehicles",
+   "name": "PowertrainComponent",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c37df0",
+   "ns": "Roxforge.Vehicles",
+   "name": "PowertrainComponentV2",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "RPM_2_RADSEC",
+     "type": "float",
+     "edit": "float",
+     "static": 1
+    },
+    {
+     "offset": 0,
+     "name": "RADSEC_2_RPM",
+     "type": "float",
+     "edit": "float",
+     "static": 1
+    },
+    {
+     "offset": 32,
+     "name": "_inertia",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 36,
+     "name": "_drag",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1e272a0",
+   "ns": "Roxforge.Vehicles",
+   "name": "PowertrainSolver",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2623fd0",
+   "ns": "Roxforge.Vehicles",
+   "name": "QUATTRO",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2111050",
+   "ns": "Roxforge.Vehicles",
+   "name": "RimSize",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d79160",
+   "ns": "Roxforge.Vehicles",
+   "name": "Shadow2D",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20c3a60",
+   "ns": "Roxforge.Vehicles",
+   "name": "SkidAudio",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ec4ec0",
+   "ns": "Roxforge.Vehicles",
+   "name": "SkidMarks",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c73810",
+   "ns": "Roxforge.Vehicles",
+   "name": "SkidMarksManager",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1cb0860",
+   "ns": "Roxforge.Vehicles",
+   "name": "SkidParticle",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1fc64b0",
+   "ns": "Roxforge.Vehicles",
+   "name": "SpriteGradientSample",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2115e10",
+   "ns": "Roxforge.Vehicles",
+   "name": "SpriteRendererLightModule",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 64,
+     "name": "_color",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_renderer",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc2062740",
+   "ns": "Roxforge.Vehicles",
+   "name": "Steering2D",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e6d150",
+   "ns": "Roxforge.Vehicles",
+   "name": "TCS",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1c77df0",
+   "ns": "Roxforge.Vehicles",
+   "name": "TCU",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1bf9cd0",
+   "ns": "Roxforge.Vehicles",
+   "name": "TeleportManager",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dd1740",
+   "ns": "Roxforge.Vehicles",
+   "name": "Teleportable",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_onTeleport",
+     "type": "kind18<>",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1db01e0",
+   "ns": "Roxforge.Vehicles",
+   "name": "TeleportableCinemachine",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 41,
+     "name": "_teleportWithFollow",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_virtualCamera",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_teleportableTarget",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1e209f0",
+   "ns": "Roxforge.Vehicles",
+   "name": "TeleportableRigidbody",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2022bc0",
+   "ns": "Roxforge.Vehicles",
+   "name": "TeleportableRigidbody2D",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dd1580",
+   "ns": "Roxforge.Vehicles",
+   "name": "TeleportableTransform",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dba4a0",
+   "ns": "Roxforge.Vehicles",
+   "name": "TestComponent",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dd6b80",
+   "ns": "Roxforge.Vehicles",
+   "name": "TrafficManager",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ec9440",
+   "ns": "Roxforge.Vehicles",
+   "name": "UnitsUtility",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1bf2f00",
+   "ns": "Roxforge.Vehicles",
+   "name": "VehicleBounds",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_bounds",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1da7bf0",
+   "ns": "Roxforge.Vehicles",
+   "name": "VehiclePreWarm",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1dd4910",
+   "ns": "Roxforge.Vehicles",
+   "name": "WarningPosController",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d27290",
+   "ns": "Roxforge.Vehicles",
+   "name": "Wheel2DController",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 0,
+     "name": "_rubberMaterial",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 1
+    },
+    {
+     "offset": 32,
+     "name": "_mass",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 36,
+     "name": "_radius",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_hardness",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 44,
+     "name": "_friction",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_loweredLimit",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 56,
+     "name": "_parentRigidbody",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 64,
+     "name": "_rigidbody",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 72,
+     "name": "_collider",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 80,
+     "name": "_wheelJoint",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 88,
+     "name": "_torque",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 92,
+     "name": "_brakeTorque",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 96,
+     "name": "_slip",
+     "type": "kind17<>",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 104,
+     "name": "_anchor",
+     "type": "kind17",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 112,
+     "name": "_lowered",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 116,
+     "name": "_targetLowered",
+     "type": "float",
+     "edit": "float",
+     "static": 0
+    },
+    {
+     "offset": 120,
+     "name": "_initialized",
+     "type": "bool",
+     "edit": "bool",
+     "static": 0
+    }
+   ]
+  },
+  {
+   "addr": "0x7facc1ded3f0",
+   "ns": "Roxforge.Vehicles",
+   "name": "WheelGraphic",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2025c50",
+   "ns": "Roxforge.Vehicles",
+   "name": "WheelGraphicsManager",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20d1fc0",
+   "ns": "Roxforge.Vehicles",
+   "name": "WhooshAudio2D",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20baf10",
+   "ns": "Roxforge.Vehicles",
+   "name": "WhooshSource",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1d67900",
+   "ns": "Roxforge.Vehicles.Audio",
+   "name": "BankLoaderBase",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2621a60",
+   "ns": "Roxforge.Vehicles.Audio",
+   "name": "EventDescription",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2621be0",
+   "ns": "Roxforge.Vehicles.Audio",
+   "name": "EventInstance",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ec57f0",
+   "ns": "Roxforge.Vehicles.Audio",
+   "name": "FMODAirSuspension",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1eafd40",
+   "ns": "Roxforge.Vehicles.Audio",
+   "name": "FMODDoorAudio",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1f78740",
+   "ns": "Roxforge.Vehicles.Audio",
+   "name": "FMODEngine",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1ddf140",
+   "ns": "Roxforge.Vehicles.Audio",
+   "name": "FMODEngineAudio",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e52870",
+   "ns": "Roxforge.Vehicles.Audio",
+   "name": "FMODEventBase",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20ce1c0",
+   "ns": "Roxforge.Vehicles.Audio",
+   "name": "FMODTurboAudio",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc26218e0",
+   "ns": "Roxforge.Vehicles.Audio",
+   "name": "PARAMETER_ID",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e29770",
+   "ns": "Roxforge.Vehicles.Input",
+   "name": "PlayerInputs",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc20c45e0",
+   "ns": "Roxforge.Vehicles.Input",
+   "name": "PlayerLightsInputs",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e25ca0",
+   "ns": "Roxforge.Vehicles.Instancer",
+   "name": "DefaultVehicleInstancerOther",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc1e25e30",
+   "ns": "Roxforge.Vehicles.Instancer",
+   "name": "IVehicleProvider",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2068c00",
+   "ns": "Roxforge.Vehicles.Instancer",
+   "name": "InstantiateChilds",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2117cd0",
+   "ns": "Roxforge.Vehicles.Instancer",
+   "name": "Physics2DFreeze",
+   "parent": "",
+   "fields": []
+  },
+  {
+   "addr": "0x7facc2023fa0",
+   "ns": "Roxforge.Vehicles.TwoD",
+   "name": "Sortable",
+   "parent": "",
+   "fields": [
+    {
+     "offset": 32,
+     "name": "_offset",
+     "type": "int32",
+     "edit": "int32",
+     "static": 0
+    },
+    {
+     "offset": 40,
+     "name": "_sortingGroup",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    },
+    {
+     "offset": 48,
+     "name": "_canvas",
+     "type": "kind18",
+     "edit": "ref",
+     "static": 0
+    }
+   ]
+  }
+ ]
+}

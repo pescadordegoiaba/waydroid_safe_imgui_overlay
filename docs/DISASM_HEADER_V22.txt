@@ -1,0 +1,12 @@
+
+/mnt/data/stable-engine-patch-v22/engine_patches/patched/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+0000000001609a22 <__start_il2cpp@@Base+0x1a99b2>:
+ 1609a22:	e8 6d 03 00 00       	call   1609d94 <__start_il2cpp@@Base+0x1a9d24>
+ 1609a27:	48 89 c3             	mov    rbx,rax
+ 1609a2a:	48 85 c0             	test   rax,rax
+ 1609a2d:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
+ 1609a33:	48 8d 05 96 d3 a5 01 	lea    rax,[rip+0x1a5d396]        # 3066dd0 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xe8578>

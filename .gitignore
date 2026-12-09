@@ -13,5 +13,43 @@ compile_commands.json
 libil2cpp_dump.so
 global-metadata.dat
 Dumped/
+modding_profiles/
+
+# Payloads Android e checkouts de dependencias sao gerados em build/ e /home/gullin/cops/.
 
 .DS_Store
+
+# A amostra IL2CPP versionada em lib/ faz parte deste repositório privado.
+!lib/libil2cpp.so
+!lib/libunity.so
+!lib/base/assets/bin/Data/Managed/Metadata/global-metadata.dat
+
+# Artefatos gerados do dump toolkit (regeneráveis via lib/tools/generate_dump.sh)
+lib/out/
+
+# Workspaces de recon: manter somente scripts e relatórios de texto.
+reports/drs/.venv/
+reports/drs/jadx/
+reports/drs/jadxout/
+reports/drs/frida*
+reports/drs/*.xz
+reports/drs/*.bin
+reports/drs/*.zip
+reports/drs/shots/
+reports/estilobr/bridge/
+reports/estilobr/game/
+reports/estilobr/dec/
+reports/estilobr/out_signed/
+reports/estilobr/jadxout/
+reports/estilobr/dump_out/
+reports/estilobr/__pycache__/
+reports/estilobr/*.apk
+reports/estilobr/*.jar
+reports/estilobr/*.zip
+reports/estilobr/*.dat
+reports/estilobr/*.dex
+reports/estilobr/Il2CppDumper/
+
+# Binários de libs patcheadas ficam fora (regeneráveis via tools/patch_engine_vXX.py)
+libil2cpp-v*-fixed.so
+libunity-v*-verified.so

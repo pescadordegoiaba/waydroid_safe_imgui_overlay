@@ -1,0 +1,86 @@
+Critical Ops x86_64 — Error 8720 / hitbox static RE excerpts
+Build hashes are documented in ERROR_8720_STATIC_ANALYSIS_V11.md.
+
+[O2E0509941.Update]
+token 0x06005009
+RVA   0x16EA30F
+
+16ea5be  lea 0x306a2c0,%rax       ; TypeInfo backing central error
+16ea5c5  mov (%rax),%rax
+16ea5c8  mov 0xb8(%rax),%rax      ; Il2CppClass.static_fields
+16ea5cf  cmpq $0,(%rax)           ; static_fields[0] != null?
+16ea5d3  mov 0x21(%rbx),%al       ; O2E state byte
+16ea5d8  cmp $0x2,%al
+16ea5da  jne 0x16ea634
+16ea5dc  ... allocate Exception ...
+16ea5f3  lea 0x30cfc80,%rdi       ; metadata usage -> "Error 8720"
+16ea607  call 0x20c6052           ; Exception::.ctor
+16ea61e  call 0x1372960           ; raise
+
+Separate null-ref path (not Error 8720):
+16ea3a7  mov 0x30(%rbx),%rdi
+16ea3ab  test %rdi,%rdi
+16ea3ae  je 0x16ea644
+16ea644  call 0x1372a5f
+
+[error source -> central setter]
+16ea501  lea 0x3068860,%rdi
+...
+16ea52a  mov 0xb8(%rdi),%rax
+16ea531  mov (%rax),%rdi
+16ea536  call 0x16625d8
+
+[central setter]
+OA44E021EA.O9FBB00F6A::O7BCD4F364
+RVA 0x16625D8
+
+16625e8  lea 0x306a2c0,%rdi
+...
+1662611  mov 0xb8(%rax),%rax
+1662618  mov (%rax),%rdi
+166261b  mov incoming,%rsi
+1662620  call 0x1f22886           ; compare old/incoming string state
+...
+1662633  mov incoming,(%rax)      ; update central static field
+1662643  call 0x13727bf           ; GC write barrier
+...
+1662666  jmp 0x1662673            ; logger
+
+[hit ray caller]
+OD6199F0BC.OAA6B0AB8F::O8426D57D3
+RVA 0x1A53F3D, token 0x0600161D
+
+1a53f76  mov 0x130(%rsi),%r15     ; RuntimeActor hitbox array
+1a53fb2  mov 0x20(%r15,%r14,8),%rbp
+1a53fc0  mov 0x28(%rbp),%rdi      ; Geometry*
+1a53fcd  copy Ray[16..23] to stack
+1a53fd6  copy Ray[0..15] to stack
+1a53fdd  mov &hitPoint,%rsi
+1a53fe0  lea &hitDistance,%rdx
+1a53fe7  call 0x1A285DB
+1a53fec  test %al,%al
+1a53ff4  ... true path builds hit record with target/bodypart/point/distance ...
+
+Native 0x1A285DB uses local sphere radius base 1.0 and writes a world hit point + linear distance.
+
+[threshold caller]
+OD6199F0BC.OF468627B6::O1EC2431ED
+RVA 0x19F7BC0, token 0x06000CFD
+
+19f7c98  mov 0x130(%r14),%r15     ; RuntimeActor hitbox array
+19f7cc8  mov hitbox entry,%r14
+19f7cfa  mov 0x28(%r14),%rdi      ; Geometry*
+19f7d03  copy Ray[16..23] to stack
+19f7d0d  copy Ray[0..15] to stack
+19f7d16  mov closest*,%rsi
+19f7d19  mov bool,%edx
+19f7d1d  call 0x1A289C0
+
+Inside native threshold:
+1a28cb2  test %bpl,%bpl
+1a28cb5  jne 0x1a28cc1
+1a28cb7  load 9.0f (radius^2 = 3^2)
+1a28cc1  load 1.0f (radius^2 = 1^2)
+1a28cdb  mov center_distance_squared,(closest*)
+
+The C++ hook's base 3.0 / 1.0 and squared closest semantics match the native behavior.

@@ -1,0 +1,25 @@
+original_size 53100904
+patched_size 53100904
+diff_count 22
+0x01605a2d: 0f -> 66
+0x01605a2e: 84 -> 0f
+0x01605a2f: a7 -> 1f
+0x01605a30: 01 -> 44
+0x016e65da: 75 -> eb
+0x01a4237b: e8 -> 31
+0x01a4237c: df -> c0
+0x01a4237d: c6 -> 5b
+0x01a4237e: 92 -> c3
+0x01a4237f: ff -> 90
+0x01a42bae: e8 -> eb
+0x01a42baf: ac -> f1
+0x01a42bb0: be -> 90
+0x01a42bb1: 92 -> 90
+0x01a42bb2: ff -> 90
+0x0208eca7: 48 -> e9
+0x0208eca8: 8d -> 4f
+0x0208eca9: 3d -> fc
+0x0208ecaa: 9a -> ff
+0x0208ecab: 89 -> ff
+0x0208ecac: fd -> 90
+0x0208ecad: 00 -> 90

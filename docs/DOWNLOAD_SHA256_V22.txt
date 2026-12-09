@@ -1,0 +1,2 @@
+04903a73dfd6f8838a0134c85188d02e7cd5a822c73a92a336e8f042395d5b08  /mnt/data/stable-engine-patch-v22/libil2cpp-v22-fixed.so
+54a51bced343b5b39d5f2698d2eb3ffb327fe74068a8f1fecdcb0693818d574d  /mnt/data/stable-engine-patch-v22/libunity-v22-verified.so

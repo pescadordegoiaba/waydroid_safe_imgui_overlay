@@ -1,0 +1,27 @@
+
+engine_patches/original/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+00000000016eb820 <__start_il2cpp@@Base+0x28b7b0>:
+ 16eb820:	c6                   	(bad)
+ 16eb821:	e8 99 6f c8 ff       	call   13727bf <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89df80>
+ 16eb826:	48 8b 04 24          	mov    rax,QWORD PTR [rsp]
+ 16eb82a:	c7 40 10 02 00 00 00 	mov    DWORD PTR [rax+0x10],0x2
+ 16eb831:	41 b6 01             	mov    r14b,0x1
+ 16eb834:	eb 16                	jmp    16eb84c <__start_il2cpp@@Base+0x28b7dc>
+ 16eb836:	c6 43 20 00          	mov    BYTE PTR [rbx+0x20],0x0
+ 16eb83a:	45 31 f6             	xor    r14d,r14d
+ 16eb83d:	48 89 df             	mov    rdi,rbx
+ 16eb840:	be 04 00 00 00       	mov    esi,0x4
+ 16eb845:	31 d2                	xor    edx,edx
+ 16eb847:	e8 3b d2 ff ff       	call   16e8a87 <__start_il2cpp@@Base+0x288a17>
+ 16eb84c:	44 89 f0             	mov    eax,r14d
+ 16eb84f:	48 81 c4 a8 00 00 00 	add    rsp,0xa8
+ 16eb856:	5b                   	pop    rbx
+ 16eb857:	41 5c                	pop    r12
+ 16eb859:	41 5d                	pop    r13
+ 16eb85b:	41 5e                	pop    r14
+ 16eb85d:	41 5f                	pop    r15
+ 16eb85f:	5d                   	pop    rbp

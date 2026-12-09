@@ -14,6 +14,7 @@
 #include <ctime>
 #include <fcntl.h>
 #include <fstream>
+#include <future>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
@@ -23,6 +24,7 @@
 #include <unistd.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include <sys/wait.h>
 #include <filesystem>
 
 #define GL_SILENCE_DEPRECATION
@@ -33,11 +35,13 @@
 #include <GLFW/glfw3native.h>
 #include <X11/Xatom.h>
 #include <X11/Xlib.h>
+#include <X11/keysym.h>
 #endif
 
 #include "imgui.h"
 #include "backends/imgui_impl_glfw.h"
 #include "backends/imgui_impl_opengl3.h"
+#include "modding.hpp"
 
 namespace fs = std::filesystem;
 
@@ -75,6 +79,10 @@ struct Il2CppDumpInfo {
     bool is_protected = false;
     std::string status = "Não detectado";
 };
+struct CommandResult {
+    int exit_code = -1;
+    std::string output;
+};
 
 // ---------- Utilitários ----------
 static std::string now_hms() {
@@ -86,6 +94,13 @@ static std::string now_hms() {
     oss << std::put_time(&tm, "%H:%M:%S");
     return oss.str();
 }
+static fs::path executable_directory() {
+    std::error_code ec;
+    fs::path exe=fs::read_symlink("/proc/self/exe",ec);
+    if(!ec&&!exe.empty())return exe.parent_path();
+    return fs::current_path(ec);
+}
+
 static void add_log(std::vector<LogLine>& logs, const std::string& text) {
     logs.push_back({now_hms(), text});
     if (logs.size() > 300) logs.erase(logs.begin(), logs.begin() + static_cast<long>(logs.size() - 300));
@@ -99,6 +114,94 @@ static std::string exec_command(const char* cmd) {
         result += buffer.data();
     pclose(pipe);
     return result;
+}
+static std::string shell_quote(const std::string& value) {
+    std::string quoted = "'";
+    for (char c : value) {
+        if (c == '\'') quoted += "'\\''";
+        else quoted += c;
+    }
+    quoted += "'";
+    return quoted;
+}
+static std::string injection_script_path() {
+#ifdef WAYDROID_OVERLAY_SOURCE_DIR
+    fs::path source_script = fs::path(WAYDROID_OVERLAY_SOURCE_DIR) / "tools" / "inject_il2cpp.sh";
+    if (fs::exists(source_script)) return source_script.string();
+#endif
+    fs::path local_script = fs::current_path() / "tools" / "inject_il2cpp.sh";
+    if (fs::exists(local_script)) return local_script.string();
+    return {};
+}
+static CommandResult run_injection(const std::string& package, const std::string& abi) {
+    CommandResult result;
+    std::string script = injection_script_path();
+    if (script.empty()) {
+        result.output = "Script tools/inject_il2cpp.sh nao encontrado.";
+        return result;
+    }
+
+    std::string command = shell_quote(script) + " " + shell_quote(package) + " " +
+                          shell_quote(abi) + " 2>&1";
+    std::array<char, 512> buffer{};
+    FILE* pipe = popen(command.c_str(), "r");
+    if (!pipe) {
+        result.output = "Falha ao iniciar o processo de injecao.";
+        return result;
+    }
+    while (fgets(buffer.data(), buffer.size(), pipe) != nullptr) result.output += buffer.data();
+    int status = pclose(pipe);
+    if (WIFEXITED(status)) result.exit_code = WEXITSTATUS(status);
+    return result;
+}
+static std::string v25_injection_script_path() {
+#ifdef WAYDROID_OVERLAY_SOURCE_DIR
+    fs::path source_script = fs::path(WAYDROID_OVERLAY_SOURCE_DIR) / "tools" / "inject_v26_runtime.sh";
+    if (fs::exists(source_script)) return source_script.string();
+#endif
+    fs::path local_script = fs::current_path() / "tools" / "inject_v26_runtime.sh";
+    if (fs::exists(local_script)) return local_script.string();
+    return {};
+}
+
+static CommandResult run_v25_injection(const std::string& package) {
+    CommandResult result;
+    const std::string script = v25_injection_script_path();
+    if (script.empty()) {
+        result.output = "Script tools/inject_v26_runtime.sh nao encontrado.";
+        return result;
+    }
+    // O script exige root (waydroid shell); escala automaticamente quando possivel.
+    std::string prefix;
+    if (geteuid() != 0) {
+        FILE* probe = popen("sudo -n true 2>/dev/null", "r");
+        const bool passwordless = probe && pclose(probe) == 0;
+        if (passwordless) {
+            prefix = "sudo -n ";
+        } else {
+            result.output = "A injecao exige root (sudo sem senha indisponivel).";
+            return result;
+        }
+    }
+    const std::string command = prefix + shell_quote(script) + " " + shell_quote(package) + " 2>&1";
+    std::array<char, 512> buffer{};
+    FILE* pipe = popen(command.c_str(), "r");
+    if (!pipe) {
+        result.output = "Falha ao iniciar a injecao do runtime ESP/hitbox.";
+        return result;
+    }
+    while (fgets(buffer.data(), buffer.size(), pipe) != nullptr) result.output += buffer.data();
+    const int status = pclose(pipe);
+    if (WIFEXITED(status)) result.exit_code = WEXITSTATUS(status);
+    return result;
+}
+
+static void add_command_output(std::vector<LogLine>& logs, const std::string& output) {
+    std::istringstream lines(output);
+    std::string line;
+    while (std::getline(lines, line)) {
+        if (!line.empty()) add_log(logs, line);
+    }
 }
 
 // ---------- PID Detection ----------
@@ -128,6 +231,29 @@ static std::vector<int> find_all_host_pids_by_package(const std::string& package
         }
     }
     return pids;
+}
+
+static bool host_pid_maps_contains(int pid, const std::string& needle) {
+    if (pid <= 0 || needle.empty()) return false;
+    std::ifstream maps("/proc/" + std::to_string(pid) + "/maps");
+    std::string line;
+    while (std::getline(maps, line)) if (line.find(needle) != std::string::npos) return true;
+    return false;
+}
+
+static int find_injected_host_pid_by_package(const std::string& package) {
+    const auto pids = find_all_host_pids_by_package(package);
+    for (int pid : pids) {
+        if (host_pid_maps_contains(pid, "libwaydroid_v25_runtime.so")) return pid;
+    }
+    return -1;
+}
+
+static int best_host_pid_by_package(const std::string& package) {
+    const int injected = find_injected_host_pid_by_package(package);
+    if (injected > 0) return injected;
+    const auto pids = find_all_host_pids_by_package(package);
+    return pids.empty() ? -1 : pids.front();
 }
 
 // ---------- Acesso à memória ----------
@@ -546,8 +672,7 @@ static void dump_unpacked_libil2cpp(int pid, std::vector<LogLine>& logs) {
     }
 
     if (best_start && best_size > 0x800000 && best_score >= 6) {
-        std::string home_dir = getenv("HOME") ? getenv("HOME") : "/tmp";
-        std::string dump_dir = home_dir + "/Documents/Dumped"; // CAMINHO ALTERADO
+        std::string dump_dir = "/home/gullin/cops/manual";
         fs::create_directories(dump_dir);
         std::string path = dump_dir + "/libil2cpp_dump.so";
 
@@ -588,6 +713,55 @@ static void style_overlay() {
     c[ImGuiCol_TitleBgActive] = ImVec4(0.06f, 0.12f, 0.16f, 0.90f);
 }
 
+#if defined(__linux__)
+static bool x11_global_key_down(KeySym sym) {
+    Display* dpy = glfwGetX11Display();
+    if (!dpy) return false;
+    const KeyCode code = XKeysymToKeycode(dpy, sym);
+    if (!code) return false;
+    char keys[32]{};
+    XQueryKeymap(dpy, keys);
+    return (keys[code >> 3] & (1 << (code & 7))) != 0;
+}
+#endif
+
+struct WindowPlacement {
+    int x = 80;
+    int y = 80;
+    int w = 980;
+    int h = 760;
+};
+
+static void enter_overlay_mode(GLFWwindow* window, WindowPlacement& normal) {
+    glfwGetWindowPos(window, &normal.x, &normal.y);
+    glfwGetWindowSize(window, &normal.w, &normal.h);
+    GLFWmonitor* mon = glfwGetPrimaryMonitor();
+    const GLFWvidmode* mode = mon ? glfwGetVideoMode(mon) : nullptr;
+    const int screen_w = mode ? mode->width : 1920;
+    const int screen_h = mode ? mode->height : 1080;
+#ifdef GLFW_MOUSE_PASSTHROUGH
+    glfwSetWindowAttrib(window, GLFW_MOUSE_PASSTHROUGH, GLFW_TRUE);
+#endif
+    glfwSetWindowAttrib(window, GLFW_DECORATED, GLFW_FALSE);
+    glfwSetWindowAttrib(window, GLFW_RESIZABLE, GLFW_FALSE);
+    glfwSetWindowAttrib(window, GLFW_FLOATING, GLFW_TRUE);
+    glfwSetWindowPos(window, 0, 0);
+    glfwSetWindowSize(window, screen_w, screen_h);
+}
+
+static void enter_menu_mode(GLFWwindow* window, const WindowPlacement& normal) {
+#ifdef GLFW_MOUSE_PASSTHROUGH
+    glfwSetWindowAttrib(window, GLFW_MOUSE_PASSTHROUGH, GLFW_FALSE);
+#endif
+    glfwSetWindowAttrib(window, GLFW_FLOATING, GLFW_FALSE);
+    glfwSetWindowAttrib(window, GLFW_DECORATED, GLFW_TRUE);
+    glfwSetWindowAttrib(window, GLFW_RESIZABLE, GLFW_TRUE);
+    glfwSetWindowSize(window, std::max(normal.w, 760), std::max(normal.h, 560));
+    glfwSetWindowPos(window, normal.x, normal.y);
+    glfwShowWindow(window);
+    glfwFocusWindow(window);
+}
+
 // ---------- UI principal ----------
 static void render_main_panel(
     std::vector<LogLine>& logs, std::vector<Hit>& hits, int32_t& scan_value, int32_t& write_value,
@@ -599,20 +773,25 @@ static void render_main_panel(
     char* range_start_buf, size_t range_start_size, char* range_end_buf, size_t range_end_size,
     int& range_scan_mode, std::vector<Hit>& range_hits_int, std::vector<PatternHit>& range_hits_hex,
     std::vector<uintptr_t>& range_hits_str, std::vector<XrefHit>& xref_hits, int& selected_xref,
-    Il2CppDumpInfo& il2cpp_info, GLFWwindow* window
+    Il2CppDumpInfo& il2cpp_info, GLFWwindow* window, bool& menu_visible
 ) {
     ImGuiIO& io = ImGui::GetIO();
-    ImGui::SetNextWindowPos(ImVec2(0, 0), ImGuiCond_Always);
-    ImGui::SetNextWindowSize(io.DisplaySize, ImGuiCond_Always);
+    const float panel_w = std::max(1.0f, io.DisplaySize.x);
+    const float panel_h = std::max(1.0f, io.DisplaySize.y);
+    ImGui::SetNextWindowPos(ImVec2(0.0f, 0.0f), ImGuiCond_Always);
+    ImGui::SetNextWindowSize(ImVec2(panel_w, panel_h), ImGuiCond_Always);
     ImGuiWindowFlags flags = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize |
     ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoSavedSettings;
     ImGui::Begin("Waydroid IL2CPP Overlay", nullptr, flags);
 
     ImGui::Text("UID: %d | Root: %s | Waydroid: %s", (int)geteuid(), geteuid()==0?"SIM":"não", waydroid_running()?"SIM":"não");
-    ImGui::SameLine(ImGui::GetWindowWidth() - 200);
+    ImGui::SameLine(ImGui::GetWindowWidth() - 310);
+    if (ImGui::Button("Ocultar")) menu_visible = false;
+    ImGui::SameLine();
     if (ImGui::Button("Minimizar")) glfwIconifyWindow(window);
     ImGui::SameLine();
     if (ImGui::Button("Fechar")) glfwSetWindowShouldClose(window, GLFW_TRUE);
+    ImGui::TextDisabled("Menu visivel: janela normal movivel/redimensionavel. F10/Insert oculta e ativa overlay click-through.");
     ImGui::Separator();
 
     if (ImGui::BeginTabBar("tabs")) {
@@ -620,10 +799,11 @@ static void render_main_panel(
         if (ImGui::BeginTabItem("Alvo")) {
             ImGui::InputText("Package Name", package_buf, package_buf_size);
             if (ImGui::Button("Anexar PID")) {
-                auto pids = find_all_host_pids_by_package(package_buf);
-                if (!pids.empty()) {
-                    target_pid = pids[0];
-                    add_log(logs, "Anexado PID host: " + std::to_string(target_pid));
+                const int pid = best_host_pid_by_package(package_buf);
+                if (pid > 0) {
+                    target_pid = pid;
+                    add_log(logs, "Anexado PID host: " + std::to_string(target_pid) +
+                                  (host_pid_maps_contains(target_pid, "libwaydroid_v25_runtime.so") ? " (runtime mapeado)" : ""));
                 } else add_log(logs, "App não encontrado.");
             }
             ImGui::SameLine(); ImGui::Text("PID: %d", target_pid);
@@ -866,8 +1046,135 @@ static void render_main_panel(
         }
 
         // Aba IL2CPP Dumper (NOVO CAMINHO)
+        if (ImGui::BeginTabItem("Modding")) {
+            static std::future<CommandResult> v25_injection_future;
+            static bool v25_injection_running = false;
+            if (v25_injection_running &&
+                v25_injection_future.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
+                CommandResult result = v25_injection_future.get();
+                v25_injection_running = false;
+                add_command_output(logs, result.output);
+                if (!result.output.empty()) {
+                    std::cerr << "[V26-INJECT]\n" << result.output;
+                    if (result.output.back() != '\n') std::cerr << '\n';
+                }
+                if (result.exit_code == 0) {
+                    add_log(logs, "Runtime ESP/hitbox x86_64 injetado; atualizando PID host...");
+                    const int injected_pid = find_injected_host_pid_by_package(package_buf);
+                    if (injected_pid > 0) {
+                        target_pid = injected_pid;
+                        add_log(logs, "PID host do runtime confirmado por /proc/maps: " + std::to_string(target_pid));
+                    } else {
+                        const int fallback_pid = best_host_pid_by_package(package_buf);
+                        if (fallback_pid > 0) {
+                            target_pid = fallback_pid;
+                            add_log(logs, "AVISO: runtime nao localizado no maps host; usando PID candidato " + std::to_string(target_pid));
+                        }
+                    }
+                } else {
+                    add_log(logs, "Falha ao injetar runtime ESP/hitbox; codigo " + std::to_string(result.exit_code) + ".");
+                }
+            }
+            ImGui::BeginDisabled(v25_injection_running || package_buf[0] == '\0');
+            if (ImGui::Button("Injetar Runtime V26 / Match Hub")) {
+                const std::string package(package_buf);
+                v25_injection_running = true;
+                add_log(logs, "Iniciando injecao do runtime ESP/hitbox x86_64 em " + package + "...");
+                v25_injection_future = std::async(std::launch::async, [package] {
+                    return run_v25_injection(package);
+                });
+            }
+            ImGui::EndDisabled();
+            ImGui::SameLine();
+            if (ImGui::Button("Reanexar PID")) {
+                const int pid = best_host_pid_by_package(package_buf);
+                if (pid > 0) {
+                    target_pid = pid;
+                    add_log(logs, "PID host atualizado: " + std::to_string(target_pid) +
+                                  (host_pid_maps_contains(target_pid, "libwaydroid_v25_runtime.so") ? " (runtime mapeado)" : " (sem runtime no maps)"));
+                } else add_log(logs, "Package nao localizado no host.");
+            }
+            if (v25_injection_running)
+                ImGui::TextColored(ImVec4(1.0f, 0.78f, 0.2f, 1.0f), "Injetando runtime ESP/hitbox...");
+            ImGui::Separator();
+            Modding::set_attach_callbacks(
+                [&](const std::string& pkg) -> int {
+                    const int pid = best_host_pid_by_package(pkg);
+                    if (pid > 0) {
+                        target_pid = pid;
+                        // Sincroniza o package da aba Alvo para o resto do overlay (maps, modules,
+                        // comparison state.package == eb_package) funcionar com o Estilo BR.
+                        std::snprintf(package_buf, package_buf_size, "%s", pkg.c_str());
+                        add_log(logs, "Estilo BR: PID host reanexado " + std::to_string(pid));
+                    } else {
+                        add_log(logs, "Estilo BR: package '" + pkg + "' nao localizado no host.");
+                    }
+                    return pid;
+                },
+                [&](const std::string& pkg) -> int {
+                    add_log(logs, "Estilo BR: iniciando injecao em " + pkg + "...");
+                    CommandResult result = run_v25_injection(pkg);
+                    add_command_output(logs, result.output);
+                    if (result.exit_code == 0) {
+                        const int injected = find_injected_host_pid_by_package(pkg);
+                        if (injected > 0) {
+                            target_pid = injected;
+                            add_log(logs, "Estilo BR: PID pos-injecao " + std::to_string(injected));
+                        } else {
+                            const int fallback = best_host_pid_by_package(pkg);
+                            if (fallback > 0) target_pid = fallback;
+                        }
+                        std::snprintf(package_buf, package_buf_size, "%s", pkg.c_str());
+                    } else {
+                        add_log(logs, "Estilo BR: injecao falhou (codigo " + std::to_string(result.exit_code) + ")");
+                    }
+                    return best_host_pid_by_package(pkg);
+                });
+            Modding::draw(target_pid, package_buf, [&](const std::string& message) {
+                add_log(logs, message);
+            });
+            ImGui::EndTabItem();
+        }
+
+        // Aba IL2CPP Dumper (NOVO CAMINHO)
         if (ImGui::BeginTabItem("IL2CPP Dumper")) {
             ImGui::Text("IL2CPP Dumper com Bypass");
+            ImGui::Separator();
+
+            static std::future<CommandResult> injection_future;
+            static bool injection_running = false;
+            if (injection_running &&
+                injection_future.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
+                CommandResult result = injection_future.get();
+                injection_running = false;
+                add_command_output(logs, result.output);
+                if (result.exit_code == 0) add_log(logs, "Injecao e coleta concluidas com sucesso.");
+                else add_log(logs, "Processo de injecao terminou com codigo " + std::to_string(result.exit_code) + ".");
+            }
+
+            ImGui::TextWrapped("Dumper in-process (feng-xingzhe-cn/IL2CPP-Dumper)");
+            ImGui::TextWrapped("O app alvo sera iniciado se necessario. Resultados: /home/gullin/cops/");
+            ImGui::SetNextItemWidth(-1.0f);
+            ImGui::InputText("Target / Package", package_buf, package_buf_size);
+            auto start_injection = [&](const char* abi) {
+                if (package_buf[0] == '\0') {
+                    add_log(logs, "Informe o Target / Package para injetar.");
+                    return;
+                }
+                std::string package(package_buf);
+                injection_running = true;
+                add_log(logs, "Iniciando injecao " + std::string(abi) + " em " + package + "...");
+                injection_future = std::async(std::launch::async, [package, abi_name = std::string(abi)] {
+                    return run_injection(package, abi_name);
+                });
+            };
+
+            ImGui::BeginDisabled(injection_running);
+            if (ImGui::Button("Injetar Dumper x86_64")) start_injection("x86_64");
+            ImGui::SameLine();
+            if (ImGui::Button("Injetar Dumper armv8a")) start_injection("arm64-v8a");
+            ImGui::EndDisabled();
+            if (injection_running) ImGui::TextColored(ImVec4(1.0f, 0.78f, 0.2f, 1.0f), "Compilando/injetando/coletando...");
             ImGui::Separator();
 
             if (ImGui::Button("1. Detectar Metadata")) {
@@ -887,9 +1194,7 @@ static void render_main_panel(
                             il2cpp_info.is_protected ? "SIM" : "NÃO");
             }
 
-            // Caminho dinâmico baseado no usuário do host
-            static std::string home_dir_ui = getenv("HOME") ? getenv("HOME") : "/tmp";
-            static std::string dump_dir_ui = home_dir_ui + "/Documents/Dumped"; // CAMINHO ALTERADO
+            static std::string dump_dir_ui = "/home/gullin/cops/manual";
             static char dump_path[512];
             static bool init_path = false;
             if (!init_path) {
@@ -910,7 +1215,7 @@ static void render_main_panel(
             }
 
             ImGui::Separator();
-            ImGui::TextWrapped("Dica: Os arquivos serão salvos em ~/Documents/Dumped/");
+            ImGui::TextWrapped("Todos os dumps e logs sao salvos em /home/gullin/cops/");
             ImGui::EndTabItem();
         }
 
@@ -928,40 +1233,75 @@ static void render_main_panel(
 }
 
 // ---------- Main ----------
-int main() {
+int main(int argc, char** argv) {
+    if (argc == 3 && std::string(argv[1]) == "--find-pid") {
+        // Testa o mesmo caminho do callback "Reanexar PID" da aba Estilo BR.
+        const std::string package = argv[2];
+        const int pid = best_host_pid_by_package(package);
+        std::cout << "package=" << package << " pid=" << pid << "\n";
+        return pid > 0 ? 0 : 1;
+    }
+    if (argc == 3 && std::string(argv[1]) == "--inject-runtime") {
+        // Testa o mesmo caminho do callback "Injetar Runtime" da aba Estilo BR.
+        const std::string package = argv[2];
+        std::cout << "[--inject-runtime] injetando em " << package << "...\n";
+        CommandResult result = run_v25_injection(package);
+        std::cout << result.output;
+        if (!result.output.empty() && result.output.back() != '\n') std::cout << "\n";
+        std::cout << "exit_code=" << result.exit_code << "\n";
+        const int injected = find_injected_host_pid_by_package(package);
+        std::cout << "injected_pid=" << injected << "\n";
+        return result.exit_code;
+    }
+    if (argc == 2 && std::string(argv[1]) == "--modding-self-test") {
+        std::string report;
+        const bool ok = Modding::self_test(report);
+        std::cout << report;
+        return ok ? 0 : 1;
+    }
+    if (argc == 3 && std::string(argv[1]) == "--unity-runtime") {
+        std::string report;
+        bool ok = false;
+        try {
+            ok = Modding::unity_runtime_report(std::stoi(argv[2]), report);
+        } catch (...) {
+            report = "PID invalido.\n";
+        }
+        std::cout << report;
+        return ok ? 0 : 1;
+    }
+#ifdef GLFW_PLATFORM_X11
+    // Este projeto depende de X11/XWayland para hotkey global, posicionamento
+    // do overlay e mouse passthrough previsivel no KDE/Wayland.
+    glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
+#endif
     if (!glfwInit()) return 1;
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_DECORATED, GLFW_TRUE);
     glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE);
-    glfwWindowHint(GLFW_FLOATING, GLFW_TRUE);
+    glfwWindowHint(GLFW_FLOATING, GLFW_FALSE);
     glfwWindowHint(GLFW_TRANSPARENT_FRAMEBUFFER, GLFW_TRUE);
 
     GLFWmonitor* mon = glfwGetPrimaryMonitor();
     const GLFWvidmode* mode = mon ? glfwGetVideoMode(mon) : nullptr;
     int screen_w = mode ? mode->width : 1920;
+    int screen_h = mode ? mode->height : 1080;
 
-    const int win_w = 650;
-    const int win_h = 700;
+    const int win_w = std::min(980, std::max(760, screen_w - 120));
+    const int win_h = std::min(800, std::max(560, screen_h - 140));
     GLFWwindow* window = glfwCreateWindow(win_w, win_h, "Waydroid IL2CPP Overlay", nullptr, nullptr);
     if (!window) { glfwTerminate(); return 1; }
     glfwMakeContextCurrent(window);
     glfwSwapInterval(1);
-    glfwSetWindowPos(window, screen_w - win_w - 30, 30);
-
-    #if defined(__linux__)
-    {
-        Display* dpy = glfwGetX11Display();
-        Window xwin = glfwGetX11Window(window);
-        if (dpy && xwin) {
-            Atom wm_state = XInternAtom(dpy, "_NET_WM_STATE", False);
-            Atom above = XInternAtom(dpy, "_NET_WM_STATE_ABOVE", False);
-            XChangeProperty(dpy, xwin, wm_state, XA_ATOM, 32, PropModeReplace, (unsigned char*)&above, 1);
-            XFlush(dpy);
-        }
-    }
-    #endif
+    glfwSetWindowSizeLimits(window, 760, 560, GLFW_DONT_CARE, GLFW_DONT_CARE);
+    WindowPlacement normal_window{};
+    normal_window.w = win_w;
+    normal_window.h = win_h;
+    normal_window.x = std::max(20, (screen_w - win_w) / 2);
+    normal_window.y = std::max(20, (screen_h - win_h) / 2);
+    glfwSetWindowPos(window, normal_window.x, normal_window.y);
 
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
@@ -974,10 +1314,13 @@ int main() {
     ImGui_ImplOpenGL3_Init(glsl_version);
 
     std::vector<LogLine> logs;
+    const fs::path error_log_file=executable_directory()/"error.log";
+    Modding::configure_error_log(error_log_file.string());
     add_log(logs, "Overlay + IL2CPP Dumper iniciado. Use sudo.");
+    add_log(logs, "Logger Error 8720: " + error_log_file.string());
     if (geteuid() != 0) add_log(logs, "AVISO: Sem root - acesso à memória falhará!");
 
-    char package_buf[128] = "com.seu.jogo.aqui";
+    char package_buf[128] = "com.criticalforceentertainment.criticalops";
     int target_pid = -1;
     std::vector<Hit> hits;
     std::vector<uintptr_t> string_results;
@@ -1006,13 +1349,29 @@ int main() {
 
     Il2CppDumpInfo il2cpp_info;
 
+    bool menu_visible = true;
+    bool applied_menu_visible = true;
+    bool toggle_prev = false;
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
+        Modding::poll_error_log();
+        bool toggle_now = glfwGetKey(window, GLFW_KEY_F10) == GLFW_PRESS ||
+                          glfwGetKey(window, GLFW_KEY_INSERT) == GLFW_PRESS;
+#if defined(__linux__)
+        toggle_now = toggle_now || x11_global_key_down(XK_F10) || x11_global_key_down(XK_Insert);
+#endif
+        if (toggle_now && !toggle_prev) menu_visible = !menu_visible;
+        toggle_prev = toggle_now;
+        if (menu_visible != applied_menu_visible) {
+            if (menu_visible) enter_menu_mode(window, normal_window);
+            else enter_overlay_mode(window, normal_window);
+            applied_menu_visible = menu_visible;
+        }
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
 
-        render_main_panel(logs, hits, scan_value, write_value, selected_hit,
+        if (menu_visible) render_main_panel(logs, hits, scan_value, write_value, selected_hit,
                           target_pid, package_buf, sizeof(package_buf),
                           string_results, scan_mode, pattern_input_buf, sizeof(pattern_input_buf),
                           string_input_buf, sizeof(string_input_buf),
@@ -1024,8 +1383,13 @@ int main() {
                           range_end_buf, sizeof(range_end_buf),
                           range_scan_mode, range_hits_int, range_hits_hex, range_hits_str,
                           xref_hits, selected_xref,
-                          il2cpp_info, window);
+                          il2cpp_info, window, menu_visible);
 
+        if (!menu_visible) {
+            Modding::draw_v25_overlay(ImGui::GetIO().DisplaySize.x, ImGui::GetIO().DisplaySize.y);
+            ImDrawList* dl = ImGui::GetForegroundDrawList();
+            dl->AddText(ImVec2(12.0f, 10.0f), IM_COL32(200,200,200,180), "F10 / Insert: abrir menu");
+        }
         ImGui::Render();
         int display_w, display_h;
         glfwGetFramebufferSize(window, &display_w, &display_h);
@@ -1038,6 +1402,7 @@ int main() {
 
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();
+    Modding::shutdown();
     ImGui::DestroyContext();
     glfwDestroyWindow(window);
     glfwTerminate();

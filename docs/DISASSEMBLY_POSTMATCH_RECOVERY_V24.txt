@@ -1,0 +1,34 @@
+=== V24 post-match coroutine catch ===
+
+Original catch region:
+16EB95E  mov rbx,rax
+16EB961  cmp edx,1
+16EB964  jne 16EB999
+16EB966  mov rdi,rbx
+16EB969  call __cxa_begin_catch
+16EB96E  mov rbx,[rax]
+16EB971  mov [rsp+0x10],rbx
+16EB976  call __cxa_end_catch
+16EB97B  test rbx,rbx
+...
+
+V24:
+16EB976  call __cxa_end_catch
+16EB97B  mov rax,[rsp]
+16EB97F  mov rbx,[rax+0x20]
+16EB983  jmp 16EB836
+16EB988  nop x6
+
+Existing native cleanup target:
+16EB836  mov byte ptr [rbx+0x20],0
+16EB83A  xor r14d,r14d
+16EB83D  mov rdi,rbx
+16EB840  mov esi,4
+16EB845  xor edx,edx
+16EB847  call 16E8A87
+16EB84C  mov eax,r14d
+
+System.Number.NumberToString invalid-format sink is ORIGINAL again:
+2092CA7  lea rdi,[FormatException TypeInfo]
+2092CAE  call ...
+(no V23 jump to 20928FB)

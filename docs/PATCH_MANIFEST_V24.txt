@@ -1,0 +1,22 @@
+Critical Ops 1.80.0.f3358 / Unity 6000.3.13f1 / x86_64
+
+Original libil2cpp SHA256:
+f7ce9e54602d131d177b5e6dacc7ad8b8cdc261259572af0d4d9142acf56ef30
+
+V24 libil2cpp SHA256:
+d7966d2df4a1943c22f82a29338fc3a8445f517456060f9c9e3a75303b2353e8
+
+V24 patches, file offsets:
+0x1605A2D  Failed-to-build-header prethrow guard (V21 retained)
+0x16E65DA  Error 8720 fatal branch (V19 retained)
+0x16E797B  O945EA4042 coroutine exception catch -> existing cleanup branch (V24)
+0x1A4237B  O983EA8FC7 teardown null fallback (V22 retained)
+0x1A42BAE  O8D9D24927 teardown null fallback (V22 retained)
+
+REMOVED from V23:
+0x208ECA7 System.Number.NumberToString invalid-format -> G fallback
+V24 restores this site to the original bytes.
+
+Runtime V24:
+Application.set_targetFrameRate @ RVA 0x2A5FAF4 => 90
+QualitySettings.set_vSyncCount @ RVA 0x2A7849E => 0

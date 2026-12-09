@@ -1,0 +1,10 @@
+V25 validation note
+
+All modified runtime/bridge/controller/menu units compile in the host-simulation/syntax validation suite, and binary patch/disassembly/injection simulations pass.
+
+The complete graphical overlay CMake build cannot be linked in this sandbox because the environment lacks OpenGL/GLX development files:
+  OPENGL_opengl_LIBRARY
+  OPENGL_glx_LIBRARY
+  OPENGL_INCLUDE_DIR
+
+This is an environment dependency and occurs during CMake configuration before compiling the V25-specific overlay changes. See BUILD_FULL_V25.log.

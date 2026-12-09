@@ -1,0 +1,830 @@
+=== OAA6B0AB8F::OEC0DB1B93 @ 0x1A4FA75 ===
+
+/mnt/data/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+0000000001a4fa75 <__start_il2cpp@@Base+0x5efa05>:
+ 1a4fa75:	55                   	push   %rbp
+ 1a4fa76:	41 57                	push   %r15
+ 1a4fa78:	41 56                	push   %r14
+ 1a4fa7a:	41 55                	push   %r13
+ 1a4fa7c:	41 54                	push   %r12
+ 1a4fa7e:	53                   	push   %rbx
+ 1a4fa7f:	48 81 ec 38 01 00 00 	sub    $0x138,%rsp
+ 1a4fa86:	48 89 d3             	mov    %rdx,%rbx
+ 1a4fa89:	49 89 f6             	mov    %rsi,%r14
+ 1a4fa8c:	49 89 ff             	mov    %rdi,%r15
+ 1a4fa8f:	c7 44 24 4c 00 00 00 	movl   $0x0,0x4c(%rsp)
+ 1a4fa96:	00 
+ 1a4fa97:	48 8b 84 24 80 01 00 	mov    0x180(%rsp),%rax
+ 1a4fa9e:	00 
+ 1a4fa9f:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+ 1a4faa4:	0f 28 84 24 70 01 00 	movaps 0x170(%rsp),%xmm0
+ 1a4faab:	00 
+ 1a4faac:	0f 11 04 24          	movups %xmm0,(%rsp)
+ 1a4fab0:	e8 d9 03 00 00       	call   1a4fe8e <__start_il2cpp@@Base+0x5efe1e>
+ 1a4fab5:	89 44 24 6c          	mov    %eax,0x6c(%rsp)
+ 1a4fab9:	4d 85 f6             	test   %r14,%r14
+ 1a4fabc:	0f 84 80 03 00 00    	je     1a4fe42 <__start_il2cpp@@Base+0x5efdd2>
+ 1a4fac2:	48 85 db             	test   %rbx,%rbx
+ 1a4fac5:	0f 84 77 03 00 00    	je     1a4fe42 <__start_il2cpp@@Base+0x5efdd2>
+ 1a4facb:	44 8b 63 68          	mov    0x68(%rbx),%r12d
+ 1a4facf:	45 85 e4             	test   %r12d,%r12d
+ 1a4fad2:	0f 8e 58 03 00 00    	jle    1a4fe30 <__start_il2cpp@@Base+0x5efdc0>
+ 1a4fad8:	48 8d 84 24 70 01 00 	lea    0x170(%rsp),%rax
+ 1a4fadf:	00 
+ 1a4fae0:	49 8b 8e e8 00 00 00 	mov    0xe8(%r14),%rcx
+ 1a4fae7:	48 89 8c 24 b8 00 00 	mov    %rcx,0xb8(%rsp)
+ 1a4faee:	00 
+ 1a4faef:	f3 0f 10 43 60       	movss  0x60(%rbx),%xmm0
+ 1a4faf4:	f3 0f 11 44 24 48    	movss  %xmm0,0x48(%rsp)
+ 1a4fafa:	f2 0f 10 40 0c       	movsd  0xc(%rax),%xmm0
+ 1a4faff:	f3 0f 10 48 14       	movss  0x14(%rax),%xmm1
+ 1a4fb04:	f2 0f 10 10          	movsd  (%rax),%xmm2
+ 1a4fb08:	0f 29 94 24 a0 00 00 	movaps %xmm2,0xa0(%rsp)
+ 1a4fb0f:	00 
+ 1a4fb10:	f3 0f 10 50 08       	movss  0x8(%rax),%xmm2
+ 1a4fb15:	f3 0f 11 54 24 44    	movss  %xmm2,0x44(%rsp)
+ 1a4fb1b:	0f 29 84 24 00 01 00 	movaps %xmm0,0x100(%rsp)
+ 1a4fb22:	00 
+ 1a4fb23:	0f 29 44 24 50       	movaps %xmm0,0x50(%rsp)
+ 1a4fb28:	f3 0f 11 4c 24 68    	movss  %xmm1,0x68(%rsp)
+ 1a4fb2e:	0f 28 d1             	movaps %xmm1,%xmm2
+ 1a4fb31:	49 8b 47 18          	mov    0x18(%r15),%rax
+ 1a4fb35:	48 85 c0             	test   %rax,%rax
+ 1a4fb38:	0f 84 04 03 00 00    	je     1a4fe42 <__start_il2cpp@@Base+0x5efdd2>
+ 1a4fb3e:	80 78 74 09          	cmpb   $0x9,0x74(%rax)
+ 1a4fb42:	0f 87 e8 02 00 00    	ja     1a4fe30 <__start_il2cpp@@Base+0x5efdc0>
+ 1a4fb48:	80 3d 89 17 86 01 00 	cmpb   $0x0,0x1861789(%rip)        # 32b12d8 <__cxa_unexpected_handler@@Base+0x1bc0>
+ 1a4fb4f:	75 1f                	jne    1a4fb70 <__start_il2cpp@@Base+0x5efb00>
+ 1a4fb51:	48 8d 3d c8 f2 61 01 	lea    0x161f2c8(%rip),%rdi        # 306ee20 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xf05c8>
+ 1a4fb58:	f3 0f 11 54 24 3c    	movss  %xmm2,0x3c(%rsp)
+ 1a4fb5e:	e8 b8 2c 92 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 1a4fb63:	f3 0f 10 54 24 3c    	movss  0x3c(%rsp),%xmm2
+ 1a4fb69:	c6 05 68 17 86 01 01 	movb   $0x1,0x1861768(%rip)        # 32b12d8 <__cxa_unexpected_handler@@Base+0x1bc0>
+ 1a4fb70:	48 8d 05 a9 f2 61 01 	lea    0x161f2a9(%rip),%rax        # 306ee20 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xf05c8>
+ 1a4fb77:	48 8b 38             	mov    (%rax),%rdi
+ 1a4fb7a:	83 bf e4 00 00 00 00 	cmpl   $0x0,0xe4(%rdi)
+ 1a4fb81:	75 11                	jne    1a4fb94 <__start_il2cpp@@Base+0x5efb24>
+ 1a4fb83:	f3 0f 11 54 24 3c    	movss  %xmm2,0x3c(%rsp)
+ 1a4fb89:	e8 e4 2d 92 ff       	call   1372972 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e133>
+ 1a4fb8e:	f3 0f 10 54 24 3c    	movss  0x3c(%rsp),%xmm2
+ 1a4fb94:	0f 28 44 24 50       	movaps 0x50(%rsp),%xmm0
+ 1a4fb99:	0f 59 c0             	mulps  %xmm0,%xmm0
+ 1a4fb9c:	f2 0f 7c c0          	haddps %xmm0,%xmm0
+ 1a4fba0:	0f 28 ca             	movaps %xmm2,%xmm1
+ 1a4fba3:	f3 0f 59 ca          	mulss  %xmm2,%xmm1
+ 1a4fba7:	f3 0f 58 c8          	addss  %xmm0,%xmm1
+ 1a4fbab:	0f 57 c0             	xorps  %xmm0,%xmm0
+ 1a4fbae:	f3 0f 51 c1          	sqrtss %xmm1,%xmm0
+ 1a4fbb2:	45 31 ed             	xor    %r13d,%r13d
+ 1a4fbb5:	0f 2e 05 68 69 e0 fe 	ucomiss -0x11f9698(%rip),%xmm0        # 856524 <_ZTSNSt6__ndk117bad_function_callE@@Base-0x277254>
+ 1a4fbbc:	40 0f 97 c5          	seta   %bpl
+ 1a4fbc0:	0f 29 84 24 20 01 00 	movaps %xmm0,0x120(%rsp)
+ 1a4fbc7:	00 
+ 1a4fbc8:	77 0b                	ja     1a4fbd5 <__start_il2cpp@@Base+0x5efb65>
+ 1a4fbca:	0f 57 c0             	xorps  %xmm0,%xmm0
+ 1a4fbcd:	f3 0f 11 44 24 40    	movss  %xmm0,0x40(%rsp)
+ 1a4fbd3:	eb 0a                	jmp    1a4fbdf <__start_il2cpp@@Base+0x5efb6f>
+ 1a4fbd5:	f3 0f 5e d0          	divss  %xmm0,%xmm2
+ 1a4fbd9:	f3 0f 11 54 24 40    	movss  %xmm2,0x40(%rsp)
+ 1a4fbdf:	f3 0f 10 43 6c       	movss  0x6c(%rbx),%xmm0
+ 1a4fbe4:	f3 0f 11 44 24 3c    	movss  %xmm0,0x3c(%rsp)
+ 1a4fbea:	31 ff                	xor    %edi,%edi
+ 1a4fbec:	e8 68 01 05 01       	call   2a9fd59 <__start_il2cpp@@Base+0x163fce9>
+ 1a4fbf1:	f3 0f 10 54 24 3c    	movss  0x3c(%rsp),%xmm2
+ 1a4fbf7:	f3 0f 59 15 01 64 e0 	mulss  -0x11f9bff(%rip),%xmm2        # 856000 <_ZTSNSt6__ndk117bad_function_callE@@Base-0x277778>
+ 1a4fbfe:	fe 
+ 1a4fbff:	0f 13 84 24 f0 00 00 	movlps %xmm0,0xf0(%rsp)
+ 1a4fc06:	00 
+ 1a4fc07:	f3 0f 11 8c 24 f8 00 	movss  %xmm1,0xf8(%rsp)
+ 1a4fc0e:	00 00 
+ 1a4fc10:	0f 28 c2             	movaps %xmm2,%xmm0
+ 1a4fc13:	48 8d bc 24 f0 00 00 	lea    0xf0(%rsp),%rdi
+ 1a4fc1a:	00 
+ 1a4fc1b:	31 f6                	xor    %esi,%esi
+ 1a4fc1d:	e8 70 8b 04 01       	call   2a98792 <__start_il2cpp@@Base+0x1638722>
+ 1a4fc22:	0f 28 94 24 00 01 00 	movaps 0x100(%rsp),%xmm2
+ 1a4fc29:	00 
+ 1a4fc2a:	f3 0f 10 5c 24 68    	movss  0x68(%rsp),%xmm3
+ 1a4fc30:	31 ff                	xor    %edi,%edi
+ 1a4fc32:	e8 08 8f 04 01       	call   2a98b3f <__start_il2cpp@@Base+0x1638acf>
+ 1a4fc37:	0f 29 84 24 10 01 00 	movaps %xmm0,0x110(%rsp)
+ 1a4fc3e:	00 
+ 1a4fc3f:	f3 0f 11 4c 24 3c    	movss  %xmm1,0x3c(%rsp)
+ 1a4fc45:	49 8b 7f 18          	mov    0x18(%r15),%rdi
+ 1a4fc49:	48 85 ff             	test   %rdi,%rdi
+ 1a4fc4c:	0f 84 f0 01 00 00    	je     1a4fe42 <__start_il2cpp@@Base+0x5efdd2>
+ 1a4fc52:	f3 0f 12 84 24 20 01 	movsldup 0x120(%rsp),%xmm0
+ 1a4fc59:	00 00 
+ 1a4fc5b:	0f 28 4c 24 50       	movaps 0x50(%rsp),%xmm1
+ 1a4fc60:	0f 5e c8             	divps  %xmm0,%xmm1
+ 1a4fc63:	41 88 ed             	mov    %bpl,%r13b
+ 1a4fc66:	66 41 0f 6e c5       	movd   %r13d,%xmm0
+ 1a4fc6b:	66 0f 70 c0 50       	pshufd $0x50,%xmm0,%xmm0
+ 1a4fc70:	66 0f 72 f0 1f       	pslld  $0x1f,%xmm0
+ 1a4fc75:	66 0f 72 e0 1f       	psrad  $0x1f,%xmm0
+ 1a4fc7a:	66 0f db c1          	pand   %xmm1,%xmm0
+ 1a4fc7e:	66 0f 7f 44 24 50    	movdqa %xmm0,0x50(%rsp)
+ 1a4fc84:	31 f6                	xor    %esi,%esi
+ 1a4fc86:	e8 0b 27 0f 00       	call   1b42396 <__start_il2cpp@@Base+0x6e2326>
+ 1a4fc8b:	0f 28 84 24 a0 00 00 	movaps 0xa0(%rsp),%xmm0
+ 1a4fc92:	00 
+ 1a4fc93:	0f 13 84 24 d8 00 00 	movlps %xmm0,0xd8(%rsp)
+ 1a4fc9a:	00 
+ 1a4fc9b:	f3 0f 10 44 24 44    	movss  0x44(%rsp),%xmm0
+ 1a4fca1:	f3 0f 11 84 24 e0 00 	movss  %xmm0,0xe0(%rsp)
+ 1a4fca8:	00 00 
+ 1a4fcaa:	0f 28 44 24 50       	movaps 0x50(%rsp),%xmm0
+ 1a4fcaf:	0f 13 84 24 e4 00 00 	movlps %xmm0,0xe4(%rsp)
+ 1a4fcb6:	00 
+ 1a4fcb7:	f3 0f 10 44 24 40    	movss  0x40(%rsp),%xmm0
+ 1a4fcbd:	f3 0f 11 84 24 ec 00 	movss  %xmm0,0xec(%rsp)
+ 1a4fcc4:	00 00 
+ 1a4fcc6:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+ 1a4fccd:	00 
+ 1a4fcce:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+ 1a4fcd3:	0f 10 84 24 d8 00 00 	movups 0xd8(%rsp),%xmm0
+ 1a4fcda:	00 
+ 1a4fcdb:	0f 11 04 24          	movups %xmm0,(%rsp)
+ 1a4fcdf:	4c 89 ff             	mov    %r15,%rdi
+ 1a4fce2:	8b 74 24 6c          	mov    0x6c(%rsp),%esi
+ 1a4fce6:	e8 3b 04 00 00       	call   1a50126 <__start_il2cpp@@Base+0x5f00b6>
+ 1a4fceb:	41 89 c5             	mov    %eax,%r13d
+ 1a4fcee:	0f 28 84 24 a0 00 00 	movaps 0xa0(%rsp),%xmm0
+ 1a4fcf5:	00 
+ 1a4fcf6:	0f 13 84 24 c0 00 00 	movlps %xmm0,0xc0(%rsp)
+ 1a4fcfd:	00 
+ 1a4fcfe:	f3 0f 10 44 24 44    	movss  0x44(%rsp),%xmm0
+ 1a4fd04:	f3 0f 11 84 24 c8 00 	movss  %xmm0,0xc8(%rsp)
+ 1a4fd0b:	00 00 
+ 1a4fd0d:	0f 28 44 24 50       	movaps 0x50(%rsp),%xmm0
+ 1a4fd12:	0f 13 84 24 cc 00 00 	movlps %xmm0,0xcc(%rsp)
+ 1a4fd19:	00 
+ 1a4fd1a:	f3 0f 10 44 24 40    	movss  0x40(%rsp),%xmm0
+ 1a4fd20:	f3 0f 11 84 24 d4 00 	movss  %xmm0,0xd4(%rsp)
+ 1a4fd27:	00 00 
+ 1a4fd29:	48 8b 84 24 d0 00 00 	mov    0xd0(%rsp),%rax
+ 1a4fd30:	00 
+ 1a4fd31:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+ 1a4fd36:	0f 10 84 24 c0 00 00 	movups 0xc0(%rsp),%xmm0
+ 1a4fd3d:	00 
+ 1a4fd3e:	0f 11 04 24          	movups %xmm0,(%rsp)
+ 1a4fd42:	4c 89 ff             	mov    %r15,%rdi
+ 1a4fd45:	f3 0f 10 44 24 48    	movss  0x48(%rsp),%xmm0
+ 1a4fd4b:	48 8d 74 24 4c       	lea    0x4c(%rsp),%rsi
+ 1a4fd50:	e8 97 04 00 00       	call   1a501ec <__start_il2cpp@@Base+0x5f017c>
+ 1a4fd55:	8b 4c 24 4c          	mov    0x4c(%rsp),%ecx
+ 1a4fd59:	83 f9 ff             	cmp    $0xffffffff,%ecx
+ 1a4fd5c:	0f 84 e5 00 00 00    	je     1a4fe47 <__start_il2cpp@@Base+0x5efdd7>
+ 1a4fd62:	0f 28 84 24 a0 00 00 	movaps 0xa0(%rsp),%xmm0
+ 1a4fd69:	00 
+ 1a4fd6a:	0f 13 44 24 70       	movlps %xmm0,0x70(%rsp)
+ 1a4fd6f:	f3 0f 10 44 24 44    	movss  0x44(%rsp),%xmm0
+ 1a4fd75:	f3 0f 11 44 24 78    	movss  %xmm0,0x78(%rsp)
+ 1a4fd7b:	0f 28 44 24 50       	movaps 0x50(%rsp),%xmm0
+ 1a4fd80:	0f 13 44 24 7c       	movlps %xmm0,0x7c(%rsp)
+ 1a4fd85:	f3 0f 10 44 24 40    	movss  0x40(%rsp),%xmm0
+ 1a4fd8b:	f3 0f 11 84 24 84 00 	movss  %xmm0,0x84(%rsp)
+ 1a4fd92:	00 00 
+ 1a4fd94:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+ 1a4fd9b:	00 
+ 1a4fd9c:	48 89 84 24 88 00 00 	mov    %rax,0x88(%rsp)
+ 1a4fda3:	00 
+ 1a4fda4:	c7 84 24 90 00 00 00 	movl   $0x64,0x90(%rsp)
+ 1a4fdab:	64 00 00 00 
+ 1a4fdaf:	c6 84 24 94 00 00 00 	movb   $0x1,0x94(%rsp)
+ 1a4fdb6:	01 
+ 1a4fdb7:	c6 84 24 97 00 00 00 	movb   $0x0,0x97(%rsp)
+ 1a4fdbe:	00 
+ 1a4fdbf:	66 c7 84 24 95 00 00 	movw   $0x0,0x95(%rsp)
+ 1a4fdc6:	00 00 00 
+ 1a4fdc9:	f3 0f 10 44 24 48    	movss  0x48(%rsp),%xmm0
+ 1a4fdcf:	f3 0f 11 84 24 98 00 	movss  %xmm0,0x98(%rsp)
+ 1a4fdd6:	00 00 
+ 1a4fdd8:	c7 84 24 9c 00 00 00 	movl   $0x0,0x9c(%rsp)
+ 1a4fddf:	00 00 00 00 
+ 1a4fde3:	0f 10 44 24 70       	movups 0x70(%rsp),%xmm0
+ 1a4fde8:	0f 10 8c 24 80 00 00 	movups 0x80(%rsp),%xmm1
+ 1a4fdef:	00 
+ 1a4fdf0:	0f 10 94 24 90 00 00 	movups 0x90(%rsp),%xmm2
+ 1a4fdf7:	00 
+ 1a4fdf8:	0f 11 54 24 20       	movups %xmm2,0x20(%rsp)
+ 1a4fdfd:	0f 11 4c 24 10       	movups %xmm1,0x10(%rsp)
+ 1a4fe02:	0f 11 04 24          	movups %xmm0,(%rsp)
+ 1a4fe06:	4c 89 ff             	mov    %r15,%rdi
+ 1a4fe09:	4c 89 f6             	mov    %r14,%rsi
+ 1a4fe0c:	44 89 ea             	mov    %r13d,%edx
+ 1a4fe0f:	e8 c8 04 00 00       	call   1a502dc <__start_il2cpp@@Base+0x5f026c>
+ 1a4fe14:	0f 28 84 24 10 01 00 	movaps 0x110(%rsp),%xmm0
+ 1a4fe1b:	00 
+ 1a4fe1c:	0f 29 44 24 50       	movaps %xmm0,0x50(%rsp)
+ 1a4fe21:	41 ff cc             	dec    %r12d
+ 1a4fe24:	f3 0f 10 54 24 3c    	movss  0x3c(%rsp),%xmm2
+ 1a4fe2a:	0f 85 01 fd ff ff    	jne    1a4fb31 <__start_il2cpp@@Base+0x5efac1>
+ 1a4fe30:	48 81 c4 38 01 00 00 	add    $0x138,%rsp
+ 1a4fe37:	5b                   	pop    %rbx
+ 1a4fe38:	41 5c                	pop    %r12
+ 1a4fe3a:	41 5d                	pop    %r13
+ 1a4fe3c:	41 5e                	pop    %r14
+ 1a4fe3e:	41 5f                	pop    %r15
+ 1a4fe40:	5d                   	pop    %rbp
+ 1a4fe41:	c3                   	ret
+ 1a4fe42:	e8 18 2c 92 ff       	call   1372a5f <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e220>
+ 1a4fe47:	48 8d 3d 4a b2 61 01 	lea    0x161b24a(%rip),%rdi        # 306b098 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xec840>
+ 1a4fe4e:	e8 d3 29 92 ff       	call   1372826 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfe7>
+ 1a4fe53:	48 89 c7             	mov    %rax,%rdi
+ 1a4fe56:	e8 f3 2b 92 ff       	call   1372a4e <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e20f>
+ 1a4fe5b:	48 89 c3             	mov    %rax,%rbx
+ 1a4fe5e:	48 8d 3d 7b e9 68 01 	lea    0x168e97b(%rip),%rdi        # 30de7e0 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x15ff88>
+ 1a4fe65:	e8 bc 29 92 ff       	call   1372826 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfe7>
+ 1a4fe6a:	48 89 df             	mov    %rbx,%rdi
+ 1a4fe6d:	48 89 c6             	mov    %rax,%rsi
+ 1a4fe70:	31 d2                	xor    %edx,%edx
+ 1a4fe72:	e8 db 61 67 00       	call   20c6052 <__start_il2cpp@@Base+0xc65fe2>
+ 1a4fe77:	48 8d 3d aa 8f 65 01 	lea    0x1658faa(%rip),%rdi        # 30a8e28 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x12a5d0>
+ 1a4fe7e:	e8 a3 29 92 ff       	call   1372826 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfe7>
+ 1a4fe83:	48 89 df             	mov    %rbx,%rdi
+ 1a4fe86:	48 89 c6             	mov    %rax,%rsi
+ 1a4fe89:	e8 d2 2a 92 ff       	call   1372960 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e121>
+ 1a4fe8e:	55                   	push   %rbp
+ 1a4fe8f:	41 57                	push   %r15
+ 1a4fe91:	41 56                	push   %r14
+ 1a4fe93:	41 55                	push   %r13
+ 1a4fe95:	41 54                	push   %r12
+ 1a4fe97:	53                   	push   %rbx
+ 1a4fe98:	48 83 ec 48          	sub    $0x48,%rsp
+ 1a4fe9c:	49 89 f4             	mov    %rsi,%r12
+ 1a4fe9f:	48 89 7c 24 28       	mov    %rdi,0x28(%rsp)
+ 1a4fea4:	80 3d fe 3f 86 01 00 	cmpb   $0x0,0x1863ffe(%rip)        # 32b3ea9 <__cxa_unexpected_handler@@Base+0x4791>
+ 1a4feab:	75 2b                	jne    1a4fed8 <__start_il2cpp@@Base+0x5efe68>
+ 1a4fead:	48 8d 3d 8c 66 64 01 	lea    0x164668c(%rip),%rdi        # 3096540 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x117ce8>
+ 1a4feb4:	e8 62 29 92 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 1a4feb9:	48 8d 3d 48 66 64 01 	lea    0x1646648(%rip),%rdi        # 3096508 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x117cb0>
+ 1a4fec0:	e8 56 29 92 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 1a4fec5:	48 8d 3d 34 77 64 01 	lea    0x1647734(%rip),%rdi        # 3097600 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x118da8>
+ 1a4fecc:	e8 4a 29 92 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 1a4fed1:	c6 05 d1 3f 86 01 01 	movb   $0x1,0x1863fd1(%rip)        # 32b3ea9 <__cxa_unexpected_handler@@Base+0x4791>
+ 1a4fed8:	4d 85 e4             	test   %r12,%r12
+ 1a4fedb:	0f 84 2c 02 00 00    	je     1a5010d <__start_il2cpp@@Base+0x5f009d>
+ 1a4fee1:	49 8b bc 24 58 01 00 	mov    0x158(%r12),%rdi
+ 1a4fee8:	00 
+ 1a4fee9:	48 85 ff             	test   %rdi,%rdi
+ 1a4feec:	0f 84 1b 02 00 00    	je     1a5010d <__start_il2cpp@@Base+0x5f009d>
+ 1a4fef2:	31 f6                	xor    %esi,%esi
+ 1a4fef4:	e8 03 25 12 00       	call   1b723fc <__start_il2cpp@@Base+0x71238c>
+ 1a4fef9:	48 85 c0             	test   %rax,%rax
+ 1a4fefc:	0f 84 0b 02 00 00    	je     1a5010d <__start_il2cpp@@Base+0x5f009d>
+ 1a4ff02:	4c 8d 2d 37 66 64 01 	lea    0x1646637(%rip),%r13        # 3096540 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x117ce8>
+ 1a4ff09:	49 8b 55 00          	mov    0x0(%r13),%rdx
+ 1a4ff0d:	48 8d 74 24 38       	lea    0x38(%rsp),%rsi
+ 1a4ff12:	48 89 c7             	mov    %rax,%rdi
+ 1a4ff15:	e8 15 b1 37 00       	call   1dcb02f <__start_il2cpp@@Base+0x96afbf>
+ 1a4ff1a:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+ 1a4ff1f:	48 8b 80 98 00 00 00 	mov    0x98(%rax),%rax
+ 1a4ff26:	48 85 c0             	test   %rax,%rax
+ 1a4ff29:	0f 84 de 01 00 00    	je     1a5010d <__start_il2cpp@@Base+0x5f009d>
+ 1a4ff2f:	48 8b b8 50 01 00 00 	mov    0x150(%rax),%rdi
+ 1a4ff36:	48 85 ff             	test   %rdi,%rdi
+ 1a4ff39:	0f 84 ce 01 00 00    	je     1a5010d <__start_il2cpp@@Base+0x5f009d>
+ 1a4ff3f:	8b 44 24 38          	mov    0x38(%rsp),%eax
+ 1a4ff43:	89 44 24 24          	mov    %eax,0x24(%rsp)
+ 1a4ff47:	48 8d 1d ba 65 64 01 	lea    0x16465ba(%rip),%rbx        # 3096508 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x117cb0>
+ 1a4ff4e:	48 8b 13             	mov    (%rbx),%rdx
+ 1a4ff51:	4c 8d 7c 24 22       	lea    0x22(%rsp),%r15
+ 1a4ff56:	4c 89 fe             	mov    %r15,%rsi
+ 1a4ff59:	e8 d1 b0 37 00       	call   1dcb02f <__start_il2cpp@@Base+0x96afbf>
+ 1a4ff5e:	41 80 3f 00          	cmpb   $0x0,(%r15)
+ 1a4ff62:	74 40                	je     1a4ffa4 <__start_il2cpp@@Base+0x5eff34>
+ 1a4ff64:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+ 1a4ff69:	48 8b 80 98 00 00 00 	mov    0x98(%rax),%rax
+ 1a4ff70:	48 85 c0             	test   %rax,%rax
+ 1a4ff73:	0f 84 94 01 00 00    	je     1a5010d <__start_il2cpp@@Base+0x5f009d>
+ 1a4ff79:	48 8b b8 78 01 00 00 	mov    0x178(%rax),%rdi
+ 1a4ff80:	48 85 ff             	test   %rdi,%rdi
+ 1a4ff83:	0f 84 84 01 00 00    	je     1a5010d <__start_il2cpp@@Base+0x5f009d>
+ 1a4ff89:	48 8b 13             	mov    (%rbx),%rdx
+ 1a4ff8c:	4c 8d 7c 24 23       	lea    0x23(%rsp),%r15
+ 1a4ff91:	4c 89 fe             	mov    %r15,%rsi
+ 1a4ff94:	e8 96 b0 37 00       	call   1dcb02f <__start_il2cpp@@Base+0x96afbf>
+ 1a4ff99:	41 80 3f 00          	cmpb   $0x0,(%r15)
+ 1a4ff9d:	0f 94 44 24 21       	sete   0x21(%rsp)
+ 1a4ffa2:	eb 05                	jmp    1a4ffa9 <__start_il2cpp@@Base+0x5eff39>
+ 1a4ffa4:	c6 44 24 21 01       	movb   $0x1,0x21(%rsp)
+ 1a4ffa9:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+ 1a4ffae:	48 8b 78 78          	mov    0x78(%rax),%rdi
+ 1a4ffb2:	48 85 ff             	test   %rdi,%rdi
+ 1a4ffb5:	44 8b 7c 24 24       	mov    0x24(%rsp),%r15d
+ 1a4ffba:	0f 84 4d 01 00 00    	je     1a5010d <__start_il2cpp@@Base+0x5f009d>
+ 1a4ffc0:	31 c0                	xor    %eax,%eax
+ 1a4ffc2:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+ 1a4ffc7:	31 f6                	xor    %esi,%esi
+ 1a4ffc9:	e8 23 6a ec ff       	call   19169f1 <__start_il2cpp@@Base+0x4b6981>
+ 1a4ffce:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+ 1a4ffd3:	85 d2                	test   %edx,%edx
+ 1a4ffd5:	0f 8e 1e 01 00 00    	jle    1a500f9 <__start_il2cpp@@Base+0x5f0089>
+ 1a4ffdb:	41 89 d6             	mov    %edx,%r14d
+ 1a4ffde:	31 db                	xor    %ebx,%ebx
+ 1a4ffe0:	31 c0                	xor    %eax,%eax
+ 1a4ffe2:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+ 1a4ffe7:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+ 1a4ffec:	48 8b 2c d8          	mov    (%rax,%rbx,8),%rbp
+ 1a4fff0:	80 7c 24 21 00       	cmpb   $0x0,0x21(%rsp)
+ 1a4fff5:	74 46                	je     1a5003d <__start_il2cpp@@Base+0x5effcd>
+ 1a4fff7:	48 85 ed             	test   %rbp,%rbp
+ 1a4fffa:	0f 84 0d 01 00 00    	je     1a5010d <__start_il2cpp@@Base+0x5f009d>
+ 1a50000:	48 8b bd 58 01 00 00 	mov    0x158(%rbp),%rdi
+ 1a50007:	48 85 ff             	test   %rdi,%rdi
+ 1a5000a:	0f 84 fd 00 00 00    	je     1a5010d <__start_il2cpp@@Base+0x5f009d>
+ 1a50010:	31 f6                	xor    %esi,%esi
+ 1a50012:	e8 e5 23 12 00       	call   1b723fc <__start_il2cpp@@Base+0x71238c>
+ 1a50017:	48 85 c0             	test   %rax,%rax
+ 1a5001a:	0f 84 ed 00 00 00    	je     1a5010d <__start_il2cpp@@Base+0x5f009d>
+ 1a50020:	49 8b 55 00          	mov    0x0(%r13),%rdx
+ 1a50024:	48 89 c7             	mov    %rax,%rdi
+ 1a50027:	48 8d 74 24 3c       	lea    0x3c(%rsp),%rsi
+ 1a5002c:	e8 fe af 37 00       	call   1dcb02f <__start_il2cpp@@Base+0x96afbf>
+ 1a50031:	44 39 7c 24 3c       	cmp    %r15d,0x3c(%rsp)
+ 1a50036:	75 0e                	jne    1a50046 <__start_il2cpp@@Base+0x5effd6>
+ 1a50038:	e9 b0 00 00 00       	jmp    1a500ed <__start_il2cpp@@Base+0x5f007d>
+ 1a5003d:	48 85 ed             	test   %rbp,%rbp
+ 1a50040:	0f 84 c7 00 00 00    	je     1a5010d <__start_il2cpp@@Base+0x5f009d>
+ 1a50046:	8b 85 d0 00 00 00    	mov    0xd0(%rbp),%eax
+ 1a5004c:	41 3b 84 24 d0 00 00 	cmp    0xd0(%r12),%eax
+ 1a50053:	00 
+ 1a50054:	0f 84 93 00 00 00    	je     1a500ed <__start_il2cpp@@Base+0x5f007d>
+ 1a5005a:	48 8b bd 50 01 00 00 	mov    0x150(%rbp),%rdi
+ 1a50061:	48 85 ff             	test   %rdi,%rdi
+ 1a50064:	0f 84 a3 00 00 00    	je     1a5010d <__start_il2cpp@@Base+0x5f009d>
+ 1a5006a:	48 8d 8c 24 80 00 00 	lea    0x80(%rsp),%rcx
+ 1a50071:	00 
+ 1a50072:	48 8b 41 10          	mov    0x10(%rcx),%rax
+ 1a50076:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+ 1a5007b:	0f 10 01             	movups (%rcx),%xmm0
+ 1a5007e:	0f 11 04 24          	movups %xmm0,(%rsp)
+ 1a50082:	31 f6                	xor    %esi,%esi
+ 1a50084:	e8 23 d7 f1 ff       	call   196d7ac <__start_il2cpp@@Base+0x50d73c>
+ 1a50089:	84 c0                	test   %al,%al
+ 1a5008b:	74 60                	je     1a500ed <__start_il2cpp@@Base+0x5f007d>
+ 1a5008d:	4d 89 ef             	mov    %r13,%r15
+ 1a50090:	4d 89 e5             	mov    %r12,%r13
+ 1a50093:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+ 1a50098:	4c 8b a0 c8 00 00 00 	mov    0xc8(%rax),%r12
+ 1a5009f:	4d 85 e4             	test   %r12,%r12
+ 1a500a2:	74 69                	je     1a5010d <__start_il2cpp@@Base+0x5f009d>
+ 1a500a4:	49 8b 04 24          	mov    (%r12),%rax
+ 1a500a8:	48 8b 70 40          	mov    0x40(%rax),%rsi
+ 1a500ac:	48 89 ef             	mov    %rbp,%rdi
+ 1a500af:	e8 c3 28 92 ff       	call   1372977 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e138>
+ 1a500b4:	48 85 c0             	test   %rax,%rax
+ 1a500b7:	74 5e                	je     1a50117 <__start_il2cpp@@Base+0x5f00a7>
+ 1a500b9:	48 8b 4c 24 30       	mov    0x30(%rsp),%rcx
+ 1a500be:	41 3b 4c 24 18       	cmp    0x18(%r12),%ecx
+ 1a500c3:	73 4d                	jae    1a50112 <__start_il2cpp@@Base+0x5f00a2>
+ 1a500c5:	48 63 c1             	movslq %ecx,%rax
+ 1a500c8:	ff c1                	inc    %ecx
+ 1a500ca:	48 89 4c 24 30       	mov    %rcx,0x30(%rsp)
+ 1a500cf:	49 8d 3c c4          	lea    (%r12,%rax,8),%rdi
+ 1a500d3:	48 83 c7 20          	add    $0x20,%rdi
+ 1a500d7:	48 89 2f             	mov    %rbp,(%rdi)
+ 1a500da:	48 89 ee             	mov    %rbp,%rsi
+ 1a500dd:	e8 dd 26 92 ff       	call   13727bf <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89df80>
+ 1a500e2:	4d 89 ec             	mov    %r13,%r12
+ 1a500e5:	4d 89 fd             	mov    %r15,%r13
+ 1a500e8:	44 8b 7c 24 24       	mov    0x24(%rsp),%r15d
+ 1a500ed:	48 ff c3             	inc    %rbx
+ 1a500f0:	49 39 de             	cmp    %rbx,%r14
+ 1a500f3:	0f 85 ee fe ff ff    	jne    1a4ffe7 <__start_il2cpp@@Base+0x5eff77>
+ 1a500f9:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+ 1a500fe:	48 83 c4 48          	add    $0x48,%rsp
+ 1a50102:	5b                   	pop    %rbx
+ 1a50103:	41 5c                	pop    %r12
+ 1a50105:	41 5d                	pop    %r13
+ 1a50107:	41 5e                	pop    %r14
+ 1a50109:	41 5f                	pop    %r15
+ 1a5010b:	5d                   	pop    %rbp
+ 1a5010c:	c3                   	ret
+ 1a5010d:	e8 4d 29 92 ff       	call   1372a5f <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e220>
+ 1a50112:	e8 4e 29 92 ff       	call   1372a65 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e226>
+ 1a50117:	e8 65 29 92 ff       	call   1372a81 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e242>
+ 1a5011c:	48 89 c7             	mov    %rax,%rdi
+ 1a5011f:	31 f6                	xor    %esi,%esi
+ 1a50121:	e8 3a 28 92 ff       	call   1372960 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e121>
+ 1a50126:	55                   	push   %rbp
+ 1a50127:	41 57                	push   %r15
+ 1a50129:	41 56                	push   %r14
+ 1a5012b:	41 55                	push   %r13
+ 1a5012d:	41 54                	push   %r12
+ 1a5012f:	53                   	push   %rbx
+ 1a50130:	48 83 ec 28          	sub    $0x28,%rsp
+ 1a50134:	89 f5                	mov    %esi,%ebp
+ 1a50136:	48 89 fb             	mov    %rdi,%rbx
+ 1a50139:	80 3d 53 3d 86 01 00 	cmpb   $0x0,0x1863d53(%rip)        # 32b3e93 <__cxa_unexpected_handler@@Base+0x477b>
+ 1a50140:	75 13                	jne    1a50155 <__start_il2cpp@@Base+0x5f00e5>
+ 1a50142:	48 8d 3d 17 c5 64 01 	lea    0x164c517(%rip),%rdi        # 309c660 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x11de08>
+ 1a50149:	e8 cd 26 92 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 1a5014e:	c6 05 3e 3d 86 01 01 	movb   $0x1,0x1863d3e(%rip)        # 32b3e93 <__cxa_unexpected_handler@@Base+0x477b>
+ 1a50155:	c7 44 24 24 00 00 00 	movl   $0x0,0x24(%rsp)
+ 1a5015c:	00 
+ 1a5015d:	85 ed                	test   %ebp,%ebp
+ 1a5015f:	7e 6e                	jle    1a501cf <__start_il2cpp@@Base+0x5f015f>
+ 1a50161:	4c 8d 7c 24 60       	lea    0x60(%rsp),%r15
+ 1a50166:	41 89 ec             	mov    %ebp,%r12d
+ 1a50169:	45 31 ed             	xor    %r13d,%r13d
+ 1a5016c:	4c 8d 74 24 24       	lea    0x24(%rsp),%r14
+ 1a50171:	48 8b 83 c8 00 00 00 	mov    0xc8(%rbx),%rax
+ 1a50178:	48 85 c0             	test   %rax,%rax
+ 1a5017b:	74 65                	je     1a501e2 <__start_il2cpp@@Base+0x5f0172>
+ 1a5017d:	8b 48 18             	mov    0x18(%rax),%ecx
+ 1a50180:	49 39 cd             	cmp    %rcx,%r13
+ 1a50183:	73 62                	jae    1a501e7 <__start_il2cpp@@Base+0x5f0177>
+ 1a50185:	4a 8b 74 e8 20       	mov    0x20(%rax,%r13,8),%rsi
+ 1a5018a:	49 8b 47 10          	mov    0x10(%r15),%rax
+ 1a5018e:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+ 1a50193:	41 0f 10 07          	movups (%r15),%xmm0
+ 1a50197:	0f 11 04 24          	movups %xmm0,(%rsp)
+ 1a5019b:	48 89 df             	mov    %rbx,%rdi
+ 1a5019e:	4c 89 f2             	mov    %r14,%rdx
+ 1a501a1:	e8 97 3d 00 00       	call   1a53f3d <__start_il2cpp@@Base+0x5f3ecd>
+ 1a501a6:	49 ff c5             	inc    %r13
+ 1a501a9:	4d 39 ec             	cmp    %r13,%r12
+ 1a501ac:	75 c3                	jne    1a50171 <__start_il2cpp@@Base+0x5f0101>
+ 1a501ae:	8b 6c 24 24          	mov    0x24(%rsp),%ebp
+ 1a501b2:	85 ed                	test   %ebp,%ebp
+ 1a501b4:	7e 1b                	jle    1a501d1 <__start_il2cpp@@Base+0x5f0161>
+ 1a501b6:	48 8b 7b 28          	mov    0x28(%rbx),%rdi
+ 1a501ba:	48 8d 05 9f c4 64 01 	lea    0x164c49f(%rip),%rax        # 309c660 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x11de08>
+ 1a501c1:	48 8b 08             	mov    (%rax),%rcx
+ 1a501c4:	31 f6                	xor    %esi,%esi
+ 1a501c6:	89 ea                	mov    %ebp,%edx
+ 1a501c8:	e8 f3 f5 1a 00       	call   1bff7c0 <__start_il2cpp@@Base+0x79f750>
+ 1a501cd:	eb 02                	jmp    1a501d1 <__start_il2cpp@@Base+0x5f0161>
+ 1a501cf:	31 ed                	xor    %ebp,%ebp
+ 1a501d1:	89 e8                	mov    %ebp,%eax
+ 1a501d3:	48 83 c4 28          	add    $0x28,%rsp
+ 1a501d7:	5b                   	pop    %rbx
+ 1a501d8:	41 5c                	pop    %r12
+ 1a501da:	41 5d                	pop    %r13
+ 1a501dc:	41 5e                	pop    %r14
+ 1a501de:	41 5f                	pop    %r15
+ 1a501e0:	5d                   	pop    %rbp
+ 1a501e1:	c3                   	ret
+ 1a501e2:	e8 78 28 92 ff       	call   1372a5f <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e220>
+ 1a501e7:	e8 79 28 92 ff       	call   1372a65 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e226>
+ 1a501ec:	55                   	push   %rbp
+ 1a501ed:	41 57                	push   %r15
+ 1a501ef:	41 56                	push   %r14
+ 1a501f1:	41 54                	push   %r12
+ 1a501f3:	53                   	push   %rbx
+ 1a501f4:	48 83 ec 20          	sub    $0x20,%rsp
+ 1a501f8:	48 89 f3             	mov    %rsi,%rbx
+ 1a501fb:	f3 0f 11 44 24 1c    	movss  %xmm0,0x1c(%rsp)
+ 1a50201:	49 89 fe             	mov    %rdi,%r14
+ 1a50204:	80 3d 9f 3c 86 01 00 	cmpb   $0x0,0x1863c9f(%rip)        # 32b3eaa <__cxa_unexpected_handler@@Base+0x4792>
+ 1a5020b:	75 2b                	jne    1a50238 <__start_il2cpp@@Base+0x5f01c8>
+ 1a5020d:	48 8d 3d 24 e4 61 01 	lea    0x161e424(%rip),%rdi        # 306e638 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xefde0>
+ 1a50214:	e8 02 26 92 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 1a50219:	48 8d 3d 78 fa 65 01 	lea    0x165fa78(%rip),%rdi        # 30afc98 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x131440>
+ 1a50220:	e8 f6 25 92 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 1a50225:	48 8d 3d 04 fc 61 01 	lea    0x161fc04(%rip),%rdi        # 306fe30 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xf15d8>
+ 1a5022c:	e8 ea 25 92 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 1a50231:	c6 05 72 3c 86 01 01 	movb   $0x1,0x1863c72(%rip)        # 32b3eaa <__cxa_unexpected_handler@@Base+0x4792>
+ 1a50238:	4d 8b 7e 30          	mov    0x30(%r14),%r15
+ 1a5023c:	4c 8d 25 f5 e3 61 01 	lea    0x161e3f5(%rip),%r12        # 306e638 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xefde0>
+ 1a50243:	49 8b 3c 24          	mov    (%r12),%rdi
+ 1a50247:	83 bf e4 00 00 00 00 	cmpl   $0x0,0xe4(%rdi)
+ 1a5024e:	75 09                	jne    1a50259 <__start_il2cpp@@Base+0x5f01e9>
+ 1a50250:	e8 1d 27 92 ff       	call   1372972 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e133>
+ 1a50255:	49 8b 3c 24          	mov    (%r12),%rdi
+ 1a50259:	4c 8d 64 24 50       	lea    0x50(%rsp),%r12
+ 1a5025e:	48 8b 87 b8 00 00 00 	mov    0xb8(%rdi),%rax
+ 1a50265:	8b 78 64             	mov    0x64(%rax),%edi
+ 1a50268:	31 f6                	xor    %esi,%esi
+ 1a5026a:	e8 d5 8f 05 01       	call   2aa9244 <__start_il2cpp@@Base+0x16491d4>
+ 1a5026f:	89 c5                	mov    %eax,%ebp
+ 1a50271:	48 8d 05 b8 fb 61 01 	lea    0x161fbb8(%rip),%rax        # 306fe30 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xf15d8>
+ 1a50278:	48 8b 38             	mov    (%rax),%rdi
+ 1a5027b:	83 bf e4 00 00 00 00 	cmpl   $0x0,0xe4(%rdi)
+ 1a50282:	75 05                	jne    1a50289 <__start_il2cpp@@Base+0x5f0219>
+ 1a50284:	e8 e9 26 92 ff       	call   1372972 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e133>
+ 1a50289:	49 8b 44 24 10       	mov    0x10(%r12),%rax
+ 1a5028e:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+ 1a50293:	41 0f 10 04 24       	movups (%r12),%xmm0
+ 1a50298:	0f 11 04 24          	movups %xmm0,(%rsp)
+ 1a5029c:	4c 89 ff             	mov    %r15,%rdi
+ 1a5029f:	f3 0f 10 44 24 1c    	movss  0x1c(%rsp),%xmm0
+ 1a502a5:	89 ee                	mov    %ebp,%esi
+ 1a502a7:	31 d2                	xor    %edx,%edx
+ 1a502a9:	e8 26 cb 0d 01       	call   2b2cdd4 <__start_il2cpp@@Base+0x16ccd64>
+ 1a502ae:	89 03                	mov    %eax,(%rbx)
+ 1a502b0:	49 8b 7e 30          	mov    0x30(%r14),%rdi
+ 1a502b4:	48 8d 0d dd f9 65 01 	lea    0x165f9dd(%rip),%rcx        # 30afc98 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x131440>
+ 1a502bb:	4c 8b 01             	mov    (%rcx),%r8
+ 1a502be:	48 8d 4c 24 1b       	lea    0x1b(%rsp),%rcx
+ 1a502c3:	c6 01 00             	movb   $0x0,(%rcx)
+ 1a502c6:	31 f6                	xor    %esi,%esi
+ 1a502c8:	89 c2                	mov    %eax,%edx
+ 1a502ca:	e8 ed 90 21 00       	call   1c693bc <__start_il2cpp@@Base+0x80934c>
+ 1a502cf:	48 83 c4 20          	add    $0x20,%rsp
+ 1a502d3:	5b                   	pop    %rbx
+ 1a502d4:	41 5c                	pop    %r12
+ 1a502d6:	41 5e                	pop    %r14
+ 1a502d8:	41 5f                	pop    %r15
+ 1a502da:	5d                   	pop    %rbp
+ 1a502db:	c3                   	ret
+ 1a502dc:	55                   	push   %rbp
+ 1a502dd:	41 57                	push   %r15
+ 1a502df:	41 56                	push   %r14
+ 1a502e1:	41 55                	push   %r13
+ 1a502e3:	41 54                	push   %r12
+ 1a502e5:	53                   	push   %rbx
+ 1a502e6:	48 81 ec a8 01 00 00 	sub    $0x1a8,%rsp
+ 1a502ed:	89 4c 24 6c          	mov    %ecx,0x6c(%rsp)
+ 1a502f1:	89 54 24 68          	mov    %edx,0x68(%rsp)
+ 1a502f5:	48 89 b4 24 c8 00 00 	mov    %rsi,0xc8(%rsp)
+ 1a502fc:	00 
+ 1a502fd:	49 89 fd             	mov    %rdi,%r13
+ 1a50300:	80 3d 81 3b 86 01 00 	cmpb   $0x0,0x1863b81(%rip)        # 32b3e88 <__cxa_unexpected_handler@@Base+0x4770>
+ 1a50307:	75 37                	jne    1a50340 <__start_il2cpp@@Base+0x5f02d0>
+ 1a50309:	48 8d 3d 60 29 63 01 	lea    0x1632960(%rip),%rdi        # 3082c70 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x104418>
+ 1a50310:	e8 06 25 92 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 1a50315:	48 8d 3d 34 a4 65 01 	lea    0x165a434(%rip),%rdi        # 30aa750 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0x12bef8>
+ 1a5031c:	e8                   	.byte 0xe8
+ 1a5031d:	fa                   	cli
+ 1a5031e:	24 92                	and    $0x92,%al
+
+=== hit record inner path around 0x1A53F3D ===
+
+/mnt/data/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+0000000001a53f3d <__start_il2cpp@@Base+0x5f3ecd>:
+ 1a53f3d:	55                   	push   %rbp
+ 1a53f3e:	41 57                	push   %r15
+ 1a53f40:	41 56                	push   %r14
+ 1a53f42:	41 55                	push   %r13
+ 1a53f44:	41 54                	push   %r12
+ 1a53f46:	53                   	push   %rbx
+ 1a53f47:	48 83 ec 78          	sub    $0x78,%rsp
+ 1a53f4b:	48 89 54 24 48       	mov    %rdx,0x48(%rsp)
+ 1a53f50:	48 89 7c 24 40       	mov    %rdi,0x40(%rsp)
+ 1a53f55:	31 c0                	xor    %eax,%eax
+ 1a53f57:	89 44 24 28          	mov    %eax,0x28(%rsp)
+ 1a53f5b:	48 c7 44 24 20 00 00 	movq   $0x0,0x20(%rsp)
+ 1a53f62:	00 00 
+ 1a53f64:	89 44 24 1c          	mov    %eax,0x1c(%rsp)
+ 1a53f68:	48 85 f6             	test   %rsi,%rsi
+ 1a53f6b:	0f 84 33 01 00 00    	je     1a540a4 <__start_il2cpp@@Base+0x5f4034>
+ 1a53f71:	48 89 74 24 38       	mov    %rsi,0x38(%rsp)
+ 1a53f76:	4c 8b be 30 01 00 00 	mov    0x130(%rsi),%r15
+ 1a53f7d:	4d 85 ff             	test   %r15,%r15
+ 1a53f80:	0f 84 1e 01 00 00    	je     1a540a4 <__start_il2cpp@@Base+0x5f4034>
+ 1a53f86:	4d 8b 67 18          	mov    0x18(%r15),%r12
+ 1a53f8a:	45 85 e4             	test   %r12d,%r12d
+ 1a53f8d:	0f 8e 02 01 00 00    	jle    1a54095 <__start_il2cpp@@Base+0x5f4025>
+ 1a53f93:	48 8d 9c 24 b0 00 00 	lea    0xb0(%rsp),%rbx
+ 1a53f9a:	00 
+ 1a53f9b:	45 31 f6             	xor    %r14d,%r14d
+ 1a53f9e:	4c 8d 6c 24 20       	lea    0x20(%rsp),%r13
+ 1a53fa3:	4c 89 7c 24 30       	mov    %r15,0x30(%rsp)
+ 1a53fa8:	45 3b 77 18          	cmp    0x18(%r15),%r14d
+ 1a53fac:	0f 83 f7 00 00 00    	jae    1a540a9 <__start_il2cpp@@Base+0x5f4039>
+ 1a53fb2:	4b 8b 6c f7 20       	mov    0x20(%r15,%r14,8),%rbp
+ 1a53fb7:	48 85 ed             	test   %rbp,%rbp
+ 1a53fba:	0f 84 e4 00 00 00    	je     1a540a4 <__start_il2cpp@@Base+0x5f4034>
+ 1a53fc0:	48 8b 7d 28          	mov    0x28(%rbp),%rdi
+ 1a53fc4:	48 85 ff             	test   %rdi,%rdi
+ 1a53fc7:	0f 84 d7 00 00 00    	je     1a540a4 <__start_il2cpp@@Base+0x5f4034>
+ 1a53fcd:	48 8b 43 10          	mov    0x10(%rbx),%rax
+ 1a53fd1:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+ 1a53fd6:	0f 10 03             	movups (%rbx),%xmm0
+ 1a53fd9:	0f 11 04 24          	movups %xmm0,(%rsp)
+ 1a53fdd:	4c 89 ee             	mov    %r13,%rsi
+ 1a53fe0:	48 8d 54 24 1c       	lea    0x1c(%rsp),%rdx
+ 1a53fe5:	31 c9                	xor    %ecx,%ecx
+ 1a53fe7:	e8 ef 45 fd ff       	call   1a285db <__start_il2cpp@@Base+0x5c856b>
+ 1a53fec:	84 c0                	test   %al,%al
+ 1a53fee:	0f 84 95 00 00 00    	je     1a54089 <__start_il2cpp@@Base+0x5f4019>
+ 1a53ff4:	4d 89 e7             	mov    %r12,%r15
+ 1a53ff7:	49 89 dc             	mov    %rbx,%r12
+ 1a53ffa:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+ 1a53fff:	48 8b 58 28          	mov    0x28(%rax),%rbx
+ 1a54003:	48 8b 4c 24 48       	mov    0x48(%rsp),%rcx
+ 1a54008:	4c 63 29             	movslq (%rcx),%r13
+ 1a5400b:	41 8d 45 01          	lea    0x1(%r13),%eax
+ 1a5400f:	89 01                	mov    %eax,(%rcx)
+ 1a54011:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+ 1a54016:	8b b0 d0 00 00 00    	mov    0xd0(%rax),%esi
+ 1a5401c:	f2 0f 10 44 24 20    	movsd  0x20(%rsp),%xmm0
+ 1a54022:	f3 0f 10 4c 24 28    	movss  0x28(%rsp),%xmm1
+ 1a54028:	f3 0f 10 54 24 1c    	movss  0x1c(%rsp),%xmm2
+ 1a5402e:	0f 57 db             	xorps  %xmm3,%xmm3
+ 1a54031:	0f 29 5c 24 60       	movaps %xmm3,0x60(%rsp)
+ 1a54036:	0f 29 5c 24 50       	movaps %xmm3,0x50(%rsp)
+ 1a5403b:	48 8d 7c 24 50       	lea    0x50(%rsp),%rdi
+
+=== canonical Geometry::Ray @ 0x1A285DB ===
+
+/mnt/data/libil2cpp.so:     file format elf64-x86-64
+
+
+Disassembly of section il2cpp:
+
+0000000001a285db <__start_il2cpp@@Base+0x5c856b>:
+ 1a285db:	41 57                	push   %r15
+ 1a285dd:	41 56                	push   %r14
+ 1a285df:	41 55                	push   %r13
+ 1a285e1:	41 54                	push   %r12
+ 1a285e3:	53                   	push   %rbx
+ 1a285e4:	48 81 ec d0 00 00 00 	sub    $0xd0,%rsp
+ 1a285eb:	49 89 f6             	mov    %rsi,%r14
+ 1a285ee:	48 8b 77 38          	mov    0x38(%rdi),%rsi
+ 1a285f2:	48 85 f6             	test   %rsi,%rsi
+ 1a285f5:	0f 84 c0 03 00 00    	je     1a289bb <__start_il2cpp@@Base+0x5c894b>
+ 1a285fb:	48 89 d3             	mov    %rdx,%rbx
+ 1a285fe:	49 89 ff             	mov    %rdi,%r15
+ 1a28601:	4c 8d ac 24 00 01 00 	lea    0x100(%rsp),%r13
+ 1a28608:	00 
+ 1a28609:	4c 8d a4 24 90 00 00 	lea    0x90(%rsp),%r12
+ 1a28610:	00 
+ 1a28611:	4c 89 e7             	mov    %r12,%rdi
+ 1a28614:	31 d2                	xor    %edx,%edx
+ 1a28616:	e8 8f d9 08 01       	call   2ab5faa <__start_il2cpp@@Base+0x1655f3a>
+ 1a2861b:	f3 41 0f 10 44 24 08 	movss  0x8(%r12),%xmm0
+ 1a28622:	f3 45 0f 10 44 24 18 	movss  0x18(%r12),%xmm8
+ 1a28629:	f2 41 0f 10 14 24    	movsd  (%r12),%xmm2
+ 1a2862f:	f2 45 0f 10 54 24 10 	movsd  0x10(%r12),%xmm10
+ 1a28636:	f2 41 0f 10 4c 24 20 	movsd  0x20(%r12),%xmm1
+ 1a2863d:	f2 41 0f 10 65 00    	movsd  0x0(%r13),%xmm4
+ 1a28643:	f3 44 0f 16 dc       	movshdup %xmm4,%xmm11
+ 1a28648:	f3 41 0f 10 75 08    	movss  0x8(%r13),%xmm6
+ 1a2864e:	f3 0f 12 dc          	movsldup %xmm4,%xmm3
+ 1a28652:	0f 59 da             	mulps  %xmm2,%xmm3
+ 1a28655:	45 0f 28 e2          	movaps %xmm10,%xmm12
+ 1a28659:	45 0f 59 e3          	mulps  %xmm11,%xmm12
+ 1a2865d:	44 0f 58 e3          	addps  %xmm3,%xmm12
+ 1a28661:	f3 0f 12 fe          	movsldup %xmm6,%xmm7
+ 1a28665:	0f 59 f9             	mulps  %xmm1,%xmm7
+ 1a28668:	0f 28 d8             	movaps %xmm0,%xmm3
+ 1a2866b:	0f 29 64 24 30       	movaps %xmm4,0x30(%rsp)
+ 1a28670:	f3 0f 59 dc          	mulss  %xmm4,%xmm3
+ 1a28674:	f3 45 0f 59 d8       	mulss  %xmm8,%xmm11
+ 1a28679:	f3 44 0f 58 db       	addss  %xmm3,%xmm11
+ 1a2867e:	f2 41 0f 10 5d 0c    	movsd  0xc(%r13),%xmm3
+ 1a28684:	f3 41 0f 10 65 14    	movss  0x14(%r13),%xmm4
+ 1a2868a:	f3 0f 12 eb          	movsldup %xmm3,%xmm5
+ 1a2868e:	0f 59 ea             	mulps  %xmm2,%xmm5
+ 1a28691:	f3 0f 16 d3          	movshdup %xmm3,%xmm2
+ 1a28695:	44 0f 59 d2          	mulps  %xmm2,%xmm10
+ 1a28699:	44 0f 58 d5          	addps  %xmm5,%xmm10
+ 1a2869d:	f3 0f 12 ec          	movsldup %xmm4,%xmm5
+ 1a286a1:	0f 59 e9             	mulps  %xmm1,%xmm5
+ 1a286a4:	f3 0f 59 c3          	mulss  %xmm3,%xmm0
+ 1a286a8:	f3 45 0f 10 4c 24 28 	movss  0x28(%r12),%xmm9
+ 1a286af:	f3 44 0f 59 c2       	mulss  %xmm2,%xmm8
+ 1a286b4:	f3 41 0f 10 4c 24 38 	movss  0x38(%r12),%xmm1
+ 1a286bb:	f3 44 0f 58 c0       	addss  %xmm0,%xmm8
+ 1a286c0:	41 0f 28 d1          	movaps %xmm9,%xmm2
+ 1a286c4:	f3 44 0f 59 cc       	mulss  %xmm4,%xmm9
+ 1a286c9:	f2 41 0f 10 44 24 30 	movsd  0x30(%r12),%xmm0
+ 1a286d0:	f3 0f 59 d6          	mulss  %xmm6,%xmm2
+ 1a286d4:	80 3d fd 8b 88 01 00 	cmpb   $0x0,0x1888bfd(%rip)        # 32b12d8 <__cxa_unexpected_handler@@Base+0x1bc0>
+ 1a286db:	0f 29 74 24 20       	movaps %xmm6,0x20(%rsp)
+ 1a286e0:	0f 85 8d 00 00 00    	jne    1a28773 <__start_il2cpp@@Base+0x5c8703>
+ 1a286e6:	48 8d 3d 33 67 64 01 	lea    0x1646733(%rip),%rdi        # 306ee20 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xf05c8>
+ 1a286ed:	f3 0f 11 0c 24       	movss  %xmm1,(%rsp)
+ 1a286f2:	0f 29 44 24 10       	movaps %xmm0,0x10(%rsp)
+ 1a286f7:	f3 44 0f 11 4c 24 08 	movss  %xmm9,0x8(%rsp)
+ 1a286fe:	0f 29 6c 24 50       	movaps %xmm5,0x50(%rsp)
+ 1a28703:	0f 29 7c 24 40       	movaps %xmm7,0x40(%rsp)
+ 1a28708:	f3 44 0f 11 44 24 0c 	movss  %xmm8,0xc(%rsp)
+ 1a2870f:	44 0f 29 94 24 80 00 	movaps %xmm10,0x80(%rsp)
+ 1a28716:	00 00 
+ 1a28718:	44 0f 29 5c 24 70    	movaps %xmm11,0x70(%rsp)
+ 1a2871e:	44 0f 29 64 24 60    	movaps %xmm12,0x60(%rsp)
+ 1a28724:	f3 0f 11 54 24 04    	movss  %xmm2,0x4(%rsp)
+ 1a2872a:	e8 ec a0 94 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 1a2872f:	f3 0f 10 54 24 04    	movss  0x4(%rsp),%xmm2
+ 1a28735:	44 0f 28 64 24 60    	movaps 0x60(%rsp),%xmm12
+ 1a2873b:	44 0f 28 5c 24 70    	movaps 0x70(%rsp),%xmm11
+ 1a28741:	44 0f 28 94 24 80 00 	movaps 0x80(%rsp),%xmm10
+ 1a28748:	00 00 
+ 1a2874a:	f3 44 0f 10 44 24 0c 	movss  0xc(%rsp),%xmm8
+ 1a28751:	0f 28 7c 24 40       	movaps 0x40(%rsp),%xmm7
+ 1a28756:	0f 28 6c 24 50       	movaps 0x50(%rsp),%xmm5
+ 1a2875b:	f3 44 0f 10 4c 24 08 	movss  0x8(%rsp),%xmm9
+ 1a28762:	0f 28 44 24 10       	movaps 0x10(%rsp),%xmm0
+ 1a28767:	f3 0f 10 0c 24       	movss  (%rsp),%xmm1
+ 1a2876c:	c6 05 65 8b 88 01 01 	movb   $0x1,0x1888b65(%rip)        # 32b12d8 <__cxa_unexpected_handler@@Base+0x1bc0>
+ 1a28773:	41 0f 58 fc          	addps  %xmm12,%xmm7
+ 1a28777:	f3 41 0f 58 d3       	addss  %xmm11,%xmm2
+ 1a2877c:	41 0f 58 ea          	addps  %xmm10,%xmm5
+ 1a28780:	f3 45 0f 58 c8       	addss  %xmm8,%xmm9
+ 1a28785:	4c 8d 25 94 66 64 01 	lea    0x1646694(%rip),%r12        # 306ee20 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xf05c8>
+ 1a2878c:	49 8b 3c 24          	mov    (%r12),%rdi
+ 1a28790:	83 bf e4 00 00 00 00 	cmpl   $0x0,0xe4(%rdi)
+ 1a28797:	75 47                	jne    1a287e0 <__start_il2cpp@@Base+0x5c8770>
+ 1a28799:	f3 0f 11 0c 24       	movss  %xmm1,(%rsp)
+ 1a2879e:	0f 29 44 24 10       	movaps %xmm0,0x10(%rsp)
+ 1a287a3:	f3 44 0f 11 4c 24 08 	movss  %xmm9,0x8(%rsp)
+ 1a287aa:	0f 29 6c 24 50       	movaps %xmm5,0x50(%rsp)
+ 1a287af:	0f 29 7c 24 40       	movaps %xmm7,0x40(%rsp)
+ 1a287b4:	f3 0f 11 54 24 04    	movss  %xmm2,0x4(%rsp)
+ 1a287ba:	e8 b3 a1 94 ff       	call   1372972 <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89e133>
+ 1a287bf:	f3 0f 10 54 24 04    	movss  0x4(%rsp),%xmm2
+ 1a287c5:	0f 28 7c 24 40       	movaps 0x40(%rsp),%xmm7
+ 1a287ca:	0f 28 6c 24 50       	movaps 0x50(%rsp),%xmm5
+ 1a287cf:	f3 44 0f 10 4c 24 08 	movss  0x8(%rsp),%xmm9
+ 1a287d6:	0f 28 44 24 10       	movaps 0x10(%rsp),%xmm0
+ 1a287db:	f3 0f 10 0c 24       	movss  (%rsp),%xmm1
+ 1a287e0:	0f 28 dd             	movaps %xmm5,%xmm3
+ 1a287e3:	0f 59 dd             	mulps  %xmm5,%xmm3
+ 1a287e6:	f2 0f 7c db          	haddps %xmm3,%xmm3
+ 1a287ea:	0f 58 c7             	addps  %xmm7,%xmm0
+ 1a287ed:	f3 0f 58 ca          	addss  %xmm2,%xmm1
+ 1a287f1:	41 0f 28 d1          	movaps %xmm9,%xmm2
+ 1a287f5:	f3 41 0f 59 d1       	mulss  %xmm9,%xmm2
+ 1a287fa:	f3 0f 58 d3          	addss  %xmm3,%xmm2
+ 1a287fe:	f3 0f 51 d2          	sqrtss %xmm2,%xmm2
+ 1a28802:	31 c0                	xor    %eax,%eax
+ 1a28804:	0f 2e 15 19 dd e2 fe 	ucomiss -0x11d22e7(%rip),%xmm2        # 856524 <_ZTSNSt6__ndk117bad_function_callE@@Base-0x277254>
+ 1a2880b:	0f 97 c0             	seta   %al
+ 1a2880e:	f3 0f 12 da          	movsldup %xmm2,%xmm3
+ 1a28812:	0f 5e eb             	divps  %xmm3,%xmm5
+ 1a28815:	66 0f 6e d8          	movd   %eax,%xmm3
+ 1a28819:	66 44 0f 70 c3 50    	pshufd $0x50,%xmm3,%xmm8
+ 1a2881f:	66 41 0f 72 f0 1f    	pslld  $0x1f,%xmm8
+ 1a28825:	66 41 0f 72 e0 1f    	psrad  $0x1f,%xmm8
+ 1a2882b:	66 44 0f db c5       	pand   %xmm5,%xmm8
+ 1a28830:	66 0f ef db          	pxor   %xmm3,%xmm3
+ 1a28834:	77 06                	ja     1a2883c <__start_il2cpp@@Base+0x5c87cc>
+ 1a28836:	45 0f 57 c9          	xorps  %xmm9,%xmm9
+ 1a2883a:	eb 05                	jmp    1a28841 <__start_il2cpp@@Base+0x5c87d1>
+ 1a2883c:	f3 44 0f 5e ca       	divss  %xmm2,%xmm9
+ 1a28841:	f2 41 0f 10 57 20    	movsd  0x20(%r15),%xmm2
+ 1a28847:	0f 28 e0             	movaps %xmm0,%xmm4
+ 1a2884a:	0f 5c e2             	subps  %xmm2,%xmm4
+ 1a2884d:	0f 28 d1             	movaps %xmm1,%xmm2
+ 1a28850:	f3 41 0f 5c 57 28    	subss  0x28(%r15),%xmm2
+ 1a28856:	66 41 0f 6f e8       	movdqa %xmm8,%xmm5
+ 1a2885b:	0f 59 ec             	mulps  %xmm4,%xmm5
+ 1a2885e:	f2 0f 7c ed          	haddps %xmm5,%xmm5
+ 1a28862:	41 0f 28 f9          	movaps %xmm9,%xmm7
+ 1a28866:	f3 0f 59 fa          	mulss  %xmm2,%xmm7
+ 1a2886a:	f3 0f 58 fd          	addss  %xmm5,%xmm7
+ 1a2886e:	0f 2e fb             	ucomiss %xmm3,%xmm7
+ 1a28871:	77 2a                	ja     1a2889d <__start_il2cpp@@Base+0x5c882d>
+ 1a28873:	0f 59 e4             	mulps  %xmm4,%xmm4
+ 1a28876:	f2 0f 7c e4          	haddps %xmm4,%xmm4
+ 1a2887a:	f3 0f 59 d2          	mulss  %xmm2,%xmm2
+ 1a2887e:	f3 0f 58 d4          	addss  %xmm4,%xmm2
+ 1a28882:	0f 28 df             	movaps %xmm7,%xmm3
+ 1a28885:	f3 0f 59 df          	mulss  %xmm7,%xmm3
+ 1a28889:	f3 0f 5c da          	subss  %xmm2,%xmm3
+ 1a2888d:	f3 0f 58 1d cf d4 e2 	addss  -0x11d2b31(%rip),%xmm3        # 855d64 <_ZTSNSt6__ndk117bad_function_callE@@Base-0x277a14>
+ 1a28894:	fe 
+ 1a28895:	0f 57 d2             	xorps  %xmm2,%xmm2
+ 1a28898:	0f 2e d3             	ucomiss %xmm3,%xmm2
+ 1a2889b:	76 4b                	jbe    1a288e8 <__start_il2cpp@@Base+0x5c8878>
+ 1a2889d:	80 3d 9a 6f 88 01 00 	cmpb   $0x0,0x1886f9a(%rip)        # 32af83e <__cxa_unexpected_handler@@Base+0x126>
+ 1a288a4:	75 13                	jne    1a288b9 <__start_il2cpp@@Base+0x5c8849>
+ 1a288a6:	48 8d 3d 5b af 64 01 	lea    0x164af5b(%rip),%rdi        # 3073808 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xf4fb0>
+ 1a288ad:	e8 69 9f 94 ff       	call   137281b <_ZTSN10__cxxabiv121__vmi_class_type_infoE@@Base+0x89dfdc>
+ 1a288b2:	c6 05 85 6f 88 01 01 	movb   $0x1,0x1886f85(%rip)        # 32af83e <__cxa_unexpected_handler@@Base+0x126>
+ 1a288b9:	48 8d 05 48 af 64 01 	lea    0x164af48(%rip),%rax        # 3073808 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xf4fb0>
+ 1a288c0:	48 8b 00             	mov    (%rax),%rax
+ 1a288c3:	48 8b 80 b8 00 00 00 	mov    0xb8(%rax),%rax
+ 1a288ca:	f2 0f 10 00          	movsd  (%rax),%xmm0
+ 1a288ce:	f3 0f 10 48 08       	movss  0x8(%rax),%xmm1
+ 1a288d3:	f2 41 0f 11 06       	movsd  %xmm0,(%r14)
+ 1a288d8:	f3 41 0f 11 4e 08    	movss  %xmm1,0x8(%r14)
+ 1a288de:	0f 57 c0             	xorps  %xmm0,%xmm0
+ 1a288e1:	31 c0                	xor    %eax,%eax
+ 1a288e3:	e9 be 00 00 00       	jmp    1a289a6 <__start_il2cpp@@Base+0x5c8936>
+ 1a288e8:	49 8b 7f 38          	mov    0x38(%r15),%rdi
+ 1a288ec:	48 85 ff             	test   %rdi,%rdi
+ 1a288ef:	0f 84 c6 00 00 00    	je     1a289bb <__start_il2cpp@@Base+0x5c894b>
+ 1a288f5:	0f 57 d2             	xorps  %xmm2,%xmm2
+ 1a288f8:	f3 0f 51 d3          	sqrtss %xmm3,%xmm2
+ 1a288fc:	f3 0f 58 fa          	addss  %xmm2,%xmm7
+ 1a28900:	f3 44 0f 59 cf       	mulss  %xmm7,%xmm9
+ 1a28905:	f3 41 0f 5c c9       	subss  %xmm9,%xmm1
+ 1a2890a:	f3 0f 12 d7          	movsldup %xmm7,%xmm2
+ 1a2890e:	44 0f 59 c2          	mulps  %xmm2,%xmm8
+ 1a28912:	41 0f 5c c0          	subps  %xmm8,%xmm0
+ 1a28916:	31 f6                	xor    %esi,%esi
+ 1a28918:	e8 b3 e2 08 01       	call   2ab6bd0 <__start_il2cpp@@Base+0x1656b60>
+ 1a2891d:	41 0f 13 06          	movlps %xmm0,(%r14)
+ 1a28921:	f3 41 0f 11 4e 08    	movss  %xmm1,0x8(%r14)
+ 1a28927:	80 3d aa 89 88 01 00 	cmpb   $0x0,0x18889aa(%rip)        # 32b12d8 <__cxa_unexpected_handler@@Base+0x1bc0>
+ 1a2892e:	75 27                	jne    1a28957 <__start_il2cpp@@Base+0x5c88e7>
+ 1a28930:	48 8d 3d e9 64 64 01 	lea    0x16464e9(%rip),%rdi        # 306ee20 <_ZTVN10__cxxabiv129__pointer_to_member_type_infoE@@Base+0xf05c8>
+ 1a28937:	f3 0f 11 0c 24       	movss  %xmm1,(%rsp)
+ 1a2893c:	0f                   	.byte 0xf
+ 1a2893d:	29                   	.byte 0x29
+ 1a2893e:	44                   	rex.R
+ 1a2893f:	24                   	.byte 0x24
